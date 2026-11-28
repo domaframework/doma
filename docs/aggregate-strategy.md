@@ -97,6 +97,24 @@ public class Address {
 In entity classes, association properties must be annotated with `@Association`.
 These properties can be linked using `@AssociationLinker`.
 
+Every entity class in an aggregate, both the root and each association target, must have a property annotated with `@Id`.
+Doma uses the `@Id` values to decide whether two rows hold the same entity.
+Without `@Id`, Doma creates a separate entity for each row, so the aggregate is built incorrectly:
+for example, a department appears once for each of its employees instead of once with all of them.
+This mistake is easy to miss when the test data is small, so the annotation processor reports the warning DOMA4502 for such an entity class.
+
+If an entity class cannot have `@Id`, for example because it maps a view without a key,
+and you are sure that the query never returns the same entity in more than one row,
+suppress the warning by annotating the aggregate strategy interface with `@Suppress`:
+
+```java
+@Suppress(messages = Message.DOMA4502)
+@AggregateStrategy(root = Department.class, tableAlias = "d")
+interface DepartmentAggregateStrategy {
+    // ...
+}
+```
+
 ### Using an aggregate strategy
 
 `DepartmentAggregateStrategy` is used by specifying it in the `aggregateStrategy` element of `@Select`:

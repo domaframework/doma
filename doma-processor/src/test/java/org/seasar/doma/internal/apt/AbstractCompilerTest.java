@@ -95,6 +95,10 @@ public abstract class AbstractCompilerTest {
     extension.assertMessage(message);
   }
 
+  protected void assertNoMessage(Message message) {
+    extension.assertNoMessage(message);
+  }
+
   protected void assertNoError() {
     extension.assertNoError();
   }

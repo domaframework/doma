@@ -23,6 +23,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestTemplate;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.Extension;
@@ -56,6 +57,35 @@ class AggregateStrategyProcessorTest extends AbstractCompilerTest {
     compile();
     assertEqualsGeneratedSourceWithResource(expectedResourceUrl, generatedClassName);
     assertTrue(getCompiledResult());
+    assertNoMessage(Message.DOMA4502);
+  }
+
+  @Test
+  void warning_rootEntityWithoutId() throws Exception {
+    addCompilationUnit(NoIdDept.class);
+    addCompilationUnit(NoIdRootStrategy.class);
+    compile();
+    assertTrue(getCompiledResult());
+    assertMessage(Message.DOMA4502);
+  }
+
+  @Test
+  void warning_suppressed() throws Exception {
+    addCompilationUnit(NoIdDept.class);
+    addCompilationUnit(SuppressedNoIdRootStrategy.class);
+    compile();
+    assertTrue(getCompiledResult());
+    assertNoMessage(Message.DOMA4502);
+  }
+
+  @Test
+  void warning_associatedEntityWithoutId() throws Exception {
+    addCompilationUnit(IdDept.class);
+    addCompilationUnit(NoIdEmp.class);
+    addCompilationUnit(NoIdTargetStrategy.class);
+    compile();
+    assertTrue(getCompiledResult());
+    assertMessage(Message.DOMA4502);
   }
 
   static class SuccessInvocationContextProvider implements TestTemplateInvocationContextProvider {

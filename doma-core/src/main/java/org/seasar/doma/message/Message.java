@@ -1028,6 +1028,12 @@ public enum Message implements MessageResource {
       "The number of parameters must be one, because @{0} generates the SQL statement from it. "
           + "To use other parameters, write the SQL statement yourself: "
           + "set \"sqlFile = true\" in @{0} and put the SQL in a file, or annotate the method with @Sql."),
+  DOMA4502(
+      "The entity class \"{0}\" has no property annotated with @Id, "
+          + "so the aggregate strategy \"{1}\" cannot tell whether two rows hold the same entity. "
+          + "It creates a separate entity for each row, and the aggregate is built incorrectly: "
+          + "for example, a parent appears once per child row. "
+          + "Annotate the property that identifies the entity with @Id."),
 
   // other
   DOMA5001(

@@ -18,8 +18,10 @@ package org.seasar.doma.internal.apt.processor.aggregate;
 import java.util.List;
 import org.seasar.doma.Association;
 import org.seasar.doma.Entity;
+import org.seasar.doma.Id;
 
 @Entity
 class Dept {
+  @Id Integer id;
   @Association List<Emp> employees;
 }

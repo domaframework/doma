@@ -16,6 +16,9 @@
 package org.seasar.doma.internal.apt.processor.aggregate;
 
 import org.seasar.doma.Entity;
+import org.seasar.doma.Id;
 
 @Entity
-class Address {}
+class Address {
+  @Id Integer id;
+}
