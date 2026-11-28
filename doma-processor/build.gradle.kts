@@ -16,6 +16,7 @@ tasks {
         systemProperty("compiler", compiler)
         systemProperty("junit.jupiter.execution.parallel.enabled", "true")
         systemProperty("junit.jupiter.execution.parallel.mode.default", "concurrent")
+        systemProperty("junit.jupiter.execution.parallel.config.executor-service", "FORK_JOIN_POOL")
         systemProperty("user.timezone", "Asia/Tokyo")
     }
 }
