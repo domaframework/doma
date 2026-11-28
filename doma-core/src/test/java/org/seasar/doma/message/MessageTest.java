@@ -44,6 +44,13 @@ public class MessageTest {
   }
 
   @Test
+  public void testDOMA4502() {
+    String message = Message.DOMA4502.getMessage("example.Dept", "example.DeptStrategy");
+    assertTrue(message.contains("The entity class \"example.Dept\" has no property"), message);
+    assertTrue(message.contains("the aggregate strategy \"example.DeptStrategy\""), message);
+  }
+
+  @Test
   public void testDOMA4021() {
     String message = Message.DOMA4021.getMessage("aaa", "bbb");
     assertNotNull(message);

@@ -49,5 +49,7 @@ public interface CompilerExtension extends Extension {
 
   void assertMessage(Message message);
 
+  void assertNoMessage(Message message);
+
   void assertNoError();
 }

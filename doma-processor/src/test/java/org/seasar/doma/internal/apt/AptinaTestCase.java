@@ -343,6 +343,16 @@ class AptinaTestCase
   }
 
   @Override
+  public void assertNoMessage(Message message) {
+    assertCompiled();
+    for (Diagnostic<? extends JavaFileObject> diagnostic : getDiagnostics()) {
+      if (extractMessage(diagnostic) == message) {
+        fail("unexpected message: " + diagnostic.getMessage(locale));
+      }
+    }
+  }
+
+  @Override
   public void assertMessage(Message message) {
     assertCompiled();
     var unmatchedMessages = new ArrayList<Message>();

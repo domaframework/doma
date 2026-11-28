@@ -35,6 +35,8 @@ import javax.lang.model.util.ElementFilter;
 import javax.tools.Diagnostic;
 import org.seasar.doma.Association;
 import org.seasar.doma.Entity;
+import org.seasar.doma.Id;
+import org.seasar.doma.Suppress;
 import org.seasar.doma.internal.apt.AptException;
 import org.seasar.doma.internal.apt.AptIllegalStateException;
 import org.seasar.doma.internal.apt.RoundContext;
@@ -82,6 +84,7 @@ public class AggregateStrategyMetaFactory implements TypeElementMetaFactory<Aggr
     validateAllPropertyPaths(associationLinkerMetas);
     validateAllTableAliases(aggregateStrategyAnnot.getTableAliasValue(), associationLinkerMetas);
     validateNavigation(root, associationLinkerMetas);
+    validateIds(typeElement, aggregateStrategyAnnot, root, associationLinkerMetas);
     return new AggregateStrategyMeta(
         typeElement, root, aggregateStrategyAnnot.getTableAliasValue(), associationLinkerMetas);
   }
@@ -158,6 +161,78 @@ public class AggregateStrategyMetaFactory implements TypeElementMetaFactory<Aggr
             new Object[] {linkerMeta.target().getType(), target});
       }
     }
+  }
+
+  /**
+   * Warns about each entity class in the aggregate that has no {@code @Id} property.
+   *
+   * <p>At runtime, rows of an entity without {@code @Id} are never treated as the same entity, so
+   * every row creates a new entity and the aggregate tree is built incorrectly.
+   *
+   * <p>The warning can be suppressed with {@code @Suppress(messages = Message.DOMA4502)} on the
+   * aggregate strategy interface.
+   */
+  private void validateIds(
+      TypeElement aggregateStrategyElement,
+      AggregateStrategyAnnot aggregateStrategyAnnot,
+      EntityCtType root,
+      List<AssociationLinkerMeta> associationLinkerMetas) {
+    if (isSuppressed(aggregateStrategyElement, Message.DOMA4502)) {
+      return;
+    }
+    Set<String> checked = new HashSet<>(1 + associationLinkerMetas.size());
+    if (checked.add(root.getQualifiedName()) && !hasIdProperty(root)) {
+      ctx.getReporter()
+          .report(
+              Diagnostic.Kind.WARNING,
+              Message.DOMA4502,
+              aggregateStrategyElement,
+              aggregateStrategyAnnot.getAnnotationMirror(),
+              aggregateStrategyAnnot.getRoot(),
+              new Object[] {root.getQualifiedName(), aggregateStrategyElement.getQualifiedName()});
+    }
+    // Sort by depth so that the warning points to the linker closest to the root
+    List<AssociationLinkerMeta> sorted =
+        associationLinkerMetas.stream()
+            .sorted(Comparator.comparingInt(AssociationLinkerMeta::propertyPathDepth))
+            .toList();
+    for (AssociationLinkerMeta linkerMeta : sorted) {
+      EntityCtType target = linkerMeta.target();
+      if (checked.add(target.getQualifiedName()) && !hasIdProperty(target)) {
+        ctx.getReporter()
+            .report(
+                Diagnostic.Kind.WARNING,
+                Message.DOMA4502,
+                linkerMeta.filedElement(),
+                linkerMeta.associationLinkerAnnot().getAnnotationMirror(),
+                linkerMeta.associationLinkerAnnot().getPropertyPath(),
+                new Object[] {
+                  target.getQualifiedName(), aggregateStrategyElement.getQualifiedName()
+                });
+      }
+    }
+  }
+
+  private boolean isSuppressed(TypeElement aggregateStrategyElement, Message message) {
+    Suppress suppress = aggregateStrategyElement.getAnnotation(Suppress.class);
+    return suppress != null && Arrays.asList(suppress.messages()).contains(message);
+  }
+
+  private boolean hasIdProperty(EntityCtType entityCtType) {
+    for (TypeElement t = ctx.getMoreTypes().toTypeElement(entityCtType.getType());
+        t != null && t.asType().getKind() != TypeKind.NONE;
+        t = ctx.getMoreTypes().toTypeElement(t.getSuperclass())) {
+      if (t.getAnnotation(Entity.class) == null) {
+        continue;
+      }
+      boolean found =
+          ElementFilter.fieldsIn(t.getEnclosedElements()).stream()
+              .anyMatch(it -> it.getAnnotation(Id.class) != null);
+      if (found) {
+        return true;
+      }
+    }
+    return false;
   }
 
   private List<AssociationLinkerMeta> findAssociationLinkerMetas(

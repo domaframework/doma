@@ -132,6 +132,35 @@ msgstr ""
 "`@AssociationLinker` を使用してリンクできます。"
 
 #: ../../aggregate-strategy.md:100
+msgid ""
+"Every entity class in an aggregate, both the root and each association "
+"target, must have a property annotated with `@Id`. Doma uses the `@Id` "
+"values to decide whether two rows hold the same entity. Without `@Id`, "
+"Doma creates a separate entity for each row, so the aggregate is built "
+"incorrectly: for example, a department appears once for each of its "
+"employees instead of once with all of them. This mistake is easy to miss "
+"when the test data is small, so the annotation processor reports the "
+"warning DOMA4502 for such an entity class."
+msgstr ""
+"アグリゲートに含まれるエンティティクラスには、ルートと各関連先のいずれにも `@Id` を付与したプロパティが必要です。"
+"Doma は `@Id` の値を使って、2つの行が同じエンティティを表すかどうかを判定します。"
+"`@Id` がないと行ごとに別のエンティティが作られるため、アグリゲートが正しく構築されません。"
+"たとえば、すべての従業員を持つ部門が1つできるのではなく、従業員の数だけ部門ができてしまいます。"
+"この誤りはテストデータが少ないと気づきにくいため、アノテーションプロセッサーはそのようなエンティティクラスに対して警告 "
+"DOMA4502 を報告します。"
+
+#: ../../aggregate-strategy.md:106
+msgid ""
+"If an entity class cannot have `@Id`, for example because it maps a view "
+"without a key, and you are sure that the query never returns the same "
+"entity in more than one row, suppress the warning by annotating the "
+"aggregate strategy interface with `@Suppress`:"
+msgstr ""
+"キーのないビューに対応するなどの理由でエンティティクラスに `@Id` を付与できず、"
+"かつクエリが同じエンティティを複数の行で返さないことが確実な場合は、"
+"アグリゲート戦略のインターフェースに `@Suppress` を付与して警告を抑制します。"
+
+#: ../../aggregate-strategy.md:100
 msgid "Using an aggregate strategy"
 msgstr "アグリゲート戦略の使用"
 

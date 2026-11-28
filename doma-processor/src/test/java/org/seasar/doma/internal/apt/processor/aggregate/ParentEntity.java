@@ -17,8 +17,10 @@ package org.seasar.doma.internal.apt.processor.aggregate;
 
 import org.seasar.doma.Association;
 import org.seasar.doma.Entity;
+import org.seasar.doma.Id;
 
 @Entity
 class ParentEntity {
+  @Id Integer id;
   @Association Dept dept;
 }
