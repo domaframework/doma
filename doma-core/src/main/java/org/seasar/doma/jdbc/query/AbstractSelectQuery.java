@@ -169,7 +169,11 @@ public abstract class AbstractSelectQuery extends AbstractQuery implements Selec
     if (entityType == null) {
       SqlLocation location = node.getLocation();
       throw new SqlBuildException(
-          Message.DOMA2144, location.getSql(), location.getLineNumber(), location.getPosition());
+          Message.DOMA2144,
+          location.getSql(),
+          location.getLineNumber(),
+          location.getPosition(),
+          node.getText());
     }
     if (aggregateStrategyType != null) {
       // The expandAggregateColumns method does the processing, so nothing is done here.
@@ -195,7 +199,11 @@ public abstract class AbstractSelectQuery extends AbstractQuery implements Selec
     if (entityType == null) {
       SqlLocation location = node.getLocation();
       throw new SqlBuildException(
-          Message.DOMA2144, location.getSql(), location.getLineNumber(), location.getPosition());
+          Message.DOMA2144,
+          location.getSql(),
+          location.getLineNumber(),
+          location.getPosition(),
+          node.getText());
     }
     if (aggregateStrategyType == null) {
       return List.of();
