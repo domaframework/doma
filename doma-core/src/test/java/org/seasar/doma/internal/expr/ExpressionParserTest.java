@@ -1079,6 +1079,22 @@ public class ExpressionParserTest {
   }
 
   @Test
+  public void testIntOutOfRange() {
+    ExpressionParser parser = new ExpressionParser("2147483648");
+    var ex = assertThrows(ExpressionException.class, parser::parse);
+    System.out.println(ex.getMessage());
+    assertEquals(Message.DOMA3012, ex.getMessageResource());
+  }
+
+  @Test
+  public void testLongOutOfRange() {
+    ExpressionParser parser = new ExpressionParser("1 + -9223372036854775809L");
+    var ex = assertThrows(ExpressionException.class, parser::parse);
+    System.out.println(ex.getMessage());
+    assertEquals(Message.DOMA3012, ex.getMessageResource());
+  }
+
+  @Test
   public void testDoubleWithoutSuffix() {
     ExpressionParser parser = new ExpressionParser("3.14");
     var ex = assertThrows(ExpressionException.class, parser::parse);
@@ -1111,6 +1127,39 @@ public class ExpressionParserTest {
     ExpressionEvaluator evaluator = new ExpressionEvaluator();
     EvaluationResult result = evaluator.evaluate(node);
     assertEquals("initial", result.getValue().toString());
+  }
+
+  @Test
+  public void testNewWithWhitespaceInClassName() {
+    ExpressionParser parser = new ExpressionParser("new java.lang .StringBuilder(\"initial\")");
+    ExpressionNode node = parser.parse();
+    ExpressionEvaluator evaluator = new ExpressionEvaluator();
+    EvaluationResult result = evaluator.evaluate(node);
+    assertEquals("initial", result.getValue().toString());
+  }
+
+  @Test
+  public void testNew_parensNotFound() {
+    ExpressionParser parser = new ExpressionParser("new java.lang.String");
+    var ex = assertThrows(ExpressionException.class, parser::parse);
+    System.out.println(ex.getMessage());
+    assertEquals(Message.DOMA3035, ex.getMessageResource());
+  }
+
+  @Test
+  public void testNew_parensNotFound_followedByOperator() {
+    ExpressionParser parser = new ExpressionParser("new java.lang.String == null");
+    var ex = assertThrows(ExpressionException.class, parser::parse);
+    System.out.println(ex.getMessage());
+    assertEquals(Message.DOMA3035, ex.getMessageResource());
+  }
+
+  @Test
+  public void testNew_parensNotFound_operatorBeforeParens() {
+    ExpressionParser parser = new ExpressionParser("new java.lang.String + (1)");
+    var ex = assertThrows(ExpressionException.class, parser::parse);
+    System.out.println(ex.getMessage());
+    assertEquals(Message.DOMA3035, ex.getMessageResource());
   }
 
   @Test

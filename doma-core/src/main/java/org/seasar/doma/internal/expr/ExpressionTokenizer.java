@@ -75,9 +75,25 @@ public class ExpressionTokenizer {
   private boolean binaryOpAvailable;
 
   public ExpressionTokenizer(String expression) {
+    this(expression, 0);
+  }
+
+  /**
+   * Creates a tokenizer that starts at {@code startPosition} of {@code expression}.
+   *
+   * <p>The tokens, the positions, and the expression in error messages all refer to the whole
+   * {@code expression}.
+   *
+   * @param expression the whole expression
+   * @param startPosition the position to start tokenizing at
+   */
+  public ExpressionTokenizer(String expression, int startPosition) {
     assertNotNull(expression);
     this.expression = expression;
     buf = CharBuffer.wrap(expression);
+    buf.position(startPosition);
+    position = startPosition;
+    tokenStartIndex = startPosition;
     peek();
   }
 
@@ -472,6 +488,8 @@ public class ExpressionTokenizer {
           throw new ExpressionException(Message.DOMA3025, expression, buf.position());
         }
       }
+      // The name runs to the end of the expression, so no "(" follows it
+      throw new ExpressionException(Message.DOMA3025, expression, buf.position());
     } else {
       throw new ExpressionException(Message.DOMA3024, expression, buf.position(), c1);
     }

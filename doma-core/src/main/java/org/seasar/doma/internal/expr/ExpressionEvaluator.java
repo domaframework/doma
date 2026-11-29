@@ -148,7 +148,12 @@ public class ExpressionEvaluator implements ExpressionNodeVisitor<EvaluationResu
     } catch (ClassCastException e) {
       ExpressionLocation location = node.getLocation();
       throw new ExpressionException(
-          Message.DOMA3008, e, location.getExpression(), node.getExpression(), e);
+          Message.DOMA3008,
+          e,
+          location.getExpression(),
+          location.getPosition(),
+          node.getExpression(),
+          e);
     }
   }
 
@@ -171,7 +176,12 @@ public class ExpressionEvaluator implements ExpressionNodeVisitor<EvaluationResu
     } catch (ClassCastException e) {
       ExpressionLocation location = node.getLocation();
       throw new ExpressionException(
-          Message.DOMA3008, e, location.getExpression(), node.getExpression(), e);
+          Message.DOMA3008,
+          e,
+          location.getExpression(),
+          location.getPosition(),
+          node.getExpression(),
+          e);
     }
   }
 
@@ -889,7 +899,14 @@ public class ExpressionEvaluator implements ExpressionNodeVisitor<EvaluationResu
       assertTrue(isAcceptable(valueClass));
       this.priority = priorityMap.get(valueClass);
       this.operatorNode = operatorNode;
-      this.numberValue = widenValue(value, valueClass);
+      BigDecimal numberValue = null;
+      try {
+        numberValue = widenValue(value, valueClass);
+      } catch (NumberFormatException e) {
+        // A double or float value is NaN or infinite, which BigDecimal cannot represent
+        handleArithmeticException(e);
+      }
+      this.numberValue = numberValue;
       this.realClass = valueClass;
     }
 
@@ -997,7 +1014,7 @@ public class ExpressionEvaluator implements ExpressionNodeVisitor<EvaluationResu
       return createEvaluationResult(other, newValue);
     }
 
-    protected void handleArithmeticException(ArithmeticException e) {
+    protected void handleArithmeticException(RuntimeException e) {
       ExpressionLocation location = operatorNode.getLocation();
       throw new ExpressionException(
           Message.DOMA3014,
