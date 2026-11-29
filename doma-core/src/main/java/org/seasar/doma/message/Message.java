@@ -291,6 +291,9 @@ public enum Message implements MessageResource {
       "Failed to parse the SQL on line {1} at column {2}. The expression is not found in \"/*%if ...*/\". SQL=[{0}]"),
   DOMA2242(
       "Failed to parse the SQL on line {1} at column {2}. The expression is not found in \"/*%elseif ...*/\". SQL=[{0}]"),
+  DOMA2243(
+      "Failed to build the SQL on line {1} at column {2}. "
+          + "The expression \"{3}\" is evaluated as null, but it must be a subtype of either java.lang.Iterable or an array type that is not null. SQL=[{0}]"),
 
   // expression
   DOMA3001(

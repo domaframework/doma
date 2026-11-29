@@ -35,6 +35,7 @@ import org.seasar.doma.internal.jdbc.mock.MockConfig;
 import org.seasar.doma.internal.util.ResourceUtil;
 import org.seasar.doma.jdbc.JdbcException;
 import org.seasar.doma.jdbc.PreparedSql;
+import org.seasar.doma.jdbc.SqlBuildException;
 import org.seasar.doma.jdbc.SqlBuilderSettings;
 import org.seasar.doma.jdbc.SqlKind;
 import org.seasar.doma.jdbc.SqlLogType;
@@ -164,6 +165,36 @@ public class SqlParserTest {
     assertEquals("select * from aaa where ename in (null)", sql.getRawSql());
     assertEquals("select * from aaa where ename in (null)", sql.getFormattedSql());
     assertEquals(0, sql.getParameters().size());
+  }
+
+  @Test
+  public void testBindVariable_in_null_iterable() {
+    SqlBuildException e =
+        buildAndFail(
+            "select * from aaa where ename in /*names*/('aaa', 'bbb')",
+            new Value(List.class, null));
+    System.out.println(e.getMessage());
+    assertEquals(Message.DOMA2243, e.getMessageResource());
+    assertEquals(1, e.getLineNumber());
+    assertEquals(42, e.getColumnNumber());
+  }
+
+  @Test
+  public void testBindVariable_in_null_array() {
+    SqlBuildException e =
+        buildAndFail(
+            "select * from aaa where ename in /*names*/('aaa', 'bbb')",
+            new Value(String[].class, null));
+    assertEquals(Message.DOMA2243, e.getMessageResource());
+  }
+
+  @Test
+  public void testBindVariable_in_null_notIterable() {
+    SqlBuildException e =
+        buildAndFail(
+            "select * from aaa where ename in /*names*/('aaa', 'bbb')",
+            new Value(String.class, null));
+    assertEquals(Message.DOMA2112, e.getMessageResource());
   }
 
   @Test
@@ -824,6 +855,25 @@ public class SqlParserTest {
     assertEquals("aaa", sql.getParameters().get(0).getWrapper().get());
     assertEquals("bbb", sql.getParameters().get(1).getWrapper().get());
     assertEquals("ccc", sql.getParameters().get(2).getWrapper().get());
+  }
+
+  @Test
+  public void testFor_null_iterable() {
+    SqlBuildException e =
+        buildAndFail(
+            "select * from aaa where /*%for n : names*/name = /*n*/'a' /*%end*/",
+            new Value(List.class, null));
+    System.out.println(e.getMessage());
+    assertEquals(Message.DOMA2243, e.getMessageResource());
+  }
+
+  @Test
+  public void testFor_null_array() {
+    SqlBuildException e =
+        buildAndFail(
+            "select * from aaa where /*%for n : names*/name = /*n*/'a' /*%end*/",
+            new Value(int[].class, null));
+    assertEquals(Message.DOMA2243, e.getMessageResource());
   }
 
   @Test
@@ -2022,5 +2072,15 @@ public class SqlParserTest {
     AAA,
     BBB,
     CCC
+  }
+
+  private SqlBuildException buildAndFail(String testSql, Value value) {
+    ExpressionEvaluator evaluator = new ExpressionEvaluator();
+    evaluator.add("names", value);
+    SqlNode sqlNode = new SqlParser(testSql).parse();
+    NodePreparedSqlBuilder builder =
+        new NodePreparedSqlBuilder(
+            config, SqlKind.SELECT, "dummyPath", evaluator, SqlLogType.FORMATTED);
+    return assertThrows(SqlBuildException.class, () -> builder.build(sqlNode, Function.identity()));
   }
 }

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  doma-docs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 14:43+0900\n"
+"POT-Creation-Date: 2026-11-29 15:15+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language: ja_JP\n"
@@ -196,111 +196,111 @@ msgstr ""
 msgid "The RDBMS names are stem from dialects:"
 msgstr "RDBMS 名は ダイアレクト に由来しています。"
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "RDBMS"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "Dialect"
 msgstr "ダイアレクト"
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "RDBMS Name"
 msgstr "RDBMS名"
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "DB2"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "Db2Dialect"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "db2"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "H2 Database"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "H2Dialect"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "h2"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "HSQLDB"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "HsqldbDialect"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "hsqldb"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "Microsoft SQL Server"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "MssqlDialect"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "mssql"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "MySQL"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "MySqlDialect"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "mysql"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "Oracle Database"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "OracleDialect"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "oracle"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "PostgreSQL"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "PostgresDialect"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "postgres"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "SQLite"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "SqliteDialect"
 msgstr ""
 
-#: ../../sql.md:3
+#: ../../sql.md:104
 msgid "sqlite"
 msgstr ""
 
@@ -314,21 +314,28 @@ msgid ""
 "can get the SQL file paths of DAO methods with "
 "`org.seasar.doma.jdbc.SqlFilePaths` instead of reimplementing the rules "
 "above:"
-msgstr "エディタプラグインやリンターなど、Doma のプロジェクトを扱うツールは、上記の規則を実装し直す代わりに、`org.seasar.doma.jdbc.SqlFilePaths` を使って DAO メソッドの SQL ファイルのパスを取得できます。"
+msgstr ""
+"エディタプラグインやリンターなど、Doma "
+"のプロジェクトを扱うツールは、上記の規則を実装し直す代わりに、`org.seasar.doma.jdbc.SqlFilePaths` を使って "
+"DAO メソッドの SQL ファイルのパスを取得できます。"
 
 #: ../../sql.md:131
 msgid ""
 "`candidates` returns the paths in the order Doma looks them up, so a tool"
 " can choose the first one that exists in its own file system, such as a "
 "source tree."
-msgstr "`candidates` は Doma が探す順にパスを返します。そのため、ツールはソースツリーなど自身のファイルシステムに存在する最初のパスを選べます。"
+msgstr ""
+"`candidates` は Doma "
+"が探す順にパスを返します。そのため、ツールはソースツリーなど自身のファイルシステムに存在する最初のパスを選べます。"
 
 #: ../../sql.md:134
 msgid ""
 "Pass the canonical name of the DAO interface, as returned by "
 "`Class#getCanonicalName()`. For a nested interface, it differs from the "
 "name returned by `Class#getName()`."
-msgstr "DAOインターフェースの名前には、`Class#getCanonicalName()` が返す正規名を渡してください。ネストしたインターフェースでは、この名前は `Class#getName()` が返す名前と異なります。"
+msgstr ""
+"DAOインターフェースの名前には、`Class#getCanonicalName()` "
+"が返す正規名を渡してください。ネストしたインターフェースでは、この名前は `Class#getName()` が返す名前と異なります。"
 
 #: ../../sql.md:137
 msgid ""
@@ -451,7 +458,7 @@ msgid ""
 "classes](domain.md) is recognised as a bind variable."
 msgstr "型が [basic](basic.md) または [domain](domain.md) のいずれかのパラメータはバインド変数として認識されます。"
 
-#: ../../sql.md:203 ../../sql.md:227 ../../sql.md:258 ../../sql.md:296
+#: ../../sql.md:203 ../../sql.md:227 ../../sql.md:265 ../../sql.md:303
 msgid "The following example is the pair of a DAO method and an SQL template:"
 msgstr "次の例は、DAO メソッドと SQL テンプレートのペアです。"
 
@@ -491,10 +498,25 @@ msgid ""
 msgstr "`employeeIdList` が空の場合、実行時に IN 句は `in (null)` に置き換えられます。"
 
 #: ../../sql.md:251
+#, python-format
+msgid ""
+"A DAO method parameter of type `java.lang.Iterable` or an array type must"
+" not be `null`; the generated code throws `DomaNullPointerException`. If "
+"the expression evaluates to `null` in runtime, for example a field of a "
+"parameter object, a `SqlBuildException` is thrown. To omit the condition "
+"in that case, enclose it in a condition directive such as `/*%if "
+"condition.employeeIdList != null*/`."
+msgstr ""
+"`java.lang.Iterable` のサブタイプまたは配列型の DAO メソッドのパラメータは `null` にできません。生成されたコードが "
+"`DomaNullPointerException` をスローします。パラメータオブジェクトのフィールドなど、実行時に式が `null` "
+"と評価された場合は、`SqlBuildException` がスローされます。その場合に条件を省略するには、`/*%if "
+"condition.employeeIdList != null*/` のような条件ディレクティブで囲みます。"
+
+#: ../../sql.md:258
 msgid "Literal variable directive"
 msgstr "リテラル変数ディレクティブ"
 
-#: ../../sql.md:253
+#: ../../sql.md:260
 msgid ""
 "The literal variable directive is written in the format `/*^...*/`. The "
 "expression enclosed between `/*^` and `*/` is evaluated, and its result "
@@ -506,22 +528,22 @@ msgstr ""
 "で囲まれた式を評価し、その評価結果をリテラル形式に変換してSQL文に埋め込みます。ディレクティブの後にはテスト "
 "データを続ける必要がありますが、テスト データは実行時には使用されません。"
 
-#: ../../sql.md:268 ../../sql.md:306
+#: ../../sql.md:275 ../../sql.md:313
 msgid "The DAO method is invoked as follows:"
 msgstr "DAO メソッドは次のように呼び出されます。"
 
-#: ../../sql.md:275 ../../sql.md:315 ../../sql.md:692 ../../sql.md:704
-#: ../../sql.md:740
+#: ../../sql.md:282 ../../sql.md:322 ../../sql.md:700 ../../sql.md:712
+#: ../../sql.md:748
 msgid "The generated SQL statement is as follows:"
 msgstr "生成される SQL ステートメントは次のとおりです。"
 
-#: ../../sql.md:282
+#: ../../sql.md:289
 msgid ""
 "Literal variable directives are helpful to avoid bind variables and fix "
 "SQL plans."
 msgstr "リテラル変数ディレクティブは、バインド変数を回避し、SQL 実行計画を固定するのに役立ちます。"
 
-#: ../../sql.md:286
+#: ../../sql.md:293
 msgid ""
 "Literal variable directives do not escape parameters for SQL injection. "
 "But the directives reject parameters containing the single quotation `'`."
@@ -529,11 +551,11 @@ msgstr ""
 "リテラル変数ディレクティブは、SQL インジェクションを引き起こす可能性のある文字列をエスケープしません。ただし、ディレクティブは一重引用符 "
 "`'` を含むパラメータを拒否します。"
 
-#: ../../sql.md:290
+#: ../../sql.md:297
 msgid "Embedded variable directive"
 msgstr "埋め込み変数ディレクティブ"
 
-#: ../../sql.md:292
+#: ../../sql.md:299
 msgid ""
 "The embedded variable directive is written in the format `/*#...*/`. The "
 "expression enclosed between `/*#` and `*/` is evaluated, and its result "
@@ -542,49 +564,49 @@ msgstr ""
 "埋込み変数ディレクティブは `/*#...*/` の形式で表現します。 `/*#` と `*/` "
 "で囲まれた式が評価され、その評価結果がSQL文に埋め込まれます。"
 
-#: ../../sql.md:322
+#: ../../sql.md:329
 msgid ""
 "Embedded variable directives are helpful to build SQL fragments such as "
 "ORDER BY clause."
 msgstr "埋め込み変数ディレクティブは、ORDER BY 句などの SQL フラグメントを構築するのに役立ちます。"
 
-#: ../../sql.md:326
+#: ../../sql.md:333
 msgid ""
 "To prevent SQL injection vulnerabilities, embedded variable directives "
 "reject parameters containing any of the following characters or "
 "sequences:"
 msgstr "SQL インジェクションの脆弱性を防ぐために、埋め込み変数ディレクティブは次の文字またはシーケンスを含むパラメータを拒否します。"
 
-#: ../../sql.md:329
+#: ../../sql.md:336
 msgid "Single quotation mark `'`"
 msgstr "一重引用符 `'`"
 
-#: ../../sql.md:330
+#: ../../sql.md:337
 msgid "Semicolon `;`"
 msgstr "セミコロン `;`"
 
-#: ../../sql.md:331
+#: ../../sql.md:338
 msgid "Double hyphen `--`"
 msgstr "ダブルハイフン `--`"
 
-#: ../../sql.md:332
+#: ../../sql.md:339
 msgid "Slash followed by an asterisk `/*`"
 msgstr "スラッシュとアスタリスク `/*`"
 
-#: ../../sql.md:335
+#: ../../sql.md:342
 msgid "Condition directive"
 msgstr "条件ディレクティブ"
 
-#: ../../sql.md:337
+#: ../../sql.md:344
 msgid "Condition directive allows you to build SQL statements conditionally."
 msgstr "条件ディレクティブを使用すると、条件に基づいて SQL ステートメントを作成できます。"
 
-#: ../../sql.md:339 ../../sql.md:541 ../../sql.md:662 ../../sql.md:717
-#: ../../sql.md:753
+#: ../../sql.md:346 ../../sql.md:548 ../../sql.md:670 ../../sql.md:725
+#: ../../sql.md:761
 msgid "Synopsis"
 msgstr "概要"
 
-#: ../../sql.md:353
+#: ../../sql.md:360
 msgid ""
 "The expressions `condition`, `condition2`, and `condition3` must evaluate"
 " to either a primitive `boolean` or `java.lang.Boolean` object."
@@ -592,44 +614,44 @@ msgstr ""
 "式 `condition`, `condition2`, および `condition3` は、`boolean` または "
 "`java.lang.Boolean` のいずれかに評価される必要があります。"
 
-#: ../../sql.md:356
+#: ../../sql.md:363
 msgid "The `elseif` directives and the `else` directive are optional."
 msgstr "`elseif` ディレクティブと `else` ディレクティブはオプションです。"
 
-#: ../../sql.md:358
+#: ../../sql.md:365
 msgid "if"
 msgstr ""
 
-#: ../../sql.md:360 ../../sql.md:385 ../../sql.md:472 ../../sql.md:496
-#: ../../sql.md:565 ../../sql.md:600 ../../sql.md:627 ../../sql.md:759
+#: ../../sql.md:367 ../../sql.md:392 ../../sql.md:479 ../../sql.md:503
+#: ../../sql.md:573 ../../sql.md:608 ../../sql.md:635 ../../sql.md:767
 msgid "Suppose you have the following SQL template:"
 msgstr "次の SQL テンプレートがあるとします。"
 
-#: ../../sql.md:369
+#: ../../sql.md:376
 msgid ""
 "If the `employeeId` is not `null`, the generated SQL statement is as "
 "follows:"
 msgstr "`employeeId` が `null` でない場合、生成される SQL ステートメントは次のようになります。"
 
-#: ../../sql.md:375
+#: ../../sql.md:382
 msgid "If the `employeeId` is `null`, the generated SQL statement is as follows:"
 msgstr "`employeeId` が `null` の場合、生成される SQL ステートメントは次のようになります。"
 
-#: ../../sql.md:381
+#: ../../sql.md:388
 msgid "The SQL keyword `where` is removed automatically."
 msgstr "SQL キーワード `where` は自動的に削除されます。"
 
-#: ../../sql.md:383
+#: ../../sql.md:390
 msgid "elseif and else"
 msgstr "elseifとelse"
 
-#: ../../sql.md:404
+#: ../../sql.md:411
 msgid ""
 "If the `employeeId != null` is evaluated `true`, the generated SQL "
 "statement is as follows:"
 msgstr "`employeeId != null` が `true` と評価された場合、生成される SQL ステートメントは次のようになります。"
 
-#: ../../sql.md:415
+#: ../../sql.md:422
 msgid ""
 "If the `employeeId == null && department_id != null` is evaluated `true`,"
 " the generated SQL statement is as follows:"
@@ -637,13 +659,13 @@ msgstr ""
 "`employeeId == null && department_id != null` が  `true` と評価された場合、生成される "
 "SQL ステートメントは次のようになります。"
 
-#: ../../sql.md:427
+#: ../../sql.md:434
 msgid ""
 "The SQL keyword `and` followed by `department_id` is removed "
 "automatically:"
 msgstr "SQL キーワード `and` と `department_id` は自動的に削除されます。"
 
-#: ../../sql.md:429
+#: ../../sql.md:436
 msgid ""
 "If the `employeeId == null && department_id == null` is evaluated `true`,"
 " the generated SQL statement is as follows:"
@@ -651,92 +673,92 @@ msgstr ""
 "`employeeId == null && department_id == null`  が `true` と評価された場合、生成される "
 "SQL ステートメントは次のようになります。"
 
-#: ../../sql.md:441
+#: ../../sql.md:448
 msgid ""
 "The SQL keyword `and` followed by `department_id` is automatically "
 "removed."
 msgstr "SQL キーワード `and` の次に続く `departmentId` が自動的に削除されます。"
 
-#: ../../sql.md:443
+#: ../../sql.md:450
 msgid "Nested condition directive"
 msgstr "入れ子になった条件ディレクティブ"
 
-#: ../../sql.md:445
+#: ../../sql.md:452
 msgid "You can nest condition directives as follows:"
 msgstr "次のように条件ディレクティブをネストできます。"
 
-#: ../../sql.md:461
+#: ../../sql.md:468
 msgid "Removal of clauses on the condition directive"
 msgstr "条件ディレクティブの句の削除"
 
-#: ../../sql.md:463
+#: ../../sql.md:470
 msgid ""
 "The following clauses may become unnecessary when using condition "
 "directives:"
 msgstr "条件ディレクティブでは次の句が不要になる場合があります:"
 
-#: ../../sql.md:465 ../../sql.md:593
+#: ../../sql.md:472 ../../sql.md:601
 msgid "WHERE"
 msgstr ""
 
-#: ../../sql.md:466 ../../sql.md:594
+#: ../../sql.md:473 ../../sql.md:602
 msgid "HAVING"
 msgstr ""
 
-#: ../../sql.md:467 ../../sql.md:595
+#: ../../sql.md:474 ../../sql.md:603
 msgid "ORDER BY"
 msgstr ""
 
-#: ../../sql.md:468 ../../sql.md:596
+#: ../../sql.md:475 ../../sql.md:604
 msgid "GROUP BY"
 msgstr ""
 
-#: ../../sql.md:470
+#: ../../sql.md:477
 msgid "In such cases, these clauses are automatically removed."
 msgstr "このような場合、これらの節は自動的に削除されます。"
 
-#: ../../sql.md:481 ../../sql.md:506
+#: ../../sql.md:488 ../../sql.md:513
 msgid ""
 "If the `employeeId != null` is evaluated `false`, the generated SQL "
 "statement is as follows:"
 msgstr "`employeeId != null` が `false` と評価された場合、生成される SQL ステートメントは次のようになります。"
 
-#: ../../sql.md:488
+#: ../../sql.md:495
 #, python-format
 msgid ""
 "Because the SQL clause `where` followed by `/*%if ...*/` is unnecessary, "
 "it is removed automatically."
 msgstr "SQL 句 `where` の後に `/* %if ...*/` が続く部分は不要なため、自動的に削除されます。"
 
-#: ../../sql.md:491
+#: ../../sql.md:498
 msgid "Removal of AND and OR keywords on the condition directives"
 msgstr "条件ディレクティブの AND および OR キーワードの削除"
 
-#: ../../sql.md:493
+#: ../../sql.md:500
 msgid ""
 "AND and OR keywords may become unnecessary when using condition "
 "directives. In such cases, these keywords are automatically removed."
 msgstr "AND キーワードと OR キーワードは、条件ディレクティブでは不要になる場合があります。その場合は自動的に削除されます。"
 
-#: ../../sql.md:513
+#: ../../sql.md:520
 #, python-format
 msgid ""
 "Because the SQL keyword `and` following `/*%end*/` is unnecessary, it is "
 "removed automatically."
 msgstr "`/* %end*/` に続くSQLキーワード `and` は不要なため、自動的に削除されます。"
 
-#: ../../sql.md:516
+#: ../../sql.md:523
 msgid "Restriction on condition directive"
 msgstr "条件ディレクティブの制限"
 
-#: ../../sql.md:518
+#: ../../sql.md:525
 #, python-format
 msgid ""
 "The `/*%if condition*/` and `/*%end*/` directives must be included in the"
 " same SQL clause and at the same statement level."
 msgstr "`/*%if condition*/` と `/*%end*/` は、同じ SQL 句および同じステートメントレベルに含める必要があります。"
 
-#: ../../sql.md:521
+#: ../../sql.md:528
 #, python-format
 msgid ""
 "The following template is invalid, because `/*%if condition*/` is in the "
@@ -745,7 +767,7 @@ msgstr ""
 "次のテンプレートは無効です。 `/* %if condition*/` が FROM 句にあり、`/* %end*/` が WHERE "
 "句にあるためです。"
 
-#: ../../sql.md:529
+#: ../../sql.md:536
 #, python-format
 msgid ""
 "The following template is invalid, because `/*%if condition*/` is in the "
@@ -754,23 +776,25 @@ msgstr ""
 "次のテンプレートは、外側のステートメントに `/* %if condition*/` があり、内側のステートメントに `/* %end*/` "
 "があるため、無効です。"
 
-#: ../../sql.md:537
+#: ../../sql.md:544
 msgid "Loop directive"
 msgstr "ループディレクティブ"
 
-#: ../../sql.md:539
+#: ../../sql.md:546
 msgid "The loop directive allows you to build SQL statements using loops."
 msgstr "ループディレクティブを使用すると、ループを使用して SQL ステートメントを構築できます。"
 
-#: ../../sql.md:549
+#: ../../sql.md:556
 msgid ""
 "Here, `item` is the loop variable. The expression `sequence` must "
-"evaluate to a subtype of `java.lang.Iterable` or an array type."
+"evaluate to a subtype of `java.lang.Iterable` or an array type. If it "
+"evaluates to `null`, a `SqlBuildException` is thrown in runtime."
 msgstr ""
 "ここで、`item` はループ変数です。式 `sequence` は `java.lang.Iterable` "
-"のサブタイプまたは配列型として評価される必要があります。"
+"のサブタイプまたは配列型として評価される必要があります。`null` と評価された場合は、実行時に `SqlBuildException` "
+"がスローされます。"
 
-#: ../../sql.md:552
+#: ../../sql.md:560
 #, python-format
 msgid ""
 "Inside the loop (between `/*%for item : sequence*/` and `/*%end*/`), two "
@@ -781,7 +805,7 @@ msgstr "`/*%for item : sequence*/` と `/*%end*/` の間のループ内部には
 msgid "item_index"
 msgstr ""
 
-#: ../../sql.md:557
+#: ../../sql.md:565
 msgid "The index (0-based number) of the current item in the loop"
 msgstr "ループ内の現在の項目のインデックス (0 から始まる番号)"
 
@@ -789,172 +813,172 @@ msgstr "ループ内の現在の項目のインデックス (0 から始まる�
 msgid "item_has_next"
 msgstr ""
 
-#: ../../sql.md:558
+#: ../../sql.md:566
 msgid ""
 "Boolean value that tells if the current item is the last in the sequence "
 "or not"
 msgstr "現在の項目がシーケンスの最後であるかどうかを示すブール値"
 
-#: ../../sql.md:561
+#: ../../sql.md:569
 msgid "The prefix `item` indicates the name of the loop variable."
 msgstr "接頭辞 `item` はループ変数の名前を示します。"
 
-#: ../../sql.md:563
+#: ../../sql.md:571
 msgid "for and item_has_next"
 msgstr "for と item_has_next"
 
-#: ../../sql.md:577
+#: ../../sql.md:585
 msgid ""
 "If the sequence `names` contains three items, the generated SQL statement"
 " is as follows:"
 msgstr "シーケンス `names` に 3 つの項目が含まれる場合、生成される SQL ステートメントは次のようになります。"
 
-#: ../../sql.md:589
+#: ../../sql.md:597
 msgid "Removal of clauses in the loop directive"
 msgstr "ループディレクティブの句の削除"
 
-#: ../../sql.md:591
+#: ../../sql.md:599
 msgid "The following clauses can become unnecessary in the loop directive:"
 msgstr "ループ ディレクティブでは次の句が不要になる場合があります。"
 
-#: ../../sql.md:598
+#: ../../sql.md:606
 msgid "In such cases, these clauses are removed automatically."
 msgstr "そのような場合には、これらの句は自動的に削除されます。"
 
-#: ../../sql.md:612 ../../sql.md:641
+#: ../../sql.md:620 ../../sql.md:649
 msgid ""
 "If the sequence `names` is empty, the generated SQL statement is as "
 "follows:"
 msgstr "シーケンス `names` が空の場合、生成される SQL ステートメントは次のようになります。"
 
-#: ../../sql.md:619
+#: ../../sql.md:627
 #, python-format
 msgid ""
 "Because the SQL clause `where` followed by `/*%for ...*/` is unnecessary,"
 " it is removed automatically."
 msgstr "SQL 句 `where` の後に `/* %for ...*/` が続く部分は不要なため、自動的に削除されます。"
 
-#: ../../sql.md:622
+#: ../../sql.md:630
 msgid "Removal of AND and OR keywords in the loop directive"
 msgstr "ループディレクティブの AND および OR キーワードの削除"
 
-#: ../../sql.md:624
+#: ../../sql.md:632
 msgid ""
 "AND and OR keywords can become unnecessary in the loop directive. In such"
 " cases, these keywords are removed automatically."
 msgstr "AND キーワードと OR キーワードは、ループ ディレクティブでは不要になる場合があります。その場合は自動的に削除されます。"
 
-#: ../../sql.md:648
+#: ../../sql.md:656
 #, python-format
 msgid ""
 "Because the SQL keyword `or` following `/*%end*/` is unnecessary, it is "
 "removed automatically."
 msgstr "`/* %end*/` に続く SQL キーワード `or` は不要なため、自動的に削除されます。"
 
-#: ../../sql.md:651
+#: ../../sql.md:659
 msgid "Restriction on loop directive"
 msgstr "ループディレクティブの制限事項"
 
-#: ../../sql.md:653
+#: ../../sql.md:661
 #, python-format
 msgid ""
 "`/*%for ...*/` and `/*%end*/` must be included in the same SQL clause and"
 " at the same statement level."
 msgstr "`/* %for ...*/` と `/* %end*/` は、同じ SQL 句および同じ文レベルに含める必要があります。"
 
-#: ../../sql.md:656
+#: ../../sql.md:664
 msgid "See also [Restriction on condition directive]."
 msgstr "[条件ディレクティブの制限](#restriction-on-condition-directive) も参照してください。"
 
-#: ../../sql.md:658
+#: ../../sql.md:666
 msgid "Expansion directive"
 msgstr "選択カラムリスト展開ディレクティブ"
 
-#: ../../sql.md:660
+#: ../../sql.md:668
 msgid ""
 "The expansion directive automatically generates a column list for the "
 "SELECT clause based on an entity definition."
 msgstr "選択カラムリスト展開ディレクティブは、エンティティ定義に基づいてSELECT句の列リストを自動生成します。"
 
-#: ../../sql.md:668
+#: ../../sql.md:676
 msgid ""
 "The expression `alias` is optional. When specified, it must evaluate to a"
 " `java.lang.String`."
 msgstr "式 `alias` はオプションです。指定した場合は、 `java.lang.String` として評価される必要があります。"
 
-#: ../../sql.md:671
+#: ../../sql.md:679
 msgid "The directive must be followed by an asterisk `*`."
 msgstr "ディレクティブの後にはアスタリスク `*` を付ける必要があります。"
 
-#: ../../sql.md:675
+#: ../../sql.md:683
 msgid "expand"
 msgstr ""
 
-#: ../../sql.md:677 ../../sql.md:725
+#: ../../sql.md:685 ../../sql.md:733
 msgid ""
 "Suppose you have the following SQL template and the entity class mapped "
 "to the template:"
 msgstr "次の SQL テンプレートと、そのテンプレートにマップされたエンティティ クラスがあるとします。"
 
-#: ../../sql.md:698
+#: ../../sql.md:706
 msgid ""
 "If you specify an alias to the table, specify same alias to the expansion"
 " directive:"
 msgstr "テーブルに別名を指定する場合は、展開ディレクティブにも同じ別名を指定します。"
 
-#: ../../sql.md:712
+#: ../../sql.md:720
 msgid "Population directive"
 msgstr "更新カラムリスト生成ディレクティブ"
 
-#: ../../sql.md:714
+#: ../../sql.md:722
 msgid ""
 "The population directive automatically generates a column list for the "
 "UPDATE SET clause based on an entity definition."
 msgstr "更新カラムリスト生成ディレクティブは、エンティティ定義に基づいてUPDATE SET句の列リストを自動生成します。"
 
-#: ../../sql.md:723
+#: ../../sql.md:731
 msgid "populate"
 msgstr ""
 
-#: ../../sql.md:748
+#: ../../sql.md:756
 msgid "Parser-level comment directive"
 msgstr "パーサーレベルコメントディレクティブ"
 
-#: ../../sql.md:750
+#: ../../sql.md:758
 msgid ""
 "The parser-level comment directive allows you to include comments in an "
 "SQL template. These comments will be removed when the template is parsed."
 msgstr "パーサーレベルのコメントディレクティブを使用すると、SQLテンプレートにコメントを含めることができ、これらのコメントはテンプレート解析時に削除されます。"
 
-#: ../../sql.md:770
+#: ../../sql.md:778
 msgid "The above SQL template is parsed into the following SQL:"
 msgstr "上記の SQL テンプレートは次の SQL に解析されます。"
 
-#: ../../sql.md:781
+#: ../../sql.md:789
 msgid "Comments"
 msgstr "コメント"
 
-#: ../../sql.md:783
+#: ../../sql.md:791
 msgid ""
 "This section explains how to distinguish between directives and normal "
 "SQL comments."
 msgstr "このセクションでは、ディレクティブと通常の SQL コメントを区別する方法を説明します。"
 
-#: ../../sql.md:785
+#: ../../sql.md:793
 msgid "Single line comment"
 msgstr "一行コメント"
 
-#: ../../sql.md:787
+#: ../../sql.md:795
 msgid ""
 "A string beginning with two hyphens `--` is always treated as a single "
 "line comment, never as a directive."
 msgstr "文字列が二重ハイフン `--` で始まる場合は常に、ディレクティブではなく、一行コメントとして扱われます。"
 
-#: ../../sql.md:790
+#: ../../sql.md:798
 msgid "Multi line comment"
 msgstr "複数行のコメント"
 
-#: ../../sql.md:792
+#: ../../sql.md:800
 msgid ""
 "If the character following `/*` is not valid as the first character in a "
 "Java identifier and is not one of `%`, `#`, `@`, `\"`, or `'`, then `/*` "
@@ -963,89 +987,89 @@ msgstr ""
 "`/*` に続く文字が Java 識別子の最初の文字として許可されておらず、かつそれが `%`、`#`、`@`、`\"`、`'` "
 "のいずれでもない場合、`/*` は複数行コメントの始まりです。"
 
-#: ../../sql.md:796
+#: ../../sql.md:804
 msgid "The following are examples of multi-line comment beginnings:"
 msgstr "以下は、複数行コメントの開始例です:"
 
-#: ../../sql.md:798
+#: ../../sql.md:806
 msgid "/\\*\\*...\\*/"
 msgstr ""
 
-#: ../../sql.md:799
+#: ../../sql.md:807
 msgid "/\\*+...\\*/"
 msgstr ""
 
-#: ../../sql.md:800
+#: ../../sql.md:808
 msgid "/\\*=...\\*/"
 msgstr ""
 
-#: ../../sql.md:801
+#: ../../sql.md:809
 msgid "/\\*:...\\*/"
 msgstr ""
 
-#: ../../sql.md:802
+#: ../../sql.md:810
 msgid "/\\*;...\\*/"
 msgstr ""
 
-#: ../../sql.md:803
+#: ../../sql.md:811
 msgid "/\\*(...\\*/"
 msgstr ""
 
-#: ../../sql.md:804
+#: ../../sql.md:812
 msgid "/\\*)...\\*/"
 msgstr ""
 
-#: ../../sql.md:805
+#: ../../sql.md:813
 msgid "/\\*&...\\*/"
 msgstr ""
 
-#: ../../sql.md:807
+#: ../../sql.md:815
 msgid "On the other hand, the following are examples of directive beginnings:"
 msgstr "一方、ディレクティブの開始例は以下の通りです。"
 
-#: ../../sql.md:809
+#: ../../sql.md:817
 msgid "/\\* ...\\*/"
 msgstr ""
 
-#: ../../sql.md:810
+#: ../../sql.md:818
 msgid "/\\*a...\\*/"
 msgstr ""
 
-#: ../../sql.md:811
+#: ../../sql.md:819
 msgid "/\\*\\$...\\*/"
 msgstr ""
 
-#: ../../sql.md:812
+#: ../../sql.md:820
 msgid "/\\*@...\\*/"
 msgstr ""
 
-#: ../../sql.md:813
+#: ../../sql.md:821
 msgid "/\\*\"...\\*/"
 msgstr ""
 
-#: ../../sql.md:814
+#: ../../sql.md:822
 msgid "/\\*'...\\*/"
 msgstr ""
 
-#: ../../sql.md:815
+#: ../../sql.md:823
 msgid "/\\*#...\\*/"
 msgstr ""
 
-#: ../../sql.md:816
+#: ../../sql.md:824
 msgid "/\\*%...\\*/"
 msgstr ""
 
-#: ../../sql.md:819
+#: ../../sql.md:827
 msgid ""
 "We recommend always using `/**...*/` for multi-line comments because it's"
 " straightforward and clearly distinguishable from directives."
 msgstr "複数行コメントには常に `/**...*/` を使用することをお勧めします。これは簡単で、ディレクティブと明確に区別できるからです。"
 
-#: ../../sql.md:822
+#: ../../sql.md:830
 msgid "doma-template module"
 msgstr "doma-template モジュール"
 
-#: ../../sql.md:824
+#: ../../sql.md:832
 msgid ""
 "The doma-template module helps obtain prepared SQL statements from SQL "
 "templates. The module only contains the following classes:"
@@ -1053,31 +1077,31 @@ msgstr ""
 "doma-template モジュールは、SQL テンプレートから準備された SQL "
 "ステートメントを構築するのに役立ちます。モジュールには次のクラスのみが含まれています。"
 
-#: ../../sql.md:827
+#: ../../sql.md:835
 msgid "SqlArgument"
 msgstr ""
 
-#: ../../sql.md:828
+#: ../../sql.md:836
 msgid "SqlStatement"
 msgstr ""
 
-#: ../../sql.md:829
+#: ../../sql.md:837
 msgid "SqlTemplate"
 msgstr ""
 
-#: ../../sql.md:831
+#: ../../sql.md:839
 msgid "Gradle"
 msgstr ""
 
-#: ../../sql.md:839
+#: ../../sql.md:847
 msgid "Usage"
 msgstr "使用法"
 
-#: ../../sql.md:852
+#: ../../sql.md:860
 msgid "Checking only the syntax"
 msgstr "構文だけをチェックする"
 
-#: ../../sql.md:854
+#: ../../sql.md:862
 msgid ""
 "To check only the syntax of a template, call `validate`. It parses the "
 "template without evaluating expressions, so you don't need to add values."
@@ -1088,7 +1112,7 @@ msgstr ""
 "を呼び出します。式を評価せずにテンプレートを解析するため、値を追加する必要はありません。テンプレートに構文エラーがある場合は、エラーの位置がわかる"
 " `SqlParseException` をスローします。"
 
-#: ../../sql.md:868
+#: ../../sql.md:876
 msgid ""
 "`execute` throws `SqlParseException` in the same way. When the template "
 "is parsed but the SQL cannot be built from it, for example because an "
