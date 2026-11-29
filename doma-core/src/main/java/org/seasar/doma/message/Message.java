@@ -49,7 +49,7 @@ public enum Message implements MessageResource {
           + "\nPATH=[{0}].\nSQL=[{1}].\nThe detailed cause is as follows: {2}"),
   DOMA2005("The SQL result is none.\nPATH=[{0}].\nSQL=[{1}]."),
   DOMA2006("The SQL result is not a single column.\nPATH=[{0}].\nSQL=[{1}]."),
-  DOMA2008("The JDBC operation failed. The cause is as follows: {1}"),
+  DOMA2008("The JDBC operation failed. The cause is as follows: {0}"),
   DOMA2009(
       "The SQL execution failed.\nPATH=[{0}].\nSQL=[{1}].\nThe cause is as follows: {2}\nThe root cause is as follows: {3}"),
   DOMA2010("Cannot get content from the SQL template [{0}]. The cause is as follows: {1}"),
@@ -203,9 +203,9 @@ public enum Message implements MessageResource {
           + "The parenthesis is not closed. "
           + "Otherwise, the open parenthesis and the close parenthesis are not in a same directive block. SQL=[{0}]"),
   DOMA2136(
-      "The result set that is mapped to the parameter \"{0}\" of the DAO method is not returned from the stored procedure or stored function."),
+      "The result set that is mapped to the parameter \"{0}\" of the DAO method \"{1}\" is not returned from the stored procedure or stored function."),
   DOMA2137(
-      "The result set that is mapped to the parameter \"{1}\" of the DAO method is not returned from the stored procedure or stored function. "
+      "The result set that is mapped to the parameter \"{1}\" of the DAO method \"{2}\" is not returned from the stored procedure or stored function. "
           + "The index of callable statement parameters is {0}."),
   DOMA2138(
       "Failed to parse the SQL on line {1} at column {2}. "
@@ -356,7 +356,7 @@ public enum Message implements MessageResource {
   DOMA3020(
       "Failed to evaluate the expression \"{0}\" at column {1}. "
           + "Cannot execute the operator \"{2}\". "
-          + "To execute concatenation, the class of the right operand \"{3}\" must be either String, Character or char. "
+          + "To execute concatenation, the class of the right operand \"{3}\" must be either String, Character or char. It is \"{4}\". "
           + "To execute addition, both of the operands must be numeric."),
   DOMA3021(
       "Failed to analyze the expression \"{0}\" at column {1}. "
