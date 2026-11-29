@@ -248,6 +248,13 @@ the IN clause is replaced with `in (null)` in runtime:
 select * from employee where employee_id in (null)
 ```
 
+A DAO method parameter of type `java.lang.Iterable` or an array type must not be `null`;
+the generated code throws `DomaNullPointerException`.
+If the expression evaluates to `null` in runtime, for example a field of a parameter object,
+a `SqlBuildException` is thrown.
+To omit the condition in that case, enclose it in a condition directive
+such as `/*%if condition.employeeIdList != null*/`.
+
 ### Literal variable directive
 
 The literal variable directive is written in the format `/*^...*/`.
@@ -548,6 +555,7 @@ The loop directive allows you to build SQL statements using loops.
 
 Here, `item` is the loop variable.
 The expression `sequence` must evaluate to a subtype of `java.lang.Iterable` or an array type.
+If it evaluates to `null`, a `SqlBuildException` is thrown in runtime.
 
 Inside the loop (between `/*%for item : sequence*/` and `/*%end*/`),
 two additional loop variables are available:

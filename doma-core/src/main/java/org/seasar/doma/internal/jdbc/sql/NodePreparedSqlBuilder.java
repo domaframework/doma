@@ -308,6 +308,14 @@ public class NodePreparedSqlBuilder
       handleSingleValueNode(node, p, value, valueClass, valueHandler);
     } else if (node.isParensNodeIgnored()) {
       ParensNode parensNode = node.getParensNode();
+      if (value == null && (Iterable.class.isAssignableFrom(valueClass) || valueClass.isArray())) {
+        throw new SqlBuildException(
+            Message.DOMA2243,
+            location.getSql(),
+            location.getLineNumber(),
+            location.getPosition(),
+            node.getVariableName());
+      }
       OtherNode openedFragmentNode = parensNode.getOpenedFragmentNode();
       openedFragmentNode.accept(this, p);
       if (Iterable.class.isAssignableFrom(valueClass)) {
@@ -551,6 +559,16 @@ public class NodePreparedSqlBuilder
     EvaluationResult expressionResult = p.evaluate(location, forNode.getExpression());
     Object expressionValue = expressionResult.getValue();
     Class<?> expressionValueClass = expressionResult.getValueClass();
+    if (expressionValue == null
+        && (Iterable.class.isAssignableFrom(expressionValueClass)
+            || expressionValueClass.isArray())) {
+      throw new SqlBuildException(
+          Message.DOMA2243,
+          location.getSql(),
+          location.getLineNumber(),
+          location.getPosition(),
+          forNode.getExpression());
+    }
     Iterable<?> iterable;
     if (Iterable.class.isAssignableFrom(expressionValueClass)) {
       iterable = (Iterable<?>) expressionValue;
