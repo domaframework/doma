@@ -34,6 +34,7 @@ import net.jqwik.api.Arbitrary;
 import net.jqwik.api.ForAll;
 import net.jqwik.api.Property;
 import net.jqwik.api.Provide;
+import net.jqwik.api.Tag;
 import net.jqwik.api.Tuple;
 import net.jqwik.api.statistics.Statistics;
 import org.seasar.doma.internal.jdbc.sql.SqlTokenizerTableDrivenTest.Token;
@@ -44,14 +45,31 @@ import org.seasar.doma.message.Message;
  * Property-based tests for {@link SqlTokenizer}.
  *
  * <p>Inputs are built from SQL-like fragments rather than from arbitrary characters, so that most
- * of them reach the keyword, comment, quote, and directive branches. Each property runs a few
- * hundred tries with a fixed seed, so a failure in CI can be reproduced locally.
+ * of them reach the keyword, comment, quote, and directive branches.
+ *
+ * <p>Each property runs twice:
+ *
+ * <ul>
+ *   <li>a few hundred tries with a fixed seed, in {@code ./gradlew :doma-core:test}, so that the
+ *       result of a pull request does not depend on luck
+ *   <li>many tries with a new seed each time, tagged {@value #EXPLORATORY}, in {@code ./gradlew
+ *       :doma-core:exploratoryTest}, which a scheduled workflow runs to find inputs that the fixed
+ *       seed never tries
+ * </ul>
+ *
+ * <p>When an exploratory run fails, the report shows the seed and the shrunk sample. To replay it,
+ * set that seed in the {@code seed} attribute of the failed property. Add the sample to {@code
+ * SqlTokenizerTableDrivenTest} as a regression case before fixing the bug.
  */
 class SqlTokenizerPropertyTest {
+
+  static final String EXPLORATORY = "exploratory";
 
   private static final String SEED = "20261129";
 
   private static final int TRIES = 300;
+
+  private static final int EXPLORATORY_TRIES = 10_000;
 
   /** The errors that {@link SqlTokenizer} reports for malformed SQL. */
   private static final Set<Message> PARSE_ERRORS =
@@ -79,7 +97,7 @@ class SqlTokenizerPropertyTest {
           "option (");
 
   private static final List<String> SINGLE_WHITESPACES =
-      List.of(" ", "\t", "\u000B", "\f", "\u001C", "\u001F", " ", "　");
+      List.of(" ", "\t", "\u000B", "\f", "\u001C", "\u001F", "\u2003", "\u3000");
 
   // ---------------------------------------------------------------------------------------------
   // Properties
@@ -90,9 +108,13 @@ class SqlTokenizerPropertyTest {
    */
   @Property(tries = TRIES, seed = SEED)
   void tokensConcatenateToInput(@ForAll("wellFormedSql") String sql) {
-    List<Token> tokens = tokenize(sql);
-    assertEquals(sql, concat(tokens));
-    tokens.forEach(token -> assertFalse(token.text().isEmpty(), tokens::toString));
+    checkLossless(sql);
+  }
+
+  @Property(tries = EXPLORATORY_TRIES)
+  @Tag(EXPLORATORY)
+  void tokensConcatenateToInput_exploratory(@ForAll("wellFormedSql") String sql) {
+    checkLossless(sql);
   }
 
   /**
@@ -101,13 +123,13 @@ class SqlTokenizerPropertyTest {
    */
   @Property(tries = TRIES, seed = SEED)
   void tokensConcatenateToInput_adjacentFragments(@ForAll("sqlFragments") String sql) {
-    Result result = tryTokenize(sql);
-    Statistics.label("outcome").collect(result.outcome());
-    if (result.tokens() != null) {
-      assertEquals(sql, concat(result.tokens()));
-    }
-    // Make sure that the generator does not produce mostly malformed SQL
-    Statistics.label("outcome").coverage(c -> c.check("ok").percentage(p -> p > 50.0));
+    checkLosslessWhenSucceeded(sql);
+  }
+
+  @Property(tries = EXPLORATORY_TRIES)
+  @Tag(EXPLORATORY)
+  void tokensConcatenateToInput_adjacentFragments_exploratory(@ForAll("sqlFragments") String sql) {
+    checkLosslessWhenSucceeded(sql);
   }
 
   /**
@@ -116,13 +138,25 @@ class SqlTokenizerPropertyTest {
    */
   @Property(tries = TRIES, seed = SEED)
   void onlyParseErrorsAreThrown(@ForAll("sqlFragments") String sql) {
-    assertParseErrorsOnly(sql);
+    checkParseErrorsOnly(sql);
+  }
+
+  @Property(tries = EXPLORATORY_TRIES)
+  @Tag(EXPLORATORY)
+  void onlyParseErrorsAreThrown_exploratory(@ForAll("sqlFragments") String sql) {
+    checkParseErrorsOnly(sql);
   }
 
   /** The same as {@link #onlyParseErrorsAreThrown}, for any string, including surrogates. */
   @Property(tries = TRIES, seed = SEED)
   void onlyParseErrorsAreThrown_anyString(@ForAll String sql) {
-    assertParseErrorsOnly(sql);
+    checkParseErrorsOnly(sql);
+  }
+
+  @Property(tries = EXPLORATORY_TRIES)
+  @Tag(EXPLORATORY)
+  void onlyParseErrorsAreThrown_anyString_exploratory(@ForAll String sql) {
+    checkParseErrorsOnly(sql);
   }
 
   /**
@@ -135,9 +169,13 @@ class SqlTokenizerPropertyTest {
    */
   @Property(tries = TRIES, seed = SEED)
   void extraWhitespaceKeepsOtherTokens(@ForAll("spacedSql") SpacedSql spaced) {
-    List<Token> expected = withoutWhitespace(tokenize(String.join(" ", spaced.atoms())));
-    List<Token> actual = withoutWhitespace(tokenize(spaced.toSql()));
-    assertEquals(expected, actual);
+    checkExtraWhitespace(spaced);
+  }
+
+  @Property(tries = EXPLORATORY_TRIES)
+  @Tag(EXPLORATORY)
+  void extraWhitespaceKeepsOtherTokens_exploratory(@ForAll("spacedSql") SpacedSql spaced) {
+    checkExtraWhitespace(spaced);
   }
 
   /**
@@ -147,6 +185,57 @@ class SqlTokenizerPropertyTest {
    */
   @Property(tries = TRIES, seed = SEED)
   void lineNumberAndPositionPointToTokenEnd(@ForAll("wellFormedSql") String sql) {
+    checkLineNumberAndPosition(sql);
+  }
+
+  @Property(tries = EXPLORATORY_TRIES)
+  @Tag(EXPLORATORY)
+  void lineNumberAndPositionPointToTokenEnd_exploratory(@ForAll("wellFormedSql") String sql) {
+    checkLineNumberAndPosition(sql);
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Checks
+
+  private static void checkLossless(String sql) {
+    List<Token> tokens = tokenize(sql);
+    assertEquals(sql, concat(tokens));
+    tokens.forEach(token -> assertFalse(token.text().isEmpty(), tokens::toString));
+  }
+
+  private static void checkLosslessWhenSucceeded(String sql) {
+    Result result = tryTokenize(sql);
+    Statistics.label("outcome").collect(result.outcome());
+    if (result.tokens() != null) {
+      assertEquals(sql, concat(result.tokens()));
+    }
+    // Make sure that the generator does not produce mostly malformed SQL
+    Statistics.label("outcome").coverage(c -> c.check("ok").percentage(p -> p > 50.0));
+  }
+
+  private static void checkParseErrorsOnly(String sql) {
+    try {
+      List<Token> tokens = tokenize(sql);
+      assertEquals(sql, concat(tokens));
+    } catch (SqlParseException e) {
+      assertTrue(PARSE_ERRORS.contains(e.getMessageResource()), e::toString);
+      Object[] args = (Object[]) e.getArgs();
+      int lineNumber = (Integer) args[1];
+      int column = (Integer) args[2];
+      List<String> lines = splitLines(sql);
+      assertTrue(1 <= lineNumber && lineNumber <= lines.size(), e::toString);
+      int lineLength = lines.get(lineNumber - 1).length();
+      assertTrue(0 <= column && column <= lineLength + 1, e::toString);
+    }
+  }
+
+  private static void checkExtraWhitespace(SpacedSql spaced) {
+    List<Token> expected = withoutWhitespace(tokenize(String.join(" ", spaced.atoms())));
+    List<Token> actual = withoutWhitespace(tokenize(spaced.toSql()));
+    assertEquals(expected, actual);
+  }
+
+  private static void checkLineNumberAndPosition(String sql) {
     SqlTokenizer tokenizer = new SqlTokenizer(sql);
     int end = 0;
     for (SqlTokenType type = tokenizer.next(); type != EOF; type = tokenizer.next()) {
@@ -247,7 +336,7 @@ class SqlTokenizerPropertyTest {
   private Arbitrary<String> identifier() {
     return Arbitraries.strings()
         .withCharRange('a', 'z')
-        .withChars('_', '$', '.', 'あ')
+        .withChars('_', '$', '.', '\u3042')
         .ofMaxLength(6)
         .map(s -> "x_" + s);
   }
@@ -290,7 +379,7 @@ class SqlTokenizerPropertyTest {
   }
 
   private Arbitrary<String> whitespaceRun() {
-    return Arbitraries.of(" ", "  ", "\t", "\n", "\r\n", "\r", "\u000B", "\f", " ")
+    return Arbitraries.of(" ", "  ", "\t", "\n", "\r\n", "\r", "\u000B", "\f", "\u2003")
         .list()
         .ofMinSize(1)
         .ofMaxSize(3)
@@ -317,8 +406,8 @@ class SqlTokenizerPropertyTest {
             "/",
             "%",
             "\r",
-            "あ",
-            " ",
+            "\u3042",
+            "\u00A0",
             "/*^",
             "/*#",
             "/*%!",
@@ -372,22 +461,6 @@ class SqlTokenizerPropertyTest {
       return new Result(tokenize(sql), "ok");
     } catch (SqlParseException e) {
       return new Result(null, e.getMessageResource().getCode());
-    }
-  }
-
-  private static void assertParseErrorsOnly(String sql) {
-    try {
-      List<Token> tokens = tokenize(sql);
-      assertEquals(sql, concat(tokens));
-    } catch (SqlParseException e) {
-      assertTrue(PARSE_ERRORS.contains(e.getMessageResource()), e::toString);
-      Object[] args = (Object[]) e.getArgs();
-      int lineNumber = (Integer) args[1];
-      int column = (Integer) args[2];
-      List<String> lines = splitLines(sql);
-      assertTrue(1 <= lineNumber && lineNumber <= lines.size(), e::toString);
-      int lineLength = lines.get(lineNumber - 1).length();
-      assertTrue(0 <= column && column <= lineLength + 1, e::toString);
     }
   }
 

@@ -119,7 +119,8 @@ class SqlTokenizerTableDrivenTest {
 
   /** Every character that {@link SqlTokenUtil#isWhitespace(char)} accepts, plus two non-ASCII. */
   private static final List<String> SINGLE_WHITESPACES =
-      List.of(" ", "\t", "\u000B", "\f", "\u001C", "\u001D", "\u001E", "\u001F", " ", "　");
+      List.of(
+          " ", "\t", "\u000B", "\f", "\u001C", "\u001D", "\u001E", "\u001F", "\u2003", "\u3000");
 
   private static final List<String> DIRECTIVES =
       List.of("if", "for", "populate", "expand", "elseif", "else", "end");
@@ -228,7 +229,7 @@ class SqlTokenizerTableDrivenTest {
           new String[] {"\n", "\r\n"},
           new String[] {"\r", "\r"},
           new String[] {"\t", "\t"},
-          new String[] {" ", " "},
+          new String[] {"\u2003", "\u2003"},
           new String[] {"/**/", "/**/"},
           new String[] {"", "--c"},
           new String[] {"--c\n", ""},
@@ -324,7 +325,7 @@ class SqlTokenizerTableDrivenTest {
         inputs.add(s.substring(0, i) + '_' + s.substring(i + 1));
       }
       if (!s.equals("option (")) {
-        for (String suffix : List.of("_", "x", "X", "1", "'q'", "%", " ")) {
+        for (String suffix : List.of("_", "x", "X", "1", "'q'", "%", "\u00A0")) {
           inputs.add(s + suffix);
         }
       }
@@ -391,7 +392,7 @@ class SqlTokenizerTableDrivenTest {
         tokens("for  update", t(WORD, "for"), t(WHITESPACE, " "), t(WHITESPACE, " "), upd()),
         tokens("for\nupdate", t(WORD, "for"), t(EOL, "\n"), upd()),
         tokens("for\r\nupdate", t(WORD, "for"), t(EOL, "\r\n"), upd()),
-        tokens("for update", t(WORD, "for update")),
+        tokens("for\u00A0update", t(WORD, "for\u00A0update")),
         tokens("for/**/update", t(WORD, "for"), t(BLOCK_COMMENT, "/**/"), upd()),
         tokens("for updatex", t(WORD, "for"), t(WHITESPACE, " "), t(WORD, "updatex")),
         tokens("group  by", t(WORD, "group"), t(WHITESPACE, " "), t(WHITESPACE, " "), by()),
@@ -471,10 +472,10 @@ class SqlTokenizerTableDrivenTest {
         tokens("%", t(WORD, "%")),
         tokens(".", t(WORD, ".")),
         tokens("a.b", t(WORD, "a.b")),
-        tokens("あい", t(WORD, "あい")),
-        tokens(" ", t(WORD, " ")),
-        tokens(" ", t(WHITESPACE, " ")),
-        tokens("　", t(WHITESPACE, "　")),
+        tokens("\u3042\u3044", t(WORD, "\u3042\u3044")),
+        tokens("\u00A0", t(WORD, "\u00A0")),
+        tokens("\u2003", t(WHITESPACE, "\u2003")),
+        tokens("\u3000", t(WHITESPACE, "\u3000")),
         tokens("\u000B", t(WHITESPACE, "\u000B")),
         tokens("\f", t(WHITESPACE, "\f")),
         tokens("\u001C\u001F", t(WHITESPACE, "\u001C"), t(WHITESPACE, "\u001F")),

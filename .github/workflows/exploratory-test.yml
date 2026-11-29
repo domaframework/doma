@@ -1,0 +1,56 @@
+name: Exploratory Test
+
+# Runs the property-based tests tagged "exploratory" with a new seed each time, to find inputs that
+# the fixed seed in the pull request CI never tries. When it fails, the "exploratory-test" artifact
+# has the seed and the shrunk sample: add the sample to the table-driven tests as a regression case,
+# then fix the bug.
+
+on:
+  schedule:
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  JDK_DISTRIBUTION: zulu
+  JDK_VERSION_OLDEST: 17
+
+jobs:
+  exploratory-test:
+    name: Exploratory Test
+    if: github.repository == 'domaframework/doma' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Set up JDK
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: ${{ env.JDK_DISTRIBUTION }}
+          # gradle/gradle-daemon-jvm.properties pins the Gradle daemon to this JDK, found through
+          # org.gradle.java.installations.fromEnv
+          java-version: ${{ env.JDK_VERSION_OLDEST }}
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - name: Run exploratory tests
+        run: >
+          ./gradlew
+          -Porg.gradle.java.installations.fromEnv=JAVA_HOME_${{ env.JDK_VERSION_OLDEST }}_X64
+          --no-configuration-cache
+          :doma-core:exploratoryTest
+
+      - name: Upload reports
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: exploratory-test
+          path: |
+            ./doma-core/build/reports/tests/exploratoryTest
+            ./doma-core/build/test-results/exploratoryTest
