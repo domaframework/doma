@@ -362,12 +362,14 @@ public class DaoMetaFactory implements TypeElementMetaFactory<DaoMeta> {
     }
 
     Suppress suppress = interfaceElement.getAnnotation(Suppress.class);
-    Message message = Message.DOMA4220;
-    if (!isSuppressed(suppress, message)) {
+    if (!isSuppressed(suppress, Message.DOMA4220)) {
       for (String fileName : fileNames) {
         ctx.getReporter()
             .report(
-                Kind.WARNING, message, interfaceElement, new Object[] {dirPath + "/" + fileName});
+                Kind.WARNING,
+                Message.DOMA4220,
+                interfaceElement,
+                new Object[] {dirPath + "/" + fileName});
       }
     }
   }
