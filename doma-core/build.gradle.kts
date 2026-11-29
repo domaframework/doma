@@ -95,8 +95,9 @@ tasks.named("jmh") {
 // source incompatible change. Run `./gradlew :doma-core:japicmp` and open
 // build/reports/japicmp/doma-core.html. The baseline is the highest release tag (X.Y.Z) below the
 // version of this build, so it is 3.15.0 for both 3.15.1-SNAPSHOT and 3.16.0; override it with
-// -Pjapicmp.baseline=<version>. It is resolved only when the japicmp task runs, so a clone without
-// tags can still run other tasks.
+// -Pjapicmp.baseline=<version>. It is resolved only when the japicmpBaseline configuration is, so a
+// clone without tags can still run other tasks. Tools that resolve every configuration need the
+// tags or must skip it; .github/workflows/dependency-submission.yml excludes it.
 // To accept an intentional incompatible change, add the changed class to `classExcludes` or the
 // changed member to `methodExcludes`/`fieldExcludes` below, with a comment on why, and remove it
 // after the next release.
