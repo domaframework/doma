@@ -30,6 +30,8 @@ ecj = { module = "org.eclipse.jdt:ecj", version = "3.46.100" }
 
 jmh-core = { module = "org.openjdk.jmh:jmh-core", version.ref = "jmh" }
 
+jacoco-agent = { module = "org.jacoco:org.jacoco.agent", version = "0.8.16" }
+
 google-java-format = { module = "com.google.googlejavaformat:google-java-format", version = "1.28.0" }
 ktlint = { module = "com.pinterest.ktlint:ktlint-cli", version = "1.8.0" }
 
