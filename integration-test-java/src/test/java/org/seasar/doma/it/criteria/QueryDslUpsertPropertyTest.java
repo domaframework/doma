@@ -59,8 +59,9 @@ public class QueryDslUpsertPropertyTest {
 
   private static final int MAX_ROWS_PER_STATEMENT = 4;
 
+  /** No empty string: Oracle stores it as NULL. */
   private static final List<String> NAMES =
-      Collections.unmodifiableList(Arrays.asList("PLANNING", "DEVELOPMENT", "SUPPORT", "", null));
+      Collections.unmodifiableList(Arrays.asList("PLANNING", "DEVELOPMENT", "SUPPORT", null));
 
   private static final List<String> LOCATIONS =
       Collections.unmodifiableList(Arrays.asList("TOKYO", "KYOTO", "OSAKA", null));
@@ -111,8 +112,10 @@ public class QueryDslUpsertPropertyTest {
       model.put(department.getDepartmentId(), Row.of(department));
     }
     // DEPARTMENT_NO is unique too. Give every row a fresh number, so that the only key that can
-    // collide is the primary key.
-    int nextDepartmentNo = 1000;
+    // collide is the primary key. The existing rows use 10 to 40, and at most
+    // MAX_OPERATIONS * MAX_ROWS_PER_STATEMENT (32) rows are added, so the numbers stay within
+    // 100 to 131 and fit Oracle's NUMERIC(3).
+    int nextDepartmentNo = 100;
     List<String> log = new ArrayList<>();
     log.add("seed=" + seed);
 
