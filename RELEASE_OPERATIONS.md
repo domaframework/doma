@@ -19,6 +19,17 @@
   ```
   $ gh workflow run release-draft.yml --repo domaframework/doma --ref master
   ```
+- Collect the Upgrade Notes. The draft release has no Upgrade Notes section; the notes come from
+  the pull requests labeled `upgrade-note`, each with an `## Upgrade Notes` section in its description.
+  List those merged since the previous release, passing the time it was published
+  (`gh release view <previous-version> --repo domaframework/doma --json publishedAt`).
+  A date alone, such as `merged:>YYYY-MM-DD`, misses pull requests merged later on the day of the release:
+
+  ```
+  $ gh pr list --repo domaframework/doma --state merged --label upgrade-note --search "merged:>YYYY-MM-DDTHH:MM:SSZ" --json number,title,url
+  ```
+
+  When publishing the release notes, put them in a `# Upgrade Notes` section above `# What's Changed`.
 - Run the task validation of [doma-agent-bench](https://github.com/domaframework/doma-agent-bench)
   against a snapshot of `master`. It needs no API key and takes a few minutes. Its reference
   solutions compile and run against the previous release, so a failure points to a change that
