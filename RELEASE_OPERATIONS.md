@@ -29,7 +29,10 @@
   $ gh pr list --repo domaframework/doma --state merged --label upgrade-note --search "merged:>YYYY-MM-DDTHH:MM:SSZ" --json number,title,url
   ```
 
-  When publishing the release notes, put them in a `# Upgrade Notes` section above `# What's Changed`.
+  Read the `## Upgrade Notes` section of each (`gh pr view <number> --repo domaframework/doma --json body --jq .body`).
+  Also look through the draft for pull requests that change behavior users may notice but have no
+  `upgrade-note` label, and add the label and the section to them.
+  The notes go into the release notes when they are published (see [Publish release notes](#publish-release-notes)).
 - Run the task validation of [doma-agent-bench](https://github.com/domaframework/doma-agent-bench)
   against a snapshot of `master`. It needs no API key and takes a few minutes. Its reference
   solutions compile and run against the previous release, so a failure points to a change that
@@ -114,8 +117,30 @@ If the new version is not activated, activate it in the ReadTheDocs dashboard
 
 ## Publish release notes
 
-Open [Releases](https://github.com/domaframework/doma/releases),
-edit the draft release if needed, and publish it.
+Release Drafter overwrites the draft release whenever a pull request is merged into `master`
+or its workflow runs. The pushes of the release workflow do not trigger it, because they use `GITHUB_TOKEN`.
+Add the Upgrade Notes right before publishing, so nothing overwrites them:
+
+1. Write a `# Upgrade Notes` section from the `## Upgrade Notes` sections collected before releasing,
+   in the style of the previous release notes, such as
+   [3.16.0](https://github.com/domaframework/doma/releases/tag/3.16.0):
+   - Start each item with `* `.
+   - Put the pull request numbers in parentheses at the end of the first sentence, such as `(#1770)`.
+   - Merge the items about the same kind of change, such as changed messages, into one item
+     with all their pull request numbers, such as `(#1728, #1733)`.
+   - Say what changed, who is affected, and what to do.
+
+   If no pull request is labeled `upgrade-note`, the release notes have no Upgrade Notes section.
+2. Put the section above `# What's Changed` in the draft release
+   (replace `X.Y.Z` with the released version):
+
+   ```
+   $ gh release view X.Y.Z --repo domaframework/doma --json body --jq .body > notes.md
+   $ # Add the section at the top of notes.md
+   $ gh release edit X.Y.Z --repo domaframework/doma --notes-file notes.md
+   ```
+3. Open [Releases](https://github.com/domaframework/doma/releases),
+   review the draft release, and publish it.
 
 ## Announce the release
 

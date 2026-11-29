@@ -122,6 +122,10 @@ All code must pass Spotless formatting checks. The build automatically applies f
 - If a PR changes behavior users may notice, such as a new error for input that used to be accepted, a changed exception type, or a changed message, add the `upgrade-note` label and an `## Upgrade Notes` section to its description, so the notes can be collected for the release notes
 - All contributions are licensed under Apache License 2.0
 
+### Releasing
+- Follow `RELEASE_OPERATIONS.md` to prepare a release or its release notes, including the Upgrade Notes
+- Leave dispatching the release workflow and publishing the release to the maintainer, unless asked to do them
+
 ### Integration Test Structure
 Integration tests use Testcontainers for database provisioning. Database URLs are configured in `gradle.properties` with the `TC_DAEMON=true` flag to improve test performance by reusing containers.
 
