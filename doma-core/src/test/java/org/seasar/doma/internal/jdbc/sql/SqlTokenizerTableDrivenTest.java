@@ -63,7 +63,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.stream.Stream;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Named;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -621,13 +620,9 @@ class SqlTokenizerTableDrivenTest {
    *
    * <p>{@code handleBlockComment} reads the character after "/*" to decide the kind of comment. A
    * line break is whitespace, so {@code ExpressionUtil.isExpressionIdentifierStart} accepts it as
-   * the start of a bind variable, and {@code consumeBlockCommentContent} starts after it without
-   * counting it. All later tokens, and the line numbers in DOMA2101, DOMA2102, and DOMA2119, are
-   * then one line too low. "\r\n" is not affected, because its "\n" is still counted.
+   * the start of a bind variable. It must still be counted as a line break; otherwise all later
+   * tokens, and the line numbers in DOMA2101, DOMA2102, and DOMA2119, are one line too low.
    */
-  @Disabled(
-      "Bug: a line break right after \"/*\" is not counted, so the following tokens get a line"
-          + " number one too low")
   @ParameterizedTest(name = "{0}")
   @MethodSource
   void lineBreakRightAfterCommentStart(String sql, int lineNumber, int position) {

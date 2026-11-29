@@ -770,6 +770,10 @@ public class SqlTokenizer {
       char c1 = buf.get();
       if (ExpressionUtil.isExpressionIdentifierStart(c1)) {
         type = BIND_VARIABLE_BLOCK_COMMENT;
+        if (c1 == '\r' || c1 == '\n') {
+          // Let consumeBlockCommentContent() count the line break
+          buf.position(buf.position() - 1);
+        }
       } else if (c1 == '^') {
         type = LITERAL_VARIABLE_BLOCK_COMMENT;
       } else if (c1 == '#') {
