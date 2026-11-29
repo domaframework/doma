@@ -8,6 +8,30 @@ description = "doma-core"
 dependencies {
     testImplementation(project(":doma-mock"))
     testImplementation(libs.junit.jupiter.params)
+    testImplementation(libs.jqwik)
+}
+
+// Property-based tests tagged "exploratory" try many inputs with a new seed each time. `test` leaves
+// them out, so that its result never depends on the seed. The "Exploratory Test" workflow runs them
+// on a schedule with `./gradlew :doma-core:exploratoryTest`.
+tasks.named<Test>("test") {
+    useJUnitPlatform {
+        excludeTags("exploratory")
+    }
+}
+
+tasks.register<Test>("exploratoryTest") {
+    description = "Runs the property-based tests tagged \"exploratory\" with a new seed each time."
+    group = "verification"
+    val testSourceSet = project.the<SourceSetContainer>()["test"]
+    testClassesDirs = testSourceSet.output.classesDirs
+    classpath = testSourceSet.runtimeClasspath
+    maxHeapSize = "1g"
+    useJUnitPlatform {
+        includeTags("exploratory")
+    }
+    // Each run uses a new seed, so a previous result says nothing about the next one
+    outputs.upToDateWhen { false }
 }
 
 // JMH plugin configuration
