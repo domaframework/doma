@@ -65,7 +65,8 @@ public class LocalTransactionManager implements TransactionManager {
    *
    * @param dataSource the data source
    * @param jdbcLogger the logger
-   * @param isolationLevel the default transaction isolation level
+   * @param isolationLevel the default transaction isolation level, which applies to the
+   *     transactions begun by the methods that take no isolation level
    * @throws DomaNullPointerException if any of the parameters are {@code null}
    */
   public LocalTransactionManager(
@@ -100,7 +101,7 @@ public class LocalTransactionManager implements TransactionManager {
     if (block == null) {
       throw new DomaNullPointerException("block");
     }
-    requiredInternal(TransactionIsolationLevel.DEFAULT, toSupplier(block));
+    requiredInternal(null, toSupplier(block));
   }
 
   @Override
@@ -119,7 +120,7 @@ public class LocalTransactionManager implements TransactionManager {
     if (supplier == null) {
       throw new DomaNullPointerException("supplier");
     }
-    return requiredInternal(TransactionIsolationLevel.DEFAULT, supplier);
+    return requiredInternal(null, supplier);
   }
 
   @Override
@@ -134,9 +135,18 @@ public class LocalTransactionManager implements TransactionManager {
     return requiredInternal(isolationLevel, supplier);
   }
 
+  /**
+   * Executes the transaction whose attribute is REQUIRED.
+   *
+   * @param isolationLevel the transaction isolation level, or {@code null} to use the default
+   *     transaction isolation level of the {@link LocalTransaction}
+   * @param supplier the code that is executed in the transaction
+   * @param <RESULT> the result type
+   * @return the result
+   */
   protected <RESULT> RESULT requiredInternal(
       TransactionIsolationLevel isolationLevel, Supplier<RESULT> supplier) {
-    assertNotNull(isolationLevel, supplier);
+    assertNotNull(supplier);
     if (transaction.isActive()) {
       return supplier.get();
     } else {
@@ -149,7 +159,7 @@ public class LocalTransactionManager implements TransactionManager {
     if (block == null) {
       throw new DomaNullPointerException("block");
     }
-    requiresNewInternal(TransactionIsolationLevel.DEFAULT, toSupplier(block));
+    requiresNewInternal(null, toSupplier(block));
   }
 
   @Override
@@ -168,7 +178,7 @@ public class LocalTransactionManager implements TransactionManager {
     if (supplier == null) {
       throw new DomaNullPointerException("supplier");
     }
-    return requiresNewInternal(TransactionIsolationLevel.DEFAULT, supplier);
+    return requiresNewInternal(null, supplier);
   }
 
   @Override
@@ -183,9 +193,18 @@ public class LocalTransactionManager implements TransactionManager {
     return requiresNewInternal(isolationLevel, supplier);
   }
 
+  /**
+   * Executes the transaction whose attribute is REQUIRES_NEW.
+   *
+   * @param isolationLevel the transaction isolation level, or {@code null} to use the default
+   *     transaction isolation level of the {@link LocalTransaction}
+   * @param supplier the code that is executed in the transaction
+   * @param <RESULT> the result type
+   * @return the result
+   */
   protected <RESULT> RESULT requiresNewInternal(
       TransactionIsolationLevel isolationLevel, Supplier<RESULT> supplier) {
-    assertNotNull(isolationLevel, supplier);
+    assertNotNull(supplier);
     if (transaction.isActive()) {
       LocalTransactionContext context = transaction.suspend();
       try {
@@ -269,10 +288,23 @@ public class LocalTransactionManager implements TransactionManager {
     return transaction.isRollbackOnly();
   }
 
+  /**
+   * Begins a transaction, executes the code in it, and ends the transaction.
+   *
+   * @param isolationLevel the transaction isolation level, or {@code null} to use the default
+   *     transaction isolation level of the {@link LocalTransaction}
+   * @param supplier the code that is executed in the transaction
+   * @param <RESULT> the result type
+   * @return the result
+   */
   protected <RESULT> RESULT executeInTransaction(
       TransactionIsolationLevel isolationLevel, Supplier<RESULT> supplier) {
-    assertNotNull(isolationLevel, supplier);
-    transaction.begin(isolationLevel);
+    assertNotNull(supplier);
+    if (isolationLevel == null) {
+      transaction.begin();
+    } else {
+      transaction.begin(isolationLevel);
+    }
     try {
       RESULT result = supplier.get();
       if (!transaction.isRollbackOnly()) {
