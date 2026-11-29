@@ -34,7 +34,6 @@ public class AssociationEntityPool {
 
   public void replace(AssociationEntityPoolEntry entry) {
     Objects.requireNonNull(entry);
-    Objects.requireNonNull(entry);
     entries.replace(entry.pathKey(), entry);
   }
 }
