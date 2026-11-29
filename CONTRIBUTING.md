@@ -113,6 +113,22 @@ To run google-java-format in your IDE:
 
 **Important**: Do not use wildcard imports (e.g., `import java.util.*;`). Always use explicit imports.
 
+### API compatibility
+
+CI fails when a change breaks the binary or source compatibility of doma-core with the previous release.
+[japicmp](https://siom79.github.io/japicmp/) runs the check. To run it locally:
+
+```bash
+$ ./gradlew :doma-core:japicmp
+```
+
+The report is written to `doma-core/build/reports/japicmp/doma-core.html`.
+The `org.seasar.doma.internal` and `org.seasar.doma.experimental` packages are not checked.
+
+If the incompatible change is intentional, add the changed class to `classExcludes`,
+or the changed member to `methodExcludes` or `fieldExcludes`, in the `japicmp` task of `doma-core/build.gradle.kts`.
+Explain the reason in the pull request.
+
 ### Documentation
 
 We use [Sphinx](http://sphinx-doc.org) to generate documents.

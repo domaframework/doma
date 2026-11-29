@@ -44,6 +44,7 @@ To run integration tests:
 ### Choosing Verification Commands
 - Documentation-only changes: run `./gradlew spotlessApply`.
 - Changes under `doma-core`: run `./gradlew :doma-core:test`.
+- Changes to public classes in `doma-core`: also run `./gradlew :doma-core:japicmp`, which CI runs and which fails on an incompatible change since the previous release.
 - Changes under `doma-processor`: run `./gradlew :doma-processor:test`; for compiler-sensitive changes, also run `./gradlew :doma-processor:test -Pcompiler=ecj`.
 - Integration behavior changes: run the relevant integration test module or database task; reserve `./gradlew testAll` for broad cross-database impact.
 
