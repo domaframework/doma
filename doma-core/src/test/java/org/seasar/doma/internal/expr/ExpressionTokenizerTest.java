@@ -305,6 +305,43 @@ public class ExpressionTokenizerTest {
   }
 
   @Test
+  public void testBuiltinFunctionOperator_parensNotFound() {
+    try {
+      new ExpressionTokenizer("@isEmpty name");
+      fail();
+    } catch (ExpressionException expected) {
+      System.out.println(expected.getMessage());
+      assertEquals(Message.DOMA3025, expected.getMessageResource());
+    }
+  }
+
+  @Test
+  public void testBuiltinFunctionOperator_parensNotFound_endOfExpression() {
+    try {
+      new ExpressionTokenizer("@isEmpty");
+      fail();
+    } catch (ExpressionException expected) {
+      System.out.println(expected.getMessage());
+      assertEquals(Message.DOMA3025, expected.getMessageResource());
+    }
+  }
+
+  @Test
+  public void testBuiltinFunctionOperator_parensNotFound_afterOtherTokens() {
+    ExpressionTokenizer tokenizer = new ExpressionTokenizer("a && @isEmpty");
+    assertEquals(VARIABLE, tokenizer.next());
+    assertEquals(WHITESPACE, tokenizer.next());
+    assertEquals(AND_OPERATOR, tokenizer.next());
+    try {
+      tokenizer.next();
+      fail();
+    } catch (ExpressionException expected) {
+      System.out.println(expected.getMessage());
+      assertEquals(Message.DOMA3025, expected.getMessageResource());
+    }
+  }
+
+  @Test
   public void testBuiltinFunctionOperator_illegalJavaIdentifierStart() {
     try {
       new ExpressionTokenizer("@!");

@@ -62,10 +62,6 @@ public class ExpressionParser {
 
   protected final String expression;
 
-  protected final String originalExpression;
-
-  protected final int startPosition;
-
   protected final ExpressionTokenizer tokenizer;
 
   protected ExpressionTokenType tokenType;
@@ -73,15 +69,18 @@ public class ExpressionParser {
   protected String token;
 
   public ExpressionParser(String expression) {
-    this(expression, expression, 0);
+    this(expression, 0);
   }
 
-  protected ExpressionParser(String expression, String originalExpression, int startPosition) {
-    assertNotNull(expression, originalExpression);
+  /**
+   * Creates a parser that starts at {@code startPosition} of {@code expression}, for the part of
+   * the expression inside parentheses. The locations of the nodes and of the errors refer to the
+   * whole {@code expression}.
+   */
+  protected ExpressionParser(String expression, int startPosition) {
+    assertNotNull(expression);
     this.expression = expression;
-    this.originalExpression = originalExpression;
-    this.startPosition = startPosition;
-    this.tokenizer = new ExpressionTokenizer(expression);
+    this.tokenizer = new ExpressionTokenizer(expression, startPosition);
   }
 
   public ExpressionNode parse() {
@@ -294,15 +293,14 @@ public class ExpressionParser {
 
   protected void parseOpenedParens() {
     int start = tokenizer.getPosition();
-    String subExpression = expression.substring(start);
-    ExpressionParser parser = new ExpressionParser(subExpression, originalExpression, start);
+    ExpressionParser parser = new ExpressionParser(expression, start);
     ExpressionNode childExpressionNode = parser.parse();
     if (parser.tokenType != CLOSED_PARENS) {
       ExpressionLocation location = getLocation();
       throw new ExpressionException(
           Message.DOMA3026, location.getExpression(), location.getPosition());
     }
-    int end = start + parser.tokenizer.getPosition();
+    int end = parser.tokenizer.getPosition();
     tokenizer.setPosition(end, true);
     ParensNode node = new ParensNode(getLocation(), childExpressionNode);
     expressionNodes.push(node);
@@ -327,7 +325,12 @@ public class ExpressionParser {
   protected void parseIntLiteral() {
     int start = token.charAt(0) == '+' ? 1 : 0;
     int end = token.length();
-    Integer value = Integer.valueOf(token.substring(start, end));
+    Integer value;
+    try {
+      value = Integer.valueOf(token.substring(start, end));
+    } catch (NumberFormatException e) {
+      throw newIllegalNumberLiteralException(e);
+    }
     LiteralNode node = new LiteralNode(getLocation(), token, value, int.class);
     expressionNodes.push(node);
   }
@@ -335,9 +338,21 @@ public class ExpressionParser {
   protected void parseLongLiteral() {
     int start = token.charAt(0) == '+' ? 1 : 0;
     int end = token.length() - 1;
-    Long value = Long.valueOf(token.substring(start, end));
+    Long value;
+    try {
+      value = Long.valueOf(token.substring(start, end));
+    } catch (NumberFormatException e) {
+      throw newIllegalNumberLiteralException(e);
+    }
     LiteralNode node = new LiteralNode(getLocation(), token, value, long.class);
     expressionNodes.push(node);
+  }
+
+  /** Reports a literal that is out of the range of its type. */
+  protected ExpressionException newIllegalNumberLiteralException(NumberFormatException cause) {
+    ExpressionLocation location = getLocation();
+    return new ExpressionException(
+        Message.DOMA3012, cause, location.getExpression(), location.getPosition(), token);
   }
 
   protected void parseFloatLiteral() {
@@ -428,10 +443,20 @@ public class ExpressionParser {
 
   protected void parseNewOperand() {
     StringBuilder buf = new StringBuilder();
-    while (tokenizer.next() != OPENED_PARENS) {
-      if (tokenType != WHITESPACE) {
-        buf.append(tokenizer.getToken());
+    for (ExpressionTokenType type = tokenizer.next();
+        type != OPENED_PARENS;
+        type = tokenizer.next()) {
+      if (type == WHITESPACE) {
+        continue;
       }
+      // A class name is an identifier followed by ".name" parts, and the last part is a method
+      // operator when "(" follows it immediately
+      if (type != VARIABLE && type != FIELD_OPERATOR && type != METHOD_OPERATOR) {
+        ExpressionLocation location = getLocation();
+        throw new ExpressionException(
+            Message.DOMA3035, location.getExpression(), location.getPosition());
+      }
+      buf.append(tokenizer.getToken());
     }
     NewOperatorNode node = new NewOperatorNode(getLocation(), token, buf.toString().trim());
     parseOpenedParens();
@@ -468,6 +493,6 @@ public class ExpressionParser {
   }
 
   protected ExpressionLocation getLocation() {
-    return new ExpressionLocation(originalExpression, startPosition + tokenizer.getPosition());
+    return new ExpressionLocation(expression, tokenizer.getPosition());
   }
 }

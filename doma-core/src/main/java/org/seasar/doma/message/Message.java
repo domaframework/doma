@@ -400,6 +400,9 @@ public enum Message implements MessageResource {
   DOMA3034(
       "Failed to evaluate the expression \"{0}\" at column {1}. "
           + "Cannot access the field \"{3}\" because the expression \"{2}\" is evaluated as null."),
+  DOMA3035(
+      "Failed to analyze the expression \"{0}\" at column {1}. "
+          + "The token \"(\" must follow the class name after the operator \"new\"."),
 
   // annotation processing
   DOMA4001("The return type must be int that indicates the affected rows count."),

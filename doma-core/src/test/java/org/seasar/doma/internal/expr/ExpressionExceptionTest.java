@@ -16,6 +16,7 @@
 package org.seasar.doma.internal.expr;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 import org.junit.jupiter.api.Test;
@@ -135,6 +136,70 @@ public class ExpressionExceptionTest {
   }
 
   @Test
+  public void testComparisonFailed_incomparable_eq() {
+    ExpressionParser parser = new ExpressionParser("1 == true");
+    ExpressionNode node = parser.parse();
+    ExpressionEvaluator evaluator = new ExpressionEvaluator();
+    try {
+      evaluator.evaluate(node);
+      fail();
+    } catch (ExpressionException e) {
+      System.out.println(e.getMessage());
+      assertEquals(Message.DOMA3008, e.getMessageResource());
+      assertTrue(e.getMessage().contains("at column 4."), e.getMessage());
+      assertTrue(e.getMessage().contains("comparison operator \"==\""), e.getMessage());
+    }
+  }
+
+  @Test
+  public void testComparisonFailed_incomparable_ne() {
+    ExpressionParser parser = new ExpressionParser("1 != true");
+    ExpressionNode node = parser.parse();
+    ExpressionEvaluator evaluator = new ExpressionEvaluator();
+    try {
+      evaluator.evaluate(node);
+      fail();
+    } catch (ExpressionException e) {
+      System.out.println(e.getMessage());
+      assertEquals(Message.DOMA3008, e.getMessageResource());
+      assertTrue(e.getMessage().contains("at column 4."), e.getMessage());
+      assertTrue(e.getMessage().contains("comparison operator \"!=\""), e.getMessage());
+    }
+  }
+
+  @Test
+  public void testLocationInNestedParens() {
+    ExpressionParser parser = new ExpressionParser("((((1 + 'a'))))");
+    ExpressionNode node = parser.parse();
+    ExpressionEvaluator evaluator = new ExpressionEvaluator();
+    try {
+      evaluator.evaluate(node);
+      fail();
+    } catch (ExpressionException e) {
+      System.out.println(e.getMessage());
+      assertEquals(Message.DOMA3013, e.getMessageResource());
+      Object[] args = (Object[]) e.getArgs();
+      assertEquals("((((1 + 'a'))))", args[0]);
+      assertEquals(11, args[1]);
+    }
+  }
+
+  @Test
+  public void testTokenizationFailedInParens() {
+    ExpressionParser parser = new ExpressionParser("a.toString(')");
+    try {
+      parser.parse();
+      fail();
+    } catch (ExpressionException e) {
+      System.out.println(e.getMessage());
+      assertEquals(Message.DOMA3016, e.getMessageResource());
+      Object[] args = (Object[]) e.getArgs();
+      assertEquals("a.toString(')", args[0]);
+      assertEquals(13, args[1]);
+    }
+  }
+
+  @Test
   public void testComparisonFailed_null() {
     ExpressionParser parser = new ExpressionParser("1 > null");
     ExpressionNode node = parser.parse();
@@ -209,6 +274,36 @@ public class ExpressionExceptionTest {
     } catch (ExpressionException e) {
       System.out.println(e.getMessage());
       assertEquals(Message.DOMA3020, e.getMessageResource());
+    }
+  }
+
+  @Test
+  public void testArithmeticOperationFailed_nan() {
+    ExpressionParser parser = new ExpressionParser("a + 1");
+    ExpressionNode node = parser.parse();
+    ExpressionEvaluator evaluator = new ExpressionEvaluator();
+    evaluator.add("a", new Value(double.class, Double.NaN));
+    try {
+      evaluator.evaluate(node);
+      fail();
+    } catch (ExpressionException e) {
+      System.out.println(e.getMessage());
+      assertEquals(Message.DOMA3014, e.getMessageResource());
+    }
+  }
+
+  @Test
+  public void testArithmeticOperationFailed_infinity() {
+    ExpressionParser parser = new ExpressionParser("1 * a");
+    ExpressionNode node = parser.parse();
+    ExpressionEvaluator evaluator = new ExpressionEvaluator();
+    evaluator.add("a", new Value(Float.class, Float.NEGATIVE_INFINITY));
+    try {
+      evaluator.evaluate(node);
+      fail();
+    } catch (ExpressionException e) {
+      System.out.println(e.getMessage());
+      assertEquals(Message.DOMA3014, e.getMessageResource());
     }
   }
 
