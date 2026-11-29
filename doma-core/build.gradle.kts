@@ -7,6 +7,7 @@ description = "doma-core"
 
 dependencies {
     testImplementation(project(":doma-mock"))
+    testImplementation(libs.junit.jupiter.params)
 }
 
 // JMH plugin configuration
