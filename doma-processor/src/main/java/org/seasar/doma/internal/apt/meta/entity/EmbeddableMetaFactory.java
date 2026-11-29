@@ -348,7 +348,7 @@ public class EmbeddableMetaFactory implements TypeElementMetaFactory<EmbeddableM
             embeddableElement,
             valueAnnot.getAnnotationMirror(),
             valueAnnot.getStaticConstructor(),
-            new Object[] {embeddableElement.getQualifiedName()});
+            new Object[] {});
       }
     }
   }

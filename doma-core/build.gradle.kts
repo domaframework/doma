@@ -1,4 +1,5 @@
 plugins {
+    `java-test-fixtures`
     alias(libs.plugins.jmh)
     alias(libs.plugins.japicmp)
 }
@@ -9,6 +10,17 @@ dependencies {
     testImplementation(project(":doma-mock"))
     testImplementation(libs.junit.jupiter.params)
     testImplementation(libs.jqwik)
+}
+
+// The test fixtures hold test helpers shared with other modules, such as MessageArgumentsChecker,
+// which doma-processor uses too. Keep them out of the published artifacts.
+val javaComponent = components["java"] as AdhocComponentWithVariants
+javaComponent.withVariantsFromConfiguration(configurations["testFixturesApiElements"]) { skip() }
+javaComponent.withVariantsFromConfiguration(configurations["testFixturesRuntimeElements"]) { skip() }
+
+tasks.named<JavaCompile>("compileTestFixturesJava") {
+    val encoding: String by project
+    options.encoding = encoding
 }
 
 // Property-based tests tagged "exploratory" try many inputs with a new seed each time. `test` leaves
