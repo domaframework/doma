@@ -93,18 +93,41 @@ tasks.named("jmh") {
 
 // japicmp: compare the API of this build with the previous release, and fail on a binary or
 // source incompatible change. Run `./gradlew :doma-core:japicmp` and open
-// build/reports/japicmp/doma-core.html. The baseline is the previous patch release; override it
-// with -Pjapicmp.baseline=<version>.
+// build/reports/japicmp/doma-core.html. The baseline is the highest release tag (X.Y.Z) below the
+// version of this build, so it is 3.15.0 for both 3.15.1-SNAPSHOT and 3.16.0; override it with
+// -Pjapicmp.baseline=<version>. It is resolved only when the japicmp task runs, so a clone without
+// tags can still run other tasks.
 // To accept an intentional incompatible change, add the changed class to `classExcludes` or the
 // changed member to `methodExcludes`/`fieldExcludes` below, with a comment on why, and remove it
 // after the next release.
-val japicmpBaselineVersion: String =
-    findProperty("japicmp.baseline") as String?
-        ?: run {
-            val (major, minor, patch) = version.toString().removeSuffix("-SNAPSHOT").split(".").map { it.toInt() }
-            check(patch > 0) { "Cannot derive the japicmp baseline from $version; pass -Pjapicmp.baseline=<version>" }
-            "$major.$minor.${patch - 1}"
-        }
+fun parseReleaseVersion(text: String): List<Int>? =
+    Regex("""(\d+)\.(\d+)\.(\d+)""").matchEntire(text)?.groupValues?.drop(1)?.map { it.toInt() }
+
+val releaseVersionComparator =
+    Comparator<List<Int>> { a, b -> a.zip(b).map { (x, y) -> x.compareTo(y) }.firstOrNull { it != 0 } ?: 0 }
+
+val japicmpCurrentVersion = version.toString()
+
+val japicmpBaselineVersion: Provider<String> =
+    providers.gradleProperty("japicmp.baseline").orElse(
+        providers.exec {
+            commandLine("git", "tag", "--list")
+            isIgnoreExitValue = true
+        }.standardOutput.asText.map { tags ->
+            val current =
+                parseReleaseVersion(japicmpCurrentVersion.removeSuffix("-SNAPSHOT"))
+                    ?: error("Cannot parse the version $japicmpCurrentVersion; pass -Pjapicmp.baseline=<version>")
+            tags.lineSequence()
+                .mapNotNull { tag -> parseReleaseVersion(tag.trim())?.let { tag.trim() to it } }
+                .filter { (_, v) -> releaseVersionComparator.compare(v, current) < 0 }
+                .maxWithOrNull(compareBy(releaseVersionComparator) { it.second })
+                ?.first
+                ?: error(
+                    "No release tag below $japicmpCurrentVersion for the japicmp baseline; " +
+                        "fetch the tags with `git fetch --tags` or pass -Pjapicmp.baseline=<version>",
+                )
+        },
+    )
 
 // Gradle replaces a dependency whose coordinates match a project in this build with that project.
 // To get the released jar instead, fetch it from Maven Central under a group that no project uses.
@@ -135,11 +158,11 @@ val japicmpBaseline: Configuration = configurations.create("japicmpBaseline") {
 }
 
 dependencies {
-    japicmpBaseline("japicmp.baseline:doma-core:$japicmpBaselineVersion")
+    addProvider(japicmpBaseline.name, japicmpBaselineVersion.map { "japicmp.baseline:doma-core:$it" })
 }
 
 tasks.register<me.champeau.gradle.japicmp.JapicmpTask>("japicmp") {
-    description = "Compares the API of doma-core with version $japicmpBaselineVersion."
+    description = "Compares the API of doma-core with the previous release."
     group = "verification"
     oldClasspath.from(japicmpBaseline)
     newClasspath.from(tasks.jar)
