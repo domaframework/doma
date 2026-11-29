@@ -357,7 +357,7 @@ class SqlTokenizerPropertyTest {
 
   private Arbitrary<String> blockComment() {
     // The first character decides the kind of comment; '%' would make it a directive
-    Arbitrary<String> first = Arbitraries.of("", " ", "+", "!", "*", "a", "^", "#", "\r\n");
+    Arbitrary<String> first = Arbitraries.of("", " ", "+", "!", "*", "a", "^", "#", "\n", "\r\n");
     Arbitrary<String> body =
         Arbitraries.of("a", " ", "\n", "\r", "\r\n", "'", "--", "*", "/", "%")
             .list()
@@ -366,10 +366,7 @@ class SqlTokenizerPropertyTest {
     return first
         .flatMap(f -> body.map(b -> "/*" + f + b + "*/"))
         // "/*%" starts a directive, and a "*/" in the body would close the comment early
-        .filter(c -> !c.startsWith("/*%") && c.indexOf("*/") == c.length() - 2)
-        // A line break right after "/*" is not counted, see
-        // SqlTokenizerTableDrivenTest#lineBreakRightAfterCommentStart
-        .filter(c -> !(c.startsWith("/*\n") || c.startsWith("/*\r") && !c.startsWith("/*\r\n")));
+        .filter(c -> !c.startsWith("/*%") && c.indexOf("*/") == c.length() - 2);
   }
 
   /** A line comment, which ends with its line break so that it cannot swallow the next atom. */
