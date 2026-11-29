@@ -43,5 +43,9 @@ jobs:
       - name: Generate and submit dependency graph
         uses: gradle/actions/dependency-submission@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
+          # japicmpBaseline holds a released doma-core jar for the API compatibility check, not a
+          # dependency of the build. Excluded configurations are not resolved, which also matters
+          # because resolving it needs the release tags that this shallow checkout does not fetch.
+          dependency-graph-exclude-configurations: japicmpBaseline
           additional-arguments: >
             -Porg.gradle.java.installations.fromEnv=JAVA_HOME_${{ env.JDK_VERSION_OLDEST }}_X64,JAVA_HOME_${{ env.JDK_VERSION_LATEST }}_X64,JAVA_HOME_${{ env.JDK_VERSION_LATEST_LTS }}_X64
