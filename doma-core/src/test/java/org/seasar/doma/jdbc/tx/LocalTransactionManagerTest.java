@@ -28,7 +28,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.seasar.doma.DomaNullPointerException;
 import org.seasar.doma.internal.jdbc.mock.MockConnection;
@@ -529,19 +528,110 @@ public class LocalTransactionManagerTest {
 
   // default isolation level given to the constructor
 
-  @Disabled(
-      "Bug: the overloads without an isolation level pass TransactionIsolationLevel.DEFAULT to"
-          + " LocalTransaction.begin, so the default isolation level given to the constructor is"
-          + " never applied")
+  private LocalTransactionManager managerWithDefaultIsolationLevel() {
+    return new LocalTransactionManager(
+        localDataSource, recordingLogger, TransactionIsolationLevel.SERIALIZABLE);
+  }
+
   @Test
   public void testConstructor3_appliesTheDefaultIsolationLevel() {
-    LocalTransactionManager manager =
-        new LocalTransactionManager(
-            localDataSource, recordingLogger, TransactionIsolationLevel.SERIALIZABLE);
+    LocalTransactionManager manager = managerWithDefaultIsolationLevel();
     manager.required(
         () -> {
           useConnection();
           assertEquals(Connection.TRANSACTION_SERIALIZABLE, isolationLevelInUse());
+        });
+    assertCommittedAndRestored(multiDataSource.connections.get(0));
+  }
+
+  @Test
+  public void testConstructor3_appliesTheDefaultIsolationLevel_required_supplier() {
+    LocalTransactionManager manager = managerWithDefaultIsolationLevel();
+    int level =
+        manager.required(
+            () -> {
+              useConnection();
+              return isolationLevelInUse();
+            });
+    assertEquals(Connection.TRANSACTION_SERIALIZABLE, level);
+    assertCommittedAndRestored(multiDataSource.connections.get(0));
+  }
+
+  @Test
+  public void testConstructor3_appliesTheDefaultIsolationLevel_requiresNew_block() {
+    LocalTransactionManager manager = managerWithDefaultIsolationLevel();
+    manager.required(
+        TransactionIsolationLevel.READ_UNCOMMITTED,
+        () -> {
+          useConnection();
+          manager.requiresNew(
+              () -> {
+                useConnection();
+                assertEquals(Connection.TRANSACTION_SERIALIZABLE, isolationLevelInUse());
+              });
+          assertEquals(Connection.TRANSACTION_READ_UNCOMMITTED, isolationLevelInUse());
+        });
+    assertCommittedAndRestored(multiDataSource.connections.get(0));
+    assertCommittedAndRestored(multiDataSource.connections.get(1));
+  }
+
+  @Test
+  public void testConstructor3_appliesTheDefaultIsolationLevel_requiresNew_supplier() {
+    LocalTransactionManager manager = managerWithDefaultIsolationLevel();
+    int level =
+        manager.requiresNew(
+            () -> {
+              useConnection();
+              return isolationLevelInUse();
+            });
+    assertEquals(Connection.TRANSACTION_SERIALIZABLE, level);
+    assertCommittedAndRestored(multiDataSource.connections.get(0));
+  }
+
+  @Test
+  public void testConstructor1_appliesTheDefaultIsolationLevelOfTheTransaction() {
+    LocalTransactionManager manager =
+        new LocalTransactionManager(
+            localDataSource.getLocalTransaction(
+                recordingLogger, TransactionIsolationLevel.SERIALIZABLE));
+    manager.required(
+        () -> {
+          useConnection();
+          assertEquals(Connection.TRANSACTION_SERIALIZABLE, isolationLevelInUse());
+        });
+    assertCommittedAndRestored(multiDataSource.connections.get(0));
+  }
+
+  @Test
+  public void testConstructor3_explicitIsolationLevelOverridesTheDefault() {
+    LocalTransactionManager manager = managerWithDefaultIsolationLevel();
+    manager.required(
+        TransactionIsolationLevel.REPEATABLE_READ,
+        () -> {
+          useConnection();
+          assertEquals(Connection.TRANSACTION_REPEATABLE_READ, isolationLevelInUse());
+        });
+    assertCommittedAndRestored(multiDataSource.connections.get(0));
+  }
+
+  @Test
+  public void testConstructor3_explicitDefaultKeepsTheConnectionIsolationLevel() {
+    LocalTransactionManager manager = managerWithDefaultIsolationLevel();
+    manager.required(
+        TransactionIsolationLevel.DEFAULT,
+        () -> {
+          useConnection();
+          assertEquals(Connection.TRANSACTION_READ_COMMITTED, isolationLevelInUse());
+        });
+    assertCommittedAndRestored(multiDataSource.connections.get(0));
+  }
+
+  @Test
+  public void testConstructor2_keepsTheConnectionIsolationLevel() {
+    txManager.required(
+        () -> {
+          useConnection();
+          assertEquals(Connection.TRANSACTION_READ_COMMITTED, isolationLevelInUse());
         });
     assertCommittedAndRestored(multiDataSource.connections.get(0));
   }
