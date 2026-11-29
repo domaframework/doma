@@ -25,6 +25,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
+import java.util.SplittableRandom;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import org.junit.jupiter.api.RepeatedTest;
@@ -69,7 +70,7 @@ public class QueryDslPagingPropertyTest {
   @RepeatedTest(value = 40, name = RepeatedTest.LONG_DISPLAY_NAME)
   void entities(RepetitionInfo info) {
     long seed = BASE_SEED + info.getCurrentRepetition();
-    Random random = new Random(seed);
+    Random random = randomFor(seed);
     Employee_ e = new Employee_();
 
     Filter filter = Filter.random(random);
@@ -106,7 +107,7 @@ public class QueryDslPagingPropertyTest {
   @RepeatedTest(value = 30, name = RepeatedTest.LONG_DISPLAY_NAME)
   void distinctValues(RepetitionInfo info) {
     long seed = BASE_SEED + 1000 + info.getCurrentRepetition();
-    Random random = new Random(seed);
+    Random random = randomFor(seed);
     Employee_ e = new Employee_();
 
     Filter filter = Filter.random(random);
@@ -172,35 +173,40 @@ public class QueryDslPagingPropertyTest {
   }
 
   /**
-   * Skips the cases that fail on SQLite today. For a query with an offset but no positive limit,
-   * the SQLite dialect writes {@code limit 18446744073709551615}, MySQL's maximum, which does not
-   * fit in SQLite's signed 64-bit integer, so SQLite rejects the query with SQLITE_MISMATCH. Remove
-   * this method once the dialect writes a limit SQLite accepts.
+   * Skips the cases that fail on SQLite today: an offset or a limit is set, and the limit is null,
+   * 0 or negative. That includes {@code limit(0)} with no offset. For those, the SQLite dialect
+   * writes {@code limit 18446744073709551615}, MySQL's maximum, which does not fit in SQLite's
+   * signed 64-bit integer, so SQLite rejects the query with SQLITE_MISMATCH. Remove this method
+   * once the dialect writes a limit SQLite accepts.
    */
   private void assumeNotKnownSqliteBug(Integer offset, Integer limit, String description) {
     boolean paged = offset != null || limit != null;
-    boolean unlimited = limit == null || limit == 0;
+    boolean unlimited = limit == null || limit <= 0;
     assumeFalse(
         dialect.getName().equals("sqlite") && paged && unlimited,
-        () -> "known SQLite bug with an offset and no limit: " + description);
+        () -> "known SQLite bug with paging but no positive limit: " + description);
   }
 
-  /** Returns null, or a value in 0..{@link #MAX_PAGING_VALUE}. */
+  /** Returns null, a negative value, or a value in 0..{@link #MAX_PAGING_VALUE}. */
   private static Integer randomPagingValue(Random random) {
-    if (random.nextInt(4) == 0) {
+    int kind = random.nextInt(8);
+    if (kind < 2) {
       return null;
+    }
+    if (kind == 2) {
+      return -1 - random.nextInt(2);
     }
     return random.nextInt(MAX_PAGING_VALUE + 1);
   }
 
   /**
-   * Applies offset and limit the way the Criteria API behaves today: a null offset means 0, and a
-   * null limit or {@code limit(0)} means no limit. {@code limit(0)} meaning no limit is not
-   * documented; if that changes, change this method too.
+   * Applies offset and limit the way the Criteria API behaves today: a null or negative offset
+   * means 0, and a null, 0 or negative limit means no limit. That a limit of 0 or less means no
+   * limit is not documented; if that changes, change this method too.
    */
   private static <T> List<T> slice(List<T> list, Integer offset, Integer limit) {
-    int from = offset == null ? 0 : Math.min(offset, list.size());
-    int to = (limit == null || limit == 0) ? list.size() : Math.min(from + limit, list.size());
+    int from = (offset == null || offset < 0) ? 0 : Math.min(offset, list.size());
+    int to = (limit == null || limit <= 0) ? list.size() : Math.min(from + limit, list.size());
     return list.subList(from, to);
   }
 
@@ -324,5 +330,13 @@ public class QueryDslPagingPropertyTest {
     public String toString() {
       return name + (ascending ? " asc" : " desc");
     }
+  }
+
+  /**
+   * Returns the generator for a case. Consecutive seeds give {@link Random} nearly the same first
+   * values, so the seed is mixed through {@link SplittableRandom} first.
+   */
+  private static Random randomFor(long seed) {
+    return new Random(new SplittableRandom(seed).nextLong());
   }
 }
