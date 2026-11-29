@@ -129,6 +129,18 @@ If the incompatible change is intentional, add the changed class to `classExclud
 or the changed member to `methodExcludes` or `fieldExcludes`, in the `japicmp` task of `doma-core/build.gradle.kts`.
 Explain the reason in the pull request.
 
+### Code coverage
+
+To create a JaCoCo coverage report from the unit tests and the integration tests, run:
+
+```bash
+$ ./gradlew test testCodeCoverageReport -Pcoverage
+```
+
+Open `build/reports/jacoco/testCodeCoverageReport/html/index.html` to see the report.
+Coverage is opt-in, because the JaCoCo agent slows down the tests.
+The integration tests run against H2 unless you pass `-Pdriver=<driver>`.
+
 ### Documentation
 
 We use [Sphinx](http://sphinx-doc.org) to generate documents.

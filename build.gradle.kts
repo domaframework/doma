@@ -187,6 +187,41 @@ subprojects {
     }
 }
 
+// Code coverage with JaCoCo. It is opt-in, because the agent slows down the tests and may not
+// support the newest JDK yet. To create one report from the unit and integration tests, run:
+// ./gradlew test testCodeCoverageReport -Pcoverage
+// The report is written to build/reports/jacoco/testCodeCoverageReport/html/index.html.
+if (providers.gradleProperty("coverage").isPresent) {
+    val coveredProjects = modularProjects + integrationTestProjects
+    val jacocoVersion = catalog.jacoco.agent.get().version!!
+
+    configure(coveredProjects + rootProject) {
+        apply(plugin = "jacoco")
+        configure<JacocoPluginExtension> {
+            toolVersion = jacocoVersion
+        }
+    }
+
+    apply(plugin = "jacoco-report-aggregation")
+
+    dependencies {
+        coveredProjects.forEach { "jacocoAggregation"(it) }
+    }
+
+    tasks.named<JacocoReport>("testCodeCoverageReport") {
+        // Report only the classes of Doma itself, not the test entities, the types generated for
+        // external domains in the __ package, and the mocks.
+        val classes = classDirectories.from.toList()
+        classDirectories.setFrom(
+            classes.map {
+                files(it).asFileTree.matching {
+                    exclude("org/seasar/doma/it/**", "__/**", "org/seasar/doma/internal/jdbc/mock/**")
+                }
+            },
+        )
+    }
+}
+
 configure(modularProjects) {
     apply(plugin = "java-library")
     apply(plugin = catalog.plugins.publish.get().pluginId)
