@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.doma.compile)
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.kotlin.kapt)
+    alias(libs.plugins.errorprone) apply false
 }
 
 val javaLangVersion: Int = project.properties["javaLangVersion"].toString().toInt()
@@ -219,6 +220,68 @@ if (providers.gradleProperty("coverage").isPresent) {
                 }
             },
         )
+    }
+}
+
+// Static analysis with Error Prone. It is opt-in while we try it out. To check the main sources, run:
+// ./gradlew compileJava -PerrorProne
+// Error Prone runs only on JDK 21 or newer, so the checked tasks compile with a JDK 21 toolchain, or
+// the one set with -PerrorProne.javaLangVersion=<version>, and --release 17; the API and the
+// bytecode still target Java 17. Test sources and the integration test modules are not checked yet.
+// doma-kotlin is left out, because its only Java source is module-info.java.
+if (providers.gradleProperty("errorProne").isPresent) {
+    val errorProneJavaLangVersion: Int =
+        providers.gradleProperty("errorProne.javaLangVersion").map { it.toInt() }.getOrElse(21)
+    val errorProneProjects = modularProjects.filter { it.name != "doma-kotlin" }
+
+    configure(errorProneProjects) {
+        apply(plugin = catalog.plugins.errorprone.get().pluginId)
+
+        dependencies {
+            "errorprone"(catalog.errorprone.core)
+        }
+
+        val javaToolchains = the<JavaToolchainService>()
+
+        tasks.withType<JavaCompile>().configureEach {
+            val errorProneOptions = (options as ExtensionAware).the<net.ltgt.gradle.errorprone.ErrorProneOptions>()
+            if (name != "compileJava") {
+                errorProneOptions.enabled.set(false)
+                return@configureEach
+            }
+            javaCompiler.set(
+                javaToolchains.compilerFor {
+                    languageVersion.set(JavaLanguageVersion.of(errorProneJavaLangVersion))
+                },
+            )
+            options.release.set(javaLangVersion)
+            // javac prints only the first 100 warnings by default
+            options.compilerArgs.addAll(listOf("-Xmaxwarns", "10000"))
+            errorProneOptions.apply {
+                disableWarningsInGeneratedCode.set(true)
+                // Checks that report deliberate code or style choices of this codebase. See the
+                // pull request that introduced Error Prone for the reasons.
+                disable(
+                    "EffectivelyPrivate",
+                    "EqualsGetClass",
+                    "JavaUtilDate",
+                    "JdkObsolete",
+                    "MissingSummary",
+                    "NonApiType",
+                    "PatternMatchingInstanceof",
+                    "ReferenceEquality",
+                    "StatementSwitchToExpressionSwitch",
+                    "ToStringReturnsNull",
+                    "TypeParameterUnusedInFormals",
+                    "UnnecessaryParentheses",
+                    "VoidUsed",
+                )
+                // An error by default. The existing `Boolean.TRUE == value` comparisons work, because
+                // autoboxing always yields the cached Boolean instances, so report them as warnings
+                // until they are replaced.
+                warn("BoxedPrimitiveEquality")
+            }
+        }
     }
 }
 
