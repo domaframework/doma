@@ -74,6 +74,7 @@ import org.seasar.doma.jdbc.dialect.Mssql2008Dialect;
 import org.seasar.doma.jdbc.dialect.MssqlDialect;
 import org.seasar.doma.jdbc.dialect.OracleDialect;
 import org.seasar.doma.jdbc.dialect.PostgresDialect;
+import org.seasar.doma.jdbc.dialect.SqliteDialect;
 import org.seasar.doma.message.Message;
 
 class QueryDslSqlSelectTest {
@@ -1099,6 +1100,51 @@ class QueryDslSqlSelectTest {
 
     Sql<?> sql = stmt.asSql();
     assertEquals("select t0_.ID from EMP t0_", sql.getFormattedSql());
+  }
+
+  @Test
+  void offset_sqlite() {
+    QueryDsl dsl = new QueryDsl(sqliteConfig());
+
+    Emp_ e = new Emp_();
+    Buildable<?> stmt = dsl.from(e).offset(10).select(e.id);
+
+    Sql<?> sql = stmt.asSql();
+    // SQLite needs a limit before an offset, and the limit must fit in a signed 64-bit integer
+    assertEquals(
+        "select t0_.ID from EMP t0_ limit 9223372036854775807 offset 10", sql.getFormattedSql());
+  }
+
+  @Test
+  void offset_limitZero_sqlite() {
+    QueryDsl dsl = new QueryDsl(sqliteConfig());
+
+    Emp_ e = new Emp_();
+    Buildable<?> stmt = dsl.from(e).limit(0).offset(10).select(e.id);
+
+    Sql<?> sql = stmt.asSql();
+    assertEquals(
+        "select t0_.ID from EMP t0_ limit 9223372036854775807 offset 10", sql.getFormattedSql());
+  }
+
+  @Test
+  void limit_offset_sqlite() {
+    QueryDsl dsl = new QueryDsl(sqliteConfig());
+
+    Emp_ e = new Emp_();
+    Buildable<?> stmt = dsl.from(e).limit(5).offset(10).select(e.id);
+
+    Sql<?> sql = stmt.asSql();
+    assertEquals("select t0_.ID from EMP t0_ limit 5 offset 10", sql.getFormattedSql());
+  }
+
+  private static MockConfig sqliteConfig() {
+    return new MockConfig() {
+      @Override
+      public Dialect getDialect() {
+        return new SqliteDialect();
+      }
+    };
   }
 
   @Test
