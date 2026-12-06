@@ -16,6 +16,7 @@
 package org.seasar.doma.it.dao;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.function.BiFunction;
 import org.seasar.doma.AggregateStrategy;
 import org.seasar.doma.AssociationLinker;
@@ -25,6 +26,7 @@ import org.seasar.doma.Dao;
 import org.seasar.doma.Insert;
 import org.seasar.doma.MultiInsert;
 import org.seasar.doma.Select;
+import org.seasar.doma.Sql;
 import org.seasar.doma.Update;
 import org.seasar.doma.it.domain.Identity;
 import org.seasar.doma.it.domain.Location;
@@ -38,6 +40,14 @@ public interface DepartmentDao {
 
   @Select
   Department selectById(Integer departmentId);
+
+  @Sql("select * from DEPARTMENT where LOCATION = /*^location*/'x' order by DEPARTMENT_ID")
+  @Select
+  List<Department> selectByLocationLiteral(Location<Department> location);
+
+  @Sql("select * from DEPARTMENT where LOCATION = /*^location*/'x' order by DEPARTMENT_ID")
+  @Select
+  List<Department> selectByOptionalLocationLiteral(Optional<Location<Department>> location);
 
   @Insert
   int insert(Department entity);
