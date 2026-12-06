@@ -117,13 +117,8 @@ public abstract class SqlBatchModifyQuery extends AbstractQuery implements Batch
     IntStream.rangeClosed(0, parameterSize - 1)
         .forEach(
             i -> {
-              @SuppressWarnings("serial")
-              Map<String, Value> map =
-                  new LinkedHashMap<String, Value>() {
-                    {
-                      parameters.forEach((key, value) -> put(key, value.get(i)));
-                    }
-                  };
+              Map<String, Value> map = new LinkedHashMap<>();
+              parameters.forEach((key, value) -> map.put(key, value.get(i)));
               ExpressionEvaluator evaluator =
                   new ExpressionEvaluator(
                       map, config.getDialect().getExpressionFunctions(), config.getClassHelper());
