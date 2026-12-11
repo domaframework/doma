@@ -50,7 +50,7 @@ jobs:
           ref: ${{ inputs.ref || github.ref }}
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
 
       - name: Assemble and Check
         run: >
@@ -121,7 +121,7 @@ jobs:
           ref: ${{ inputs.ref || github.ref }}
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
 
       - name: Test with the oldest JDK (Java, Kotlin)
         run: >
@@ -182,7 +182,7 @@ jobs:
           ref: ${{ inputs.ref || github.ref }}
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
 
       - name: Test with ECJ
         run: >
@@ -228,7 +228,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
 
       # Fails on a binary or source incompatible change in doma-core since the previous release.
       # See the japicmp task in doma-core/build.gradle.kts for how to accept an intentional one.
@@ -272,7 +272,7 @@ jobs:
           ref: ${{ inputs.ref || github.ref }}
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
 
       - name: Publish packages
         env:
