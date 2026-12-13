@@ -141,6 +141,20 @@ Open `build/reports/jacoco/testCodeCoverageReport/html/index.html` to see the re
 Coverage is opt-in, because the JaCoCo agent slows down the tests.
 The integration tests run against H2 unless you pass `-Pdriver=<driver>`.
 
+### Static analysis
+
+To check the main sources of the `doma-*` modules with [Error Prone](https://errorprone.info/), run:
+
+```bash
+$ ./gradlew compileJava -PerrorProne
+```
+
+The findings are printed as compiler warnings and errors.
+Error Prone runs only on JDK 21 or newer, so the checked tasks compile with a JDK 21 toolchain, which must be installed locally.
+To use another JDK, such as 25, pass `-PerrorProne.javaLangVersion=25`.
+The classes still target Java 17, and the build without `-PerrorProne` does not change.
+Error Prone is opt-in while we try it out; the checks it runs are configured in `build.gradle.kts`.
+
 ### Documentation
 
 We use [Sphinx](http://sphinx-doc.org) to generate documents.

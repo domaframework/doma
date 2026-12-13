@@ -260,6 +260,7 @@ public class SelectCommand<RESULT> implements Command<RESULT> {
    * @deprecated Use {@link #defer(Supplier, Runnable)} instead.
    */
   @Deprecated(forRemoval = true)
+  @SuppressWarnings("ReturnValueIgnored")
   protected void close(Supplier<RESULT> supplier, Runnable closeHandler) {
     if (supplier != null && query.isResultStream() && query.getFetchType() == FetchType.LAZY) {
       RESULT result = supplier.get();

@@ -34,6 +34,8 @@ jmh-core = { module = "org.openjdk.jmh:jmh-core", version.ref = "jmh" }
 
 jacoco-agent = { module = "org.jacoco:org.jacoco.agent", version = "0.8.16" }
 
+errorprone-core = { module = "com.google.errorprone:error_prone_core", version = "2.53.0" }
+
 google-java-format = { module = "com.google.googlejavaformat:google-java-format", version = "1.28.0" }
 ktlint = { module = "com.pinterest.ktlint:ktlint-cli", version = "1.8.0" }
 
@@ -52,3 +54,4 @@ themrmilchmann-ecj = { id = "io.github.themrmilchmann.ecj", version = "0.2.0" }
 jmh = { id = "me.champeau.jmh", version = "0.7.4" }
 japicmp = { id = "me.champeau.gradle.japicmp", version = "0.4.6" }
 eclipse-apt = { id = "com.diffplug.eclipse.apt", version = "4.4.1" }
+errorprone = { id = "net.ltgt.errorprone", version = "5.2.0" }

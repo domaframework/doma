@@ -40,7 +40,7 @@ public class BytesType extends AbstractJdbcType<byte[]> {
     return callableStatement.getBytes(index);
   }
 
-  @SuppressWarnings("ImplicitArrayToString")
+  @SuppressWarnings({"ImplicitArrayToString", "ArrayToString"})
   @Override
   protected String doConvertToLogFormat(byte[] value) {
     return value.toString();
