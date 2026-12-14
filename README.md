@@ -46,7 +46,7 @@ We are testing against the following databases:
 | MySQL v8             |   8.0.36 | stable |
 | Oracle Database Free |     23.4 | stable |
 | PostgreSQL           |    12.20 | stable |
-| SQLite               | 3.54.1.0 | stable |
+| SQLite               | 3.55.0.0 | stable |
 | SQL Server           |     2019 | stable |
 
 Examples
@@ -149,8 +149,8 @@ plugins {
 }
 
 dependencies {
-    implementation("org.seasar.doma:doma-core:3.16.0")
-    annotationProcessor("org.seasar.doma:doma-processor:3.16.0")
+    implementation("org.seasar.doma:doma-core:3.16.1")
+    annotationProcessor("org.seasar.doma:doma-processor:3.16.1")
 }
 ```
 
@@ -162,8 +162,8 @@ plugins {
 }
 
 dependencies {
-    implementation("org.seasar.doma:doma-kotlin:3.16.0")
-    kapt("org.seasar.doma:doma-processor:3.16.0")
+    implementation("org.seasar.doma:doma-kotlin:3.16.1")
+    kapt("org.seasar.doma:doma-processor:3.16.1")
 }
 ```
 
@@ -176,7 +176,7 @@ For Java projects:
 ```xml
 ...
 <properties>
-    <doma.version>3.16.0</doma.version>
+    <doma.version>3.16.1</doma.version>
 </properties>
 ...
 <dependencies>
