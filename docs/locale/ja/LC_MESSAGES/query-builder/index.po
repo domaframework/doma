@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  doma-docs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-12 16:05+0900\n"
+"POT-Creation-Date: 2026-12-20 06:56+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language: ja_JP\n"
@@ -12,7 +12,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.17.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../query-builder/index.md:1
 msgid "Query builders"
@@ -37,91 +37,154 @@ msgstr ""
 "でSQLステートメントを構築することが困難な場合は、 [デフォルトメソッド](#dao-default-method) "
 "の中でSQLビルダーを使用することを検討してください。"
 
-#: ../../query-builder/index.md:12
+#: ../../query-builder/index.md:13
+msgid ""
+"The SQL builders parse the strings passed to the `sql` method as an [SQL "
+"template](../sql.md). Never pass untrusted values, such as values taken "
+"from an HTTP request, to the `sql` method. Such values can change the SQL"
+" statement and add SQL template directives. Pass values with the `param` "
+"or `params` method instead."
+msgstr "SQL ビルダは、`sql` メソッドに渡した文字列を [SQL テンプレート](../sql.md) として解析します。HTTP リクエストから受け取った値など、信頼できない値を `sql` メソッドに渡さないでください。そのような値は SQL 文を変更したり、SQL テンプレートのディレクティブを追加したりできます。値は `param` メソッドや `params` メソッドで渡してください。"
+
+#: ../../query-builder/index.md:19
 msgid "Search"
 msgstr "検索"
 
-#: ../../query-builder/index.md:30
+#: ../../query-builder/index.md:39
 msgid "You can get result of the SQL execution in various ways."
 msgstr "SQL の実行結果はさまざまな方法で取得できます。"
 
-#: ../../query-builder/index.md:32
+#: ../../query-builder/index.md:41
 msgid "Single record search"
 msgstr "単一レコードの検索"
 
-#: ../../query-builder/index.md:34
+#: ../../query-builder/index.md:43
 msgid "getScalarSingleResult"
 msgstr ""
 
-#: ../../query-builder/index.md:35
+#: ../../query-builder/index.md:44
 msgid "getOptionalScalarSingleResult"
 msgstr ""
 
-#: ../../query-builder/index.md:36
+#: ../../query-builder/index.md:45
 msgid "getEntitySingleResult"
 msgstr ""
 
-#: ../../query-builder/index.md:37
+#: ../../query-builder/index.md:46
 msgid "getOptionalEntitySingleResult"
 msgstr ""
 
-#: ../../query-builder/index.md:38
+#: ../../query-builder/index.md:47
 msgid "getMapSingleResult"
 msgstr ""
 
-#: ../../query-builder/index.md:39
+#: ../../query-builder/index.md:48
 msgid "getOptionalMapSingleResult"
 msgstr ""
 
-#: ../../query-builder/index.md:41
+#: ../../query-builder/index.md:50
 msgid "Multiple records search"
 msgstr "複数レコードの検索"
 
-#: ../../query-builder/index.md:43
+#: ../../query-builder/index.md:52
 msgid "getScalarResultList"
 msgstr ""
 
-#: ../../query-builder/index.md:44
+#: ../../query-builder/index.md:53
 msgid "getOptionalScalarResultList"
 msgstr ""
 
-#: ../../query-builder/index.md:45
+#: ../../query-builder/index.md:54
 msgid "getEntityResultList"
 msgstr ""
 
-#: ../../query-builder/index.md:46
+#: ../../query-builder/index.md:55
 msgid "getMapResultList"
 msgstr ""
 
-#: ../../query-builder/index.md:48
+#: ../../query-builder/index.md:57
 msgid "Stream search"
 msgstr "ストリーム検索"
 
-#: ../../query-builder/index.md:50
+#: ../../query-builder/index.md:59
 msgid "streamAsScalar"
 msgstr ""
 
-#: ../../query-builder/index.md:51
+#: ../../query-builder/index.md:60
 msgid "streamAsOptionalScalar"
 msgstr ""
 
-#: ../../query-builder/index.md:52
+#: ../../query-builder/index.md:61
 msgid "streamAsEntity"
 msgstr ""
 
-#: ../../query-builder/index.md:53
+#: ../../query-builder/index.md:62
 msgid "streamAsMap"
 msgstr ""
 
-#: ../../query-builder/index.md:55
+#: ../../query-builder/index.md:64
 msgid "Insert"
 msgstr "追加"
 
-#: ../../query-builder/index.md:67
+#: ../../query-builder/index.md:78
+msgid "Insert from a map"
+msgstr "Map からの挿入"
+
+#: ../../query-builder/index.md:80
+msgid ""
+"`MapInsertBuilder` builds an INSERT statement from a map whose keys are "
+"column names:"
+msgstr "`MapInsertBuilder` は、キーを列名とする Map から INSERT 文を組み立てます。"
+
+#: ../../query-builder/index.md:92
+msgid ""
+"`MapBatchInsertBuilder` executes INSERT statements in a batch. All maps "
+"must have the same keys:"
+msgstr "`MapBatchInsertBuilder` は INSERT 文をバッチで実行します。すべての Map は同じキーを持つ必要があります。"
+
+#: ../../query-builder/index.md:104
+msgid ""
+"These builders embed the table name and the map keys in the SQL as they "
+"are, without quotation or escaping. Never use untrusted values, such as "
+"the keys of a map built from an HTTP request, as the table name or the "
+"map keys. Check them against a list of the names that your application "
+"allows."
+msgstr "これらのビルダは、テーブル名と Map のキーを、引用符で囲まずエスケープもせずにそのまま SQL に埋め込みます。HTTP リクエストから作った Map のキーなど、信頼できない値をテーブル名や Map のキーに使わないでください。アプリケーションが許可する名前の一覧と照合してから使ってください。"
+
+#: ../../query-builder/index.md:108
+msgid ""
+"These builders reject a table name or a map key that contains any of the "
+"following characters or sequences:"
+msgstr "これらのビルダは、次の文字や文字列を含むテーブル名や Map のキーを拒否します。"
+
+#: ../../query-builder/index.md:110
+msgid "Single quotation mark `'`"
+msgstr "一重引用符 `'`"
+
+#: ../../query-builder/index.md:111
+msgid "Semicolon `;`"
+msgstr "セミコロン `;`"
+
+#: ../../query-builder/index.md:112
+msgid "Double hyphen `--`"
+msgstr "ダブルハイフン `--`"
+
+#: ../../query-builder/index.md:113
+msgid "Slash followed by an asterisk `/*`"
+msgstr "スラッシュとアスタリスク `/*`"
+
+#: ../../query-builder/index.md:115
+msgid ""
+"This check keeps the names from adding SQL template directives, but it "
+"does not reject syntax specific to each database, such as the MySQL "
+"comment character `#`."
+msgstr "このチェックにより、名前から SQL テンプレートのディレクティブを追加することはできなくなります。ただし、MySQL のコメント文字 `#` のような、データベースごとに固有の構文は拒否しません。"
+
+#: ../../query-builder/index.md:119
 msgid "Update"
 msgstr "更新"
 
-#: ../../query-builder/index.md:80
+#: ../../query-builder/index.md:134
 msgid "Delete"
 msgstr "削除"
 
