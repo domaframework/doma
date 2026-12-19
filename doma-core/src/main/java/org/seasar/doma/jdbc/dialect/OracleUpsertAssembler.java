@@ -41,6 +41,7 @@ public class OracleUpsertAssembler implements UpsertAssembler {
 
   private final List<InsertRow> insertRows;
   private final List<QueryOperandPair> setValues;
+  private final EntityPropertyType<?, ?> tenantIdPropertyType;
   private final QueryOperand.Visitor queryOperandVisitor = new QueryOperandVisitor();
 
   public OracleUpsertAssembler(UpsertAssemblerContext context) {
@@ -51,6 +52,7 @@ public class OracleUpsertAssembler implements UpsertAssembler {
     this.insertPropertyTypes = context.insertPropertyTypes;
     this.insertRows = context.insertRows;
     this.setValues = context.setValues;
+    this.tenantIdPropertyType = context.tenantIdPropertyType;
     this.upsertAssemblerSupport = new UpsertAssemblerSupport(context.naming, context.dialect);
   }
 
@@ -92,6 +94,16 @@ public class OracleUpsertAssembler implements UpsertAssembler {
         buf.appendSql(", ");
       }
       buf.cutBackSql(2);
+      if (tenantIdPropertyType != null) {
+        buf.appendSql(" where ");
+        buf.appendSql(
+            upsertAssemblerSupport.targetProp(
+                tenantIdPropertyType, UpsertAssemblerSupport.ColumnNameType.NAME_ALIAS));
+        buf.appendSql(" = ");
+        buf.appendSql(
+            upsertAssemblerSupport.excludeProp(
+                tenantIdPropertyType, UpsertAssemblerSupport.ColumnNameType.NAME_ALIAS));
+      }
     }
   }
 
