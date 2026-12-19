@@ -4,8 +4,8 @@ version = "0"
 description = "Doma documentation built with Sphinx"
 requires-python = ">=3.11"
 dependencies = [
-    "sphinx-rtd-theme==3.1.0",
-    "myst-parser==5.2.0",
+    "sphinx-rtd-theme==3.1.1",
+    "myst-parser==5.2.1",
     "sphinx-design==0.8.0",
     "sphinx-intl==2.4.0",
     "sphinx-autobuild==2025.8.25",
