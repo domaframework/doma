@@ -1910,6 +1910,12 @@ LOCATION, VERSION) select t0_.DEPARTMENT_ID, t0_.DEPARTMENT_NO, t0_.DEPARTMENT_N
 t0_.LOCATION, t0_.VERSION from DEPARTMENT t0_
 ```
 
+:::{warning}
+The qualified table name is embedded in the SQL as it is, without quotation or escaping.
+Never pass an untrusted value, such as a value taken from an HTTP request, to the metamodel constructor.
+If the table name depends on input, choose it from a list of the table names that your application allows.
+:::
+
 ### Debugging (Entityql, NativeSql)
 
 To know the SQL statement built by the DSLs, use the `asSql` method:

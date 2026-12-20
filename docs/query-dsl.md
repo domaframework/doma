@@ -1697,6 +1697,30 @@ where t0_.EMPLOYEE_ID = 1
 Note that literal expressions are directly embedded in the SQL rather than being treated as bind variables.
 :::
 
+### Alias Expression
+
+The `alias` method gives an alias to a column in the select list.
+You can refer to the alias in the `orderBy` method:
+
+```java
+AliasExpression<String> name = alias(e.employeeName, "NAME");
+List<String> names = queryDsl.from(e)
+    .orderBy(c -> c.asc(name))
+    .select(name)
+    .fetch();
+```
+
+This generates:
+
+```sql
+select t0_.EMPLOYEE_NAME AS NAME from EMPLOYEE t0_ order by NAME asc
+```
+
+:::{warning}
+The alias is embedded in the SQL as it is, without quotation or escaping.
+Never pass an untrusted value, such as a value taken from an HTTP request, as the alias.
+:::
+
 ### Case Expression
 
 The following method is supported for case expressions:
@@ -1967,6 +1991,12 @@ insert into DEPARTMENT_ARCHIVE (DEPARTMENT_ID, DEPARTMENT_NO, DEPARTMENT_NAME,
 LOCATION, VERSION) select t0_.DEPARTMENT_ID, t0_.DEPARTMENT_NO, t0_.DEPARTMENT_NAME,
 t0_.LOCATION, t0_.VERSION from DEPARTMENT t0_
 ```
+
+:::{warning}
+The qualified table name is embedded in the SQL as it is, without quotation or escaping.
+Never pass an untrusted value, such as a value taken from an HTTP request, to the metamodel constructor.
+If the table name depends on input, choose it from a list of the table names that your application allows.
+:::
 
 ### User-Defined Operators
 
