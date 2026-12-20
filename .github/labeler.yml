@@ -1,0 +1,22 @@
+# Labels that actions/labeler adds to pull requests by the prefix of their branch name.
+# The labels decide the categories of the release notes (see release.yml).
+chore:
+  - head-branch: ['^chore/.+']
+ci:
+  - head-branch: ['^ci/.+']
+dependencies:
+  - head-branch: ['^dependencies/.+']
+docs:
+  - head-branch: ['^docs/.+']
+feature:
+  - head-branch: ['^feat(ure)?/.+']
+fix:
+  - head-branch: ['^fix/.+']
+perf:
+  - head-branch: ['^perf/.+']
+refactor:
+  - head-branch: ['^refactor/.+']
+security:
+  - head-branch: ['^security/.+']
+test:
+  - head-branch: ['^test/.+']

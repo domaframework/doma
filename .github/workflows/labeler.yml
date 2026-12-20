@@ -1,4 +1,4 @@
-name: Autolabeler
+name: Labeler
 
 on:
   pull_request_target:
@@ -11,12 +11,13 @@ permissions:
   contents: read
 
 jobs:
-  autolabeler:
+  labeler:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
+      contents: read
       pull-requests: write
-      issues: write
 
     steps:
-      - uses: release-drafter/release-drafter/autolabeler@219950ee989b0cc9e6515de35a006bb6686309b7 # v8
+      # Reads .github/labeler.yml from the base branch and checks out no code of the pull request.
+      - uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13 # v7.0.0

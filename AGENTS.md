@@ -116,8 +116,8 @@ All code must pass Spotless formatting checks. The build automatically applies f
 - Submit contributions via GitHub Pull Requests from your own fork
 - Write Git commit messages, GitHub Pull Request titles, and GitHub Pull Request descriptions in English
 - Write issues and PRs in English for broader accessibility
-- Make sure every PR has a label, because Release Drafter uses labels to categorize release notes and resolve the next version
-  - Name the branch with a prefix that the autolabeler recognizes (`feat/`, `fix/`, `docs/`, `chore/`, `ci/`, `perf/`, `refactor/`, `security/`, `test/`, `dependencies/`; see `.github/release-drafter.yml`)
+- Make sure every PR has a label, because GitHub's generated release notes use labels to categorize the changes (see `.github/release.yml`)
+  - Name the branch with a prefix that the labeler recognizes (`feat/`, `fix/`, `docs/`, `chore/`, `ci/`, `perf/`, `refactor/`, `security/`, `test/`, `dependencies/`; see `.github/labeler.yml`)
   - Otherwise, add a label when creating the PR (e.g. `gh pr create --label fix`)
 - If a PR changes behavior users may notice, such as a new error for input that used to be accepted, a changed exception type, or a changed message, add the `upgrade-note` label and an `## Upgrade Notes` section to its description, so the notes can be collected for the release notes
 - All contributions are licensed under Apache License 2.0
