@@ -25,6 +25,9 @@ import org.seasar.doma.jdbc.entity.EntityPropertyType;
  * recommended to specify only in the {@link NativeSqlSelectStarting#select} and {@link
  * NativeSqlSelectStarting#orderBy} method.
  *
+ * <p>The alias is embedded in the SQL as it is, without quotation or escaping. Do not pass
+ * untrusted values, such as values taken from an HTTP request.
+ *
  * @param <PROPERTY> the property type
  */
 public class AliasExpression<PROPERTY> implements PropertyMetamodel<PROPERTY> {
@@ -32,6 +35,15 @@ public class AliasExpression<PROPERTY> implements PropertyMetamodel<PROPERTY> {
   private final PropertyMetamodel<PROPERTY> originalPropertyMetamodel;
   private final String alias;
 
+  /**
+   * Creates an instance.
+   *
+   * @param originalPropertyMetamodel the property metamodel to add the alias to
+   * @param alias the alias. It is embedded in the SQL as it is, so it must not be an untrusted
+   *     value.
+   * @throws NullPointerException if {@code originalPropertyMetamodel} or {@code alias} is {@code
+   *     null}
+   */
   public AliasExpression(PropertyMetamodel<PROPERTY> originalPropertyMetamodel, String alias) {
     this.originalPropertyMetamodel = Objects.requireNonNull(originalPropertyMetamodel);
     this.alias = Objects.requireNonNull(alias);

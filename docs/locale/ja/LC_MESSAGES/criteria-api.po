@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  doma-docs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-12 16:05+0900\n"
+"POT-Creation-Date: 2026-12-20 09:06+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language: ja_JP\n"
@@ -12,7 +12,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.17.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../criteria-api.md:1
 msgid "Classic Criteria API"
@@ -1243,19 +1243,28 @@ msgstr "メタモデル コンストラクターは修飾されたテーブル�
 msgid "It is useful to handle two tables that have the same data structure:"
 msgstr "同じデータ構造を持つ 2 つのテーブルを処理すると便利です。"
 
-#: ../../criteria-api.md:1913
+#: ../../criteria-api.md:1914
+msgid ""
+"The qualified table name is embedded in the SQL as it is, without "
+"quotation or escaping. Never pass an untrusted value, such as a value "
+"taken from an HTTP request, to the metamodel constructor. If the table "
+"name depends on input, choose it from a list of the table names that your"
+" application allows."
+msgstr "修飾されたテーブル名は引用符で囲まれることもエスケープされることもなく、そのままSQLに埋め込まれます。HTTPリクエストから取得した値など、信頼できない値をメタモデルのコンストラクタに渡さないでください。入力に応じてテーブル名を変える場合は、アプリケーションが許可するテーブル名の一覧から選んでください。"
+
+#: ../../criteria-api.md:1919
 msgid "Debugging (Entityql, NativeSql)"
 msgstr "デバッグ (Entityql、NativeSql)"
 
-#: ../../criteria-api.md:1915
+#: ../../criteria-api.md:1921
 msgid "To know the SQL statement built by the DSLs, use the `asSql` method:"
 msgstr "DSL によって構築された SQL ステートメントを知るには、 `asSql` メソッドを使用します。"
 
-#: ../../criteria-api.md:1927 ../../criteria-api.md:1954
+#: ../../criteria-api.md:1933 ../../criteria-api.md:1960
 msgid "The above code prints as follows:"
 msgstr "上記のコードは次のように出力されます。"
 
-#: ../../criteria-api.md:1934
+#: ../../criteria-api.md:1940
 msgid ""
 "The `asSql` method doesn't issue the SQL statement to your Database. It "
 "only builds the SQL statement and return it as an `Sql` object."
@@ -1263,19 +1272,19 @@ msgstr ""
 "`asSql` メソッドはデータベースに SQL ステートメントを発行しません。 SQL ステートメントを構築し、それを `Sql` "
 "オブジェクトとして返すだけです。"
 
-#: ../../criteria-api.md:1937
+#: ../../criteria-api.md:1943
 msgid "You can also get the `Sql` object by calling the `peek` method."
 msgstr "`peek` メソッドを呼び出して `Sql` オブジェクトを取得することもできます。"
 
-#: ../../criteria-api.md:1963
+#: ../../criteria-api.md:1969
 msgid "Sample projects"
 msgstr "サンプルプロジェクト"
 
-#: ../../criteria-api.md:1965
+#: ../../criteria-api.md:1971
 msgid "[simple-examples](https://github.com/domaframework/simple-examples)"
 msgstr ""
 
-#: ../../criteria-api.md:1966
+#: ../../criteria-api.md:1972
 msgid "[kotlin-sample](https://github.com/domaframework/kotlin-sample)"
 msgstr ""
 
