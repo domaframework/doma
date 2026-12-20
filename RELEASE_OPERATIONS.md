@@ -5,21 +5,24 @@
 - Make sure the latest [CI](https://github.com/domaframework/doma/actions/workflows/ci.yml)
   and [Code Scanning](https://github.com/domaframework/doma/actions/workflows/codeql-analysis.yml)
   runs on `master` are green.
-- Open [Releases](https://github.com/domaframework/doma/releases) and make sure the title of the
-  draft release created by [Release Drafter](.github/release-drafter.yml) is the version you want to release.
-  The version is resolved from the labels of the merged pull requests
-  (`major`, `minor`/`feat`/`feature`, otherwise patch).
-- Make sure every pull request in the draft release appears under a category.
-  The [autolabeler](.github/workflows/autolabeler.yml) labels pull requests only by branch name
-  (`fix/...`, `feat/...`, `docs/...`, etc.; see [release-drafter.yml](.github/release-drafter.yml)),
-  so pull requests from other branches, such as `claude/...`, have no label.
-  Add the missing labels, then run the [Release Drafter workflow](.github/workflows/release-draft.yml)
-  to regenerate the draft, because changing labels alone does not update it:
+- Decide the version to release. The release workflow releases the version in `gradle.properties`
+  without `-SNAPSHOT` (e.g. `3.16.2` for `3.16.2-SNAPSHOT`), a patch release.
+  If a merged pull request adds a feature (labeled `feat` or `feature`) or breaks compatibility,
+  pass a minor or major version to the workflow (see [Dispatch the release workflow](#dispatch-the-release-workflow)).
+- Preview the release notes. GitHub generates them from the pull requests merged since the previous
+  release, categorized by their labels as [release.yml](.github/release.yml) says
+  (replace `X.Y.Z` with the version to release and `W.W.W` with the previous one):
 
   ```
-  $ gh workflow run release-draft.yml --repo domaframework/doma --ref master
+  $ gh api repos/domaframework/doma/releases/generate-notes -f tag_name=X.Y.Z -f target_commitish=master -f previous_tag_name=W.W.W --jq .body
   ```
-- Collect the Upgrade Notes. The draft release has no Upgrade Notes section; the notes come from
+
+  Pull requests without a label go under "Other Changes".
+  The [labeler](.github/workflows/labeler.yml) labels pull requests only by branch name
+  (`fix/...`, `feat/...`, `docs/...`, etc.; see [labeler.yml](.github/labeler.yml)),
+  so pull requests from other branches, such as `claude/...`, have no label.
+  Add the missing labels; the notes are generated when the release workflow runs, so they need nothing else.
+- Collect the Upgrade Notes. The generated release notes have no Upgrade Notes section; the notes come from
   the pull requests labeled `upgrade-note`, each with an `## Upgrade Notes` section in its description.
   List those merged since the previous release, passing the time it was published
   (`gh release view <previous-version> --repo domaframework/doma --json publishedAt`).
@@ -30,7 +33,7 @@
   ```
 
   Read the `## Upgrade Notes` section of each (`gh pr view <number> --repo domaframework/doma --json body --jq .body`).
-  Also look through the draft for pull requests that change behavior users may notice but have no
+  Also look through the preview for pull requests that change behavior users may notice but have no
   `upgrade-note` label, and add the label and the section to them.
   The notes go into the release notes when they are published (see [Publish release notes](#publish-release-notes)).
 - Run the task validation of [doma-agent-bench](https://github.com/domaframework/doma-agent-bench)
@@ -53,8 +56,8 @@ Dispatch the [release workflow](.github/workflows/release.yml) as follows:
 $ gh api repos/domaframework/doma/actions/workflows/release.yml/dispatches -F ref='master'
 ```
 
-The workflow uses the title of the latest draft release as the release version.
-To release a different version, pass it explicitly:
+The workflow releases the version in `gradle.properties` without `-SNAPSHOT`.
+To release a different version, such as a minor or major version, pass it explicitly:
 
 ```
 $ gh api repos/domaframework/doma/actions/workflows/release.yml/dispatches -F ref='master' -F 'inputs[version]=X.Y.Z'
@@ -69,6 +72,8 @@ The `release` task:
 - updates the version in `gradle.properties`, `Artifact.java` of `doma-core`, `README.md`, and `docs/conf.py`,
 - commits and pushes the release commit and the version tag (e.g. `3.14.1`), and
 - commits and pushes the next development version (e.g. `3.14.2-SNAPSHOT`).
+
+Then the workflow creates a draft release for the version tag with the release notes that GitHub generates.
 
 ## Build and Publish
 
@@ -117,11 +122,10 @@ If the new version is not activated, activate it in the ReadTheDocs dashboard
 
 ## Publish release notes
 
-Release Drafter overwrites the draft release whenever a pull request is merged into `master`
-or its workflow runs. The pushes of the release workflow do not trigger it, because they use `GITHUB_TOKEN`.
-Add the Upgrade Notes right before publishing, so nothing overwrites them:
+The release workflow creates the draft release once, and nothing overwrites it afterwards.
+Add the Upgrade Notes to it and publish it:
 
-1. Write a `# Upgrade Notes` section from the `## Upgrade Notes` sections collected before releasing,
+1. Write an `## Upgrade Notes` section from the `## Upgrade Notes` sections collected before releasing,
    in the style of the previous release notes, such as
    [3.16.0](https://github.com/domaframework/doma/releases/tag/3.16.0):
    - Start each item with `* `.
@@ -131,7 +135,7 @@ Add the Upgrade Notes right before publishing, so nothing overwrites them:
    - Say what changed, who is affected, and what to do.
 
    If no pull request is labeled `upgrade-note`, the release notes have no Upgrade Notes section.
-2. Put the section above `# What's Changed` in the draft release
+2. Put the section above `## What's Changed` in the draft release
    (replace `X.Y.Z` with the released version):
 
    ```
