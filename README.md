@@ -149,8 +149,8 @@ plugins {
 }
 
 dependencies {
-    implementation("org.seasar.doma:doma-core:3.16.1")
-    annotationProcessor("org.seasar.doma:doma-processor:3.16.1")
+    implementation("org.seasar.doma:doma-core:3.16.2")
+    annotationProcessor("org.seasar.doma:doma-processor:3.16.2")
 }
 ```
 
@@ -162,8 +162,8 @@ plugins {
 }
 
 dependencies {
-    implementation("org.seasar.doma:doma-kotlin:3.16.1")
-    kapt("org.seasar.doma:doma-processor:3.16.1")
+    implementation("org.seasar.doma:doma-kotlin:3.16.2")
+    kapt("org.seasar.doma:doma-processor:3.16.2")
 }
 ```
 
@@ -176,7 +176,7 @@ For Java projects:
 ```xml
 ...
 <properties>
-    <doma.version>3.16.1</doma.version>
+    <doma.version>3.16.2</doma.version>
 </properties>
 ...
 <dependencies>

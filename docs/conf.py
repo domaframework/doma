@@ -194,11 +194,11 @@ html_context = {
     'conf_py_path': '/docs/',
 
     # versions
-    'doma_version': '3.16.1',
+    'doma_version': '3.16.2',
     'doma_compile_version': '4.0.4',
     'doma_codegen_version': '3.2.2',
     'eclipse_apt_version': '4.4.1',
-    'logback_classic_version': '1.6.8',
+    'logback_classic_version': '1.6.10',
     'quarkus_doma_version': '1.0.9'
 }
 
