@@ -22,7 +22,7 @@ public final class Artifact {
 
   private static final String NAME = "Doma";
 
-  private static final String VERSION = "3.16.2";
+  private static final String VERSION = "3.16.3-SNAPSHOT";
 
   public static String getName() {
     return NAME;
