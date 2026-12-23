@@ -21,6 +21,13 @@ import java.sql.*;
 /** A JDBC type for {@link Types#DECIMAL} and {@link BigDecimal}. */
 public class BigDecimalType extends AbstractJdbcType<BigDecimal> {
 
+  /**
+   * The maximum number of zeros that {@link BigDecimal#toPlainString()} may add to the digits of
+   * the unscaled value. Values that need more zeros are written in scientific notation, so that a
+   * short value such as {@code 1E+100000000} cannot force a huge allocation.
+   */
+  static final int MAX_PLAIN_STRING_PADDING = 1000;
+
   public BigDecimalType() {
     super(Types.DECIMAL);
   }
@@ -44,6 +51,11 @@ public class BigDecimalType extends AbstractJdbcType<BigDecimal> {
 
   @Override
   protected String doConvertToLogFormat(BigDecimal value) {
+    long scale = value.scale();
+    long padding = scale < 0 ? -scale : scale - value.precision();
+    if (padding > MAX_PLAIN_STRING_PADDING) {
+      return value.toString();
+    }
     return value.toPlainString();
   }
 }
