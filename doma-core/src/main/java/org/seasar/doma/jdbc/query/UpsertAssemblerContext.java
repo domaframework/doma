@@ -57,6 +57,15 @@ public class UpsertAssemblerContext {
   public final ReturningProperties returning;
 
   /**
+   * The tenant ID property that the update branch of an upsert must compare between the existing
+   * row and the incoming row, or {@code null} if no comparison is needed.
+   *
+   * <p>This is not {@code null} only when the entity has a tenant ID property, the property is
+   * inserted, and the property is not one of the conflict keys.
+   */
+  public final EntityPropertyType<?, ?> tenantIdPropertyType;
+
+  /**
    * Constructs an instance of UpsertAssemblerContext with the specified prepared SQL builder,
    * entity
    *
@@ -131,5 +140,23 @@ public class UpsertAssemblerContext {
     this.insertRows = insertRows;
     this.setValues = setValues;
     this.returning = returning;
+    this.tenantIdPropertyType = resolveTenantIdPropertyType(entityType, keys, insertPropertyTypes);
+  }
+
+  private static EntityPropertyType<?, ?> resolveTenantIdPropertyType(
+      EntityType<?> entityType,
+      List<? extends EntityPropertyType<?, ?>> keys,
+      List<? extends EntityPropertyType<?, ?>> insertPropertyTypes) {
+    EntityPropertyType<?, ?> tenantId = entityType.getTenantIdPropertyType();
+    if (tenantId == null) {
+      return null;
+    }
+    if (keys.stream().anyMatch(k -> k.getName().equals(tenantId.getName()))) {
+      return null;
+    }
+    if (insertPropertyTypes.stream().noneMatch(p -> p.getName().equals(tenantId.getName()))) {
+      return null;
+    }
+    return tenantId;
   }
 }

@@ -312,6 +312,11 @@ When the field type is [Embeddable classes](embeddable.md), you cannot apply the
 The tenant id fields are represented with the `@TenantId` annotation.
 The column corresponding to the annotated field is included in the WHERE clause of UPDATE and DELETE statements.
 
+In an upsert, that is, an INSERT statement with `DuplicateKeyType.UPDATE`,
+an existing row is updated only when its tenant id equals the tenant id of the inserted row.
+Otherwise the existing row is not changed, and an INSERT statement with a RETURNING clause returns no row for it.
+This condition is added when the tenant id column is inserted and is not one of the duplicate keys.
+
 ```java
 @TenantId
 String tenantId;
