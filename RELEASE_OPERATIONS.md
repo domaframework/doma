@@ -18,10 +18,8 @@
   ```
 
   Pull requests without a label go under "Other Changes".
-  The [labeler](.github/workflows/labeler.yml) labels pull requests only by branch name
-  (`fix/...`, `feat/...`, `docs/...`, etc.; see [labeler.yml](.github/labeler.yml)),
-  so pull requests from other branches, such as `claude/...`, have no label.
-  Add the missing labels; the notes are generated when the release workflow runs, so they need nothing else.
+  No workflow labels pull requests; their authors or reviewers do (see [AGENTS.md](AGENTS.md)).
+  Add the missing labels according to the content of each change; the notes are generated when the release workflow runs, so they need nothing else.
 - Collect the Upgrade Notes. The generated release notes have no Upgrade Notes section; the notes come from
   the pull requests labeled `upgrade-note`, each with an `## Upgrade Notes` section in its description.
   List those merged since the previous release, passing the time it was published
