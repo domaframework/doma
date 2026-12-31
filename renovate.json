@@ -1,6 +1,8 @@
 {
   "extends": [
-    "github>domaframework/renovate-config"
+    "github>domaframework/renovate-config",
+    "helpers:pinGitHubActionDigestsToSemver",
+    ":disableRateLimiting"
   ],
   "ignorePaths": [
     "**/node_modules/**",
@@ -20,7 +22,22 @@
   "pyenv": {
     "enabled": false
   },
+  "vulnerabilityAlerts": {
+    "description": "Security updates skip the waiting period, so leave the merge to a person.",
+    "automerge": false
+  },
   "packageRules": [
+    {
+      "description": "Wait before proposing a new release, so that a compromised one is likely to be found first. Set here because the 3 days that config:best-practices sets for npm would override a top-level value.",
+      "matchUpdateTypes": ["major", "minor", "patch", "digest", "pinDigest"],
+      "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "These datasources may give no release date, which would hold the updates forever. Propose the updates, but leave the merge to a person.",
+      "matchDatasources": ["java-version", "docker"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional",
+      "automerge": false
+    },
     {
       "matchPackageNames": ["com.google.googlejavaformat"],
       "allowedVersions": "<1.29.0"
