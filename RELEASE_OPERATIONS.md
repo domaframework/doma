@@ -10,26 +10,22 @@
   If a merged pull request adds a feature (labeled `feat` or `feature`) or breaks compatibility,
   pass a minor or major version to the workflow (see [Dispatch the release workflow](#dispatch-the-release-workflow)).
 - Preview the release notes. GitHub generates them from the pull requests merged since the previous
-  release, categorized by their labels as [release.yml](.github/release.yml) says
-  (replace `X.Y.Z` with the version to release and `W.W.W` with the previous one):
+  release, categorized by their labels as [release.yml](.github/release.yml) says:
 
   ```
-  $ gh api repos/domaframework/doma/releases/generate-notes -f tag_name=X.Y.Z -f target_commitish=master -f previous_tag_name=W.W.W --jq .body
+  $ ./scripts/next-release.sh
   ```
 
+  The summary of the latest [Next Release](https://github.com/domaframework/doma/actions/workflows/next-release.yml)
+  run shows the same output as of the last push to `master` or release.
+  Run the workflow manually to reflect labels changed after a merge.
   Pull requests without a label go under "Other Changes".
   No workflow labels pull requests; their authors or reviewers do (see [AGENTS.md](AGENTS.md)).
   Add the missing labels according to the content of each change; the notes are generated when the release workflow runs, so they need nothing else.
 - Collect the Upgrade Notes. The generated release notes have no Upgrade Notes section; the notes come from
   the pull requests labeled `upgrade-note`, each with an `## Upgrade Notes` section in its description.
-  List those merged since the previous release, passing the time it was published
-  (`gh release view <previous-version> --repo domaframework/doma --json publishedAt`).
-  A date alone, such as `merged:>YYYY-MM-DD`, misses pull requests merged later on the day of the release:
-
-  ```
-  $ gh pr list --repo domaframework/doma --state merged --label upgrade-note --search "merged:>YYYY-MM-DDTHH:MM:SSZ" --json number,title,url
-  ```
-
+  The preview lists those merged since the previous release at the end,
+  under "Pull requests labeled upgrade-note".
   Read the `## Upgrade Notes` section of each (`gh pr view <number> --repo domaframework/doma --json body --jq .body`).
   Also look through the preview for pull requests that change behavior users may notice but have no
   `upgrade-note` label, and add the label and the section to them.
