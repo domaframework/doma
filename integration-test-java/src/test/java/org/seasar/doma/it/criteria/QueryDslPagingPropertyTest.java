@@ -16,7 +16,6 @@
 package org.seasar.doma.it.criteria;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -37,7 +36,6 @@ import org.seasar.doma.jdbc.criteria.QueryDsl;
 import org.seasar.doma.jdbc.criteria.declaration.OrderByNameDeclaration;
 import org.seasar.doma.jdbc.criteria.declaration.WhereDeclaration;
 import org.seasar.doma.jdbc.criteria.metamodel.PropertyMetamodel;
-import org.seasar.doma.jdbc.dialect.Dialect;
 
 /**
  * Property tests for paging ({@code offset} and {@code limit}) in the Criteria API.
@@ -58,12 +56,10 @@ public class QueryDslPagingPropertyTest {
 
   private static final int MAX_PAGING_VALUE = 16;
 
-  private final Dialect dialect;
   private final QueryDsl dsl;
 
   public QueryDslPagingPropertyTest(Config config) {
     Objects.requireNonNull(config);
-    this.dialect = config.getDialect();
     this.dsl = new QueryDsl(config);
   }
 
@@ -81,7 +77,6 @@ public class QueryDslPagingPropertyTest {
         String.format(
             "seed=%d, where=%s, orderBy=%s, offset=%s, limit=%s",
             seed, filter, sortKeys, offset, limit);
-    assumeNotKnownSqliteBug(offset, limit, description);
 
     List<Integer> actual =
         dsl
@@ -142,7 +137,6 @@ public class QueryDslPagingPropertyTest {
             ascending ? "asc" : "desc",
             offset,
             limit);
-    assumeNotKnownSqliteBug(offset, limit, description);
 
     List<T> actual =
         dsl.from(e)
@@ -170,21 +164,6 @@ public class QueryDslPagingPropertyTest {
             .sorted(ascending ? comparator : comparator.reversed())
             .toList();
     assertEquals(slice(ordered, offset, limit), actual, description);
-  }
-
-  /**
-   * Skips the cases that fail on SQLite today: an offset or a limit is set, and the limit is null,
-   * 0 or negative. That includes {@code limit(0)} with no offset. For those, the SQLite dialect
-   * writes {@code limit 18446744073709551615}, MySQL's maximum, which does not fit in SQLite's
-   * signed 64-bit integer, so SQLite rejects the query with SQLITE_MISMATCH. Remove this method
-   * once the dialect writes a limit SQLite accepts.
-   */
-  private void assumeNotKnownSqliteBug(Integer offset, Integer limit, String description) {
-    boolean paged = offset != null || limit != null;
-    boolean unlimited = limit == null || limit <= 0;
-    assumeFalse(
-        dialect.getName().equals("sqlite") && paged && unlimited,
-        () -> "known SQLite bug with paging but no positive limit: " + description);
   }
 
   /** Returns null, a negative value, or a value in 0..{@link #MAX_PAGING_VALUE}. */
