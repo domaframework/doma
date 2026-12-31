@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -107,7 +108,7 @@ public class EntityProvider<ENTITY> extends AbstractObjectProvider<ENTITY> {
     int count = resultSetMeta.getColumnCount();
     for (int i = 1; i < count + 1; i++) {
       String columnName = resultSetMeta.getColumnLabel(i);
-      String lowerCaseColumnName = columnName.toLowerCase();
+      String lowerCaseColumnName = columnName.toLowerCase(Locale.ROOT);
       if (!seenColumnNames.add(lowerCaseColumnName)) {
         duplicateColumnHandler.handle(query, lowerCaseColumnName);
       }
@@ -148,7 +149,7 @@ public class EntityProvider<ENTITY> extends AbstractObjectProvider<ENTITY> {
     HashMap<String, EntityPropertyType<ENTITY, ?>> result = new HashMap<>(propertyTypes.size());
     for (EntityPropertyType<ENTITY, ?> propertyType : propertyTypes) {
       String columnName = propertyType.getColumnName(naming::apply);
-      result.put(columnName.toLowerCase(), propertyType);
+      result.put(columnName.toLowerCase(Locale.ROOT), propertyType);
     }
     return result;
   }
@@ -160,7 +161,8 @@ public class EntityProvider<ENTITY> extends AbstractObjectProvider<ENTITY> {
     for (EntityPropertyType<ENTITY, ?> propertyType : propertyTypes) {
       String columnName = propertyType.getColumnName(naming::apply);
       result.put(
-          columnName.toLowerCase(), new MappingSupport.PropType(entityType, propertyType, ""));
+          columnName.toLowerCase(Locale.ROOT),
+          new MappingSupport.PropType(entityType, propertyType, ""));
     }
     return result;
   }

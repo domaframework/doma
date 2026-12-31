@@ -21,6 +21,7 @@ import java.sql.Types;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -199,7 +200,7 @@ public class PostgresDialect extends StandardDialect {
             catalogName,
             schemaName,
             tableName);
-    String colName = isIdColumnQuoteRequired ? columnName : columnName.toLowerCase();
+    String colName = isIdColumnQuoteRequired ? columnName : columnName.toLowerCase(Locale.ROOT);
     return "pg_catalog.pg_get_serial_sequence('" + qualifiedTableName + "', '" + colName + "')";
   }
 
@@ -248,7 +249,7 @@ public class PostgresDialect extends StandardDialect {
     if (quoteRequired) {
       return applyQuote(columnName);
     }
-    return columnName.toLowerCase();
+    return columnName.toLowerCase(Locale.ROOT);
   }
 
   @Override

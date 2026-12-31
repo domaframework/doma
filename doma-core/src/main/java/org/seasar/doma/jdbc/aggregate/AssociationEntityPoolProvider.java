@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
@@ -129,7 +130,7 @@ public class AssociationEntityPoolProvider extends AbstractObjectProvider<Associ
     for (EntityPropertyType<?, ?> propertyType : source.getEntityPropertyTypes()) {
       String columnName = propertyType.getColumnName(naming::apply);
       map.put(
-          prefix + columnName.toLowerCase(),
+          prefix + columnName.toLowerCase(Locale.ROOT),
           new MappingSupport.PropType(source, propertyType, propertyPath));
     }
     String propertyPrefix = propertyPath.isEmpty() ? "" : propertyPath + ".";

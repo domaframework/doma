@@ -24,6 +24,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -89,7 +90,7 @@ public class MappingSupport {
     int count = resultSetMeta.getColumnCount();
     for (int i = 1; i < count + 1; i++) {
       String columnName = resultSetMeta.getColumnLabel(i);
-      String lowerCaseColumnName = columnName.toLowerCase();
+      String lowerCaseColumnName = columnName.toLowerCase(Locale.ROOT);
       if (!seenColumnNames.add(lowerCaseColumnName)) {
         duplicateColumnHandler.handle(query, lowerCaseColumnName);
       }
