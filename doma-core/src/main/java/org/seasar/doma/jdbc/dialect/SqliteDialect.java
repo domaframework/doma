@@ -19,7 +19,6 @@ import java.sql.SQLException;
 import java.util.Collections;
 import org.seasar.doma.DomaNullPointerException;
 import org.seasar.doma.expr.ExpressionFunctions;
-import org.seasar.doma.internal.jdbc.dialect.MysqlPagingTransformer;
 import org.seasar.doma.internal.jdbc.dialect.SqlitePagingTransformer;
 import org.seasar.doma.internal.jdbc.sql.PreparedSqlBuilder;
 import org.seasar.doma.jdbc.JdbcMappingVisitor;
@@ -182,7 +181,7 @@ public class SqliteDialect extends StandardDialect {
       if (limit > 0) {
         buf.appendSql(Integer.toString(limit));
       } else {
-        buf.appendSql(MysqlPagingTransformer.MAXIMUM_LIMIT);
+        buf.appendSql(SqlitePagingTransformer.MAXIMUM_LIMIT);
       }
       buf.appendSql(" offset ");
       buf.appendSql(Integer.toString(offset));

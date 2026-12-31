@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  doma-docs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-05 19:51+0900\n"
+"POT-Creation-Date: 2026-12-20 09:06+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language: ja_JP\n"
@@ -12,7 +12,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../query-dsl.md:1
 msgid "Unified Criteria API"
@@ -302,9 +302,9 @@ msgstr "カラムを選択するには、`select` を使用します。1つの�
 #: ../../query-dsl.md:1135 ../../query-dsl.md:1184 ../../query-dsl.md:1264
 #: ../../query-dsl.md:1337 ../../query-dsl.md:1412 ../../query-dsl.md:1430
 #: ../../query-dsl.md:1548 ../../query-dsl.md:1609 ../../query-dsl.md:1639
-#: ../../query-dsl.md:1667 ../../query-dsl.md:1687 ../../query-dsl.md:1719
-#: ../../query-dsl.md:1754 ../../query-dsl.md:1797 ../../query-dsl.md:1833
-#: ../../query-dsl.md:1963
+#: ../../query-dsl.md:1667 ../../query-dsl.md:1687 ../../query-dsl.md:1713
+#: ../../query-dsl.md:1743 ../../query-dsl.md:1778 ../../query-dsl.md:1821
+#: ../../query-dsl.md:1857 ../../query-dsl.md:1987
 msgid "This generates:"
 msgstr "このクエリは次のように生成されます。"
 
@@ -1199,90 +1199,107 @@ msgid ""
 msgstr "リテラル式はバインド変数として扱われるのではなく、SQLに直接埋め込まれることに注意してください。"
 
 #: ../../query-dsl.md:1700
+msgid "Alias Expression"
+msgstr "エイリアス式"
+
+#: ../../query-dsl.md:1702
+msgid ""
+"The `alias` method gives an alias to a column in the select list. You can"
+" refer to the alias in the `orderBy` method:"
+msgstr "`alias` メソッドは、SELECTリストの列にエイリアスを付けます。エイリアスは `orderBy` メソッドで参照できます。"
+
+#: ../../query-dsl.md:1720
+msgid ""
+"The alias is embedded in the SQL as it is, without quotation or escaping."
+" Never pass an untrusted value, such as a value taken from an HTTP "
+"request, as the alias."
+msgstr "エイリアスは引用符で囲まれることもエスケープされることもなく、そのままSQLに埋め込まれます。HTTPリクエストから取得した値など、信頼できない値をエイリアスとして渡さないでください。"
+
+#: ../../query-dsl.md:1724
 msgid "Case Expression"
 msgstr "Case 式"
 
-#: ../../query-dsl.md:1702
+#: ../../query-dsl.md:1726
 msgid "The following method is supported for case expressions:"
 msgstr "以下のメソッドがcase式でサポートされています。"
 
-#: ../../query-dsl.md:1704
+#: ../../query-dsl.md:1728
 msgid "when"
 msgstr ""
 
-#: ../../query-dsl.md:1706
+#: ../../query-dsl.md:1730
 msgid "Example of using `when`:"
 msgstr "`when` を使用する例は次のとおりです。"
 
-#: ../../query-dsl.md:1729
+#: ../../query-dsl.md:1753
 msgid "Subquery Select Expression"
 msgstr "サブクエリ select 式"
 
-#: ../../query-dsl.md:1731
+#: ../../query-dsl.md:1755
 msgid "The `select` method supports subquery select expressions."
 msgstr "`select` メソッドはサブクエリのselect式をサポートします。"
 
-#: ../../query-dsl.md:1733
+#: ../../query-dsl.md:1757
 msgid "Example usage:"
 msgstr "使用例です。"
 
-#: ../../query-dsl.md:1768
+#: ../../query-dsl.md:1792
 msgid "User-Defined Expressions"
 msgstr "ユーザー定義式"
 
-#: ../../query-dsl.md:1770
+#: ../../query-dsl.md:1794
 msgid "You can define user-defined expressions using `Expressions.userDefined`."
 msgstr "`Expressions.userDefined` を利用することで、ユーザー定義の式を定義できます。"
 
-#: ../../query-dsl.md:1772
+#: ../../query-dsl.md:1796
 msgid "Example of defining a custom `replace` function:"
 msgstr "カスタムの `replace` 関数を定義する例です。"
 
-#: ../../query-dsl.md:1788
+#: ../../query-dsl.md:1812
 msgid "Using the custom `replace` function in a query:"
 msgstr "クエリでカスタムの `replace` 関数を使用します。"
 
-#: ../../query-dsl.md:1803
+#: ../../query-dsl.md:1827
 msgid "Scopes"
 msgstr "スコープ"
 
-#: ../../query-dsl.md:1805
+#: ../../query-dsl.md:1829
 msgid "Scopes allow you to specify commonly used query conditions."
 msgstr "スコープを使用すると、よく使用されるクエリ条件を指定できます。"
 
-#: ../../query-dsl.md:1807
+#: ../../query-dsl.md:1831
 msgid "To define a scope, create a class with a method annotated with `@Scope`:"
 msgstr "スコープを定義するには、 `@Scope` で注釈されたメソッドを持つクラスを作成します。"
 
-#: ../../query-dsl.md:1818
+#: ../../query-dsl.md:1842
 msgid ""
 "To enable the scope, specify the scope class in the `scopes` element of "
 "`@Metamodel`:"
 msgstr "スコープを有効にするには、`@Metamodel` の `scopes` 要素にスコープクラスを指定します。"
 
-#: ../../query-dsl.md:1827
+#: ../../query-dsl.md:1851
 msgid ""
 "Now `Department_` includes the `onlyTokyo` method, which can be used as "
 "follows:"
 msgstr "`Department_` には `onlyTokyo` メソッドが含まれています。このメソッドは以下のように使用できます。"
 
-#: ../../query-dsl.md:1840
+#: ../../query-dsl.md:1864
 msgid "To combine other query conditions with scopes, use the `andThen` method:"
 msgstr "他のクエリ条件をスコープと組み合わせるには、`andThen` メソッドを使用します。"
 
-#: ../../query-dsl.md:1849
+#: ../../query-dsl.md:1873
 msgid "Defining multiple scopes within a class:"
 msgstr "クラス内で複数のスコープを定義する:"
 
-#: ../../query-dsl.md:1870
+#: ../../query-dsl.md:1894
 msgid "Tips"
 msgstr "ちょっとした便利機能"
 
-#: ../../query-dsl.md:1872
+#: ../../query-dsl.md:1896
 msgid "Execution in DAO"
 msgstr "DAO での実行"
 
-#: ../../query-dsl.md:1874
+#: ../../query-dsl.md:1898
 msgid ""
 "It can be useful to execute DSLs within a default method of the DAO "
 "interface. To obtain a `config` object, call `Config.get(this)` within "
@@ -1291,7 +1308,7 @@ msgstr ""
 "DAOインタフェースのデフォルトメソッド内でDSLを実行すると便利です。 `config` オブジェクトを取得するには、デフォルトメソッド内で "
 "`Config.get(this)` を呼び出します。"
 
-#: ../../query-dsl.md:1890
+#: ../../query-dsl.md:1914
 msgid ""
 "You can also use `QueryDsl.of(this)` as a shortcut for `new "
 "QueryDsl(Config.get(this))`."
@@ -1299,11 +1316,11 @@ msgstr ""
 "また、 `QueryDsl.of(this)` を `new QueryDsl(Config.get(this))` "
 "のショートカットとして使用することもできます。"
 
-#: ../../query-dsl.md:1903
+#: ../../query-dsl.md:1927
 msgid "Reducing Memory for Very Large Batches"
 msgstr "非常に大きなバッチでメモリ使用量を抑える"
 
-#: ../../query-dsl.md:1905
+#: ../../query-dsl.md:1929
 msgid ""
 "Query DSL entity batch operations use the auto-batch query "
 "implementations provided by `Config.getQueryImplementors()`. By default, "
@@ -1320,7 +1337,7 @@ msgstr ""
 "を設定していてもヒープを使い切る可能性があります。`batchSize` は `executeBatch()` 1 回あたりに JDBC "
 "ドライバへ送る件数を決めるだけで、メモリ上に同時に存在する `PreparedSql` の数を制御するものではないからです。"
 
-#: ../../query-dsl.md:1909
+#: ../../query-dsl.md:1933
 msgid ""
 "To bound peak memory for Query DSL batch operations, you can opt in to "
 "chunked query implementations by overriding [Query "
@@ -1330,7 +1347,7 @@ msgstr ""
 "implementors](config.md#query-implementors) "
 "をオーバーライドして、チャンク化されたクエリ実装をオプトインで利用できます:"
 
-#: ../../query-dsl.md:1941
+#: ../../query-dsl.md:1965
 msgid ""
 "With this override, Query DSL entity batch operations such as "
 "`queryDsl.insert(e).batch(entities)`, "
@@ -1346,36 +1363,45 @@ msgstr ""
 "このオーバーライドを適用すると、`queryDsl.insert(e).batch(entities)`、`queryDsl.update(e).batch(entities)`、`queryDsl.delete(e).batch(entities)`"
 " などの Query DSL のエンティティバッチ操作では、コマンドが代表となる `PreparedStatement` "
 "を作成できるように、最初の SQL 文だけがあらかじめ準備されます。残りの SQL 文は実行中にエンティティ 1 "
-"件ずつ構築され、バインド・JDBC バッチへの追加を行ったのち、GC 対象になります。JDBC "
-"バッチのフラッシュ境界は引き続き `batchSize` に従いますが、メモリ上の SQL リスト自体は `O(1)` に保たれます。"
+"件ずつ構築され、バインド・JDBC バッチへの追加を行ったのち、GC 対象になります。JDBC バッチのフラッシュ境界は引き続き "
+"`batchSize` に従いますが、メモリ上の SQL リスト自体は `O(1)` に保たれます。"
 
-#: ../../query-dsl.md:1945
+#: ../../query-dsl.md:1969
 msgid ""
 "This is purely opt-in; no behavior changes unless you swap the "
 "`QueryImplementors`."
 msgstr "これは完全なオプトインです。`QueryImplementors` を差し替えない限り、挙動は変わりません。"
 
-#: ../../query-dsl.md:1947
+#: ../../query-dsl.md:1971
 msgid "Overwriting the Table Name"
 msgstr "テーブル名の上書き"
 
-#: ../../query-dsl.md:1949
+#: ../../query-dsl.md:1973
 msgid ""
 "A metamodel constructor can accept a qualified table name, which allows "
 "the metamodel to overwrite its default table name."
 msgstr "メタモデルのコンストラクタは修飾されたテーブル名を受け付けることができます。これにより、デフォルトのテーブル名を上書きできます。"
 
-#: ../../query-dsl.md:1951
+#: ../../query-dsl.md:1975
 msgid ""
 "This feature is useful for working with two tables that share the same "
 "structure:"
 msgstr "この機能は、同じ構造を共有する2つのテーブルを扱う場合に便利です。"
 
-#: ../../query-dsl.md:1971
+#: ../../query-dsl.md:1996
+msgid ""
+"The qualified table name is embedded in the SQL as it is, without "
+"quotation or escaping. Never pass an untrusted value, such as a value "
+"taken from an HTTP request, to the metamodel constructor. If the table "
+"name depends on input, choose it from a list of the table names that your"
+" application allows."
+msgstr "修飾されたテーブル名は引用符で囲まれることもエスケープされることもなく、そのままSQLに埋め込まれます。HTTPリクエストから取得した値など、信頼できない値をメタモデルのコンストラクタに渡さないでください。入力に応じてテーブル名を変える場合は、アプリケーションが許可するテーブル名の一覧から選んでください。"
+
+#: ../../query-dsl.md:2001
 msgid "User-Defined Operators"
 msgstr "ユーザー定義演算子"
 
-#: ../../query-dsl.md:1973
+#: ../../query-dsl.md:2003
 msgid ""
 "User-defined operators can be implemented as methods in a class that "
 "accepts a `UserDefinedCriteriaContext` instance via its constructor."
@@ -1383,29 +1409,29 @@ msgstr ""
 "ユーザー定義の演算子は、 `UserDefinedCriteriaContext` "
 "インスタンスをコンストラクタを介して受け入れるクラスのメソッドとして実装することができます。"
 
-#: ../../query-dsl.md:1988
+#: ../../query-dsl.md:2018
 msgid ""
 "The class above can be used in the WHERE, JOIN, or HAVING clause of a "
 "query as follows:"
 msgstr "上記のクラスは、クエリの WHERE、JOIN、または HAVING 句で次のように使用できます。"
 
-#: ../../query-dsl.md:2002
+#: ../../query-dsl.md:2032
 msgid "The query above is translated into the following SQL:"
 msgstr "上記のクエリは次の SQL に変換されます。"
 
-#: ../../query-dsl.md:2010
+#: ../../query-dsl.md:2040
 msgid "Debugging"
 msgstr "デバッグ"
 
-#: ../../query-dsl.md:2012
+#: ../../query-dsl.md:2042
 msgid "To inspect the SQL statement generated by DSLs, use the `asSql` method:"
 msgstr "DSL によって生成される SQL ステートメントを調べるには、`asSql` メソッドを使用します。"
 
-#: ../../query-dsl.md:2026
+#: ../../query-dsl.md:2056
 msgid "The code above outputs the following:"
 msgstr "上記のコードは以下を出力します。"
 
-#: ../../query-dsl.md:2033
+#: ../../query-dsl.md:2063
 msgid ""
 "The `asSql` method does not execute the SQL statement against the "
 "database; instead, it only constructs the SQL statement and returns it as"
@@ -1414,27 +1440,27 @@ msgstr ""
 "`asSql` メソッドはSQLステートメントをデータベースに対して実行しません。代わりに、SQLステートメントを構築し、`Sql` "
 "オブジェクトとして返します。"
 
-#: ../../query-dsl.md:2035
+#: ../../query-dsl.md:2065
 msgid "You can also obtain the `Sql` object by using the `peek` method:"
 msgstr "`peek` メソッドを使用して `Sql` オブジェクトを取得することもできます。"
 
-#: ../../query-dsl.md:2050
+#: ../../query-dsl.md:2080
 msgid "The code above outputs SQL statements at various stages of the query:"
 msgstr "上記のコードは、クエリの様々な段階で SQL ステートメントを出力します。"
 
-#: ../../query-dsl.md:2059
+#: ../../query-dsl.md:2089
 msgid "Sample Projects"
 msgstr "サンプルプロジェクト"
 
-#: ../../query-dsl.md:2061
+#: ../../query-dsl.md:2091
 msgid "You can refer to the following sample projects for additional guidance:"
 msgstr "追加のガイダンスについては、以下のサンプルプロジェクトを参照してください。"
 
-#: ../../query-dsl.md:2063
+#: ../../query-dsl.md:2093
 msgid "[simple-examples](https://github.com/domaframework/simple-examples)"
 msgstr ""
 
-#: ../../query-dsl.md:2064
+#: ../../query-dsl.md:2094
 msgid "[kotlin-sample](https://github.com/domaframework/kotlin-sample)"
 msgstr ""
 
@@ -1467,3 +1493,4 @@ msgstr ""
 #~ msgstr ""
 #~ "JDBC バッチのフラッシュ境界は引き続き `batchSize` に従いますが、メモリ上の "
 #~ "SQL リスト自体は `O(1)` に保たれます。"
+

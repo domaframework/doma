@@ -311,6 +311,16 @@ public class Expressions {
     return new SelectExpression<>(subSelectContext);
   }
 
+  /**
+   * Creates an expression that adds an alias to a column in the select clause.
+   *
+   * @param propertyMetamodel the property metamodel
+   * @param alias the alias. It is embedded in the SQL as it is, without quotation or escaping, so
+   *     it must not be an untrusted value.
+   * @param <PROPERTY> the property type
+   * @return the alias expression
+   * @throws NullPointerException if {@code propertyMetamodel} or {@code alias} is {@code null}
+   */
   public static <PROPERTY> AliasExpression<PROPERTY> alias(
       PropertyMetamodel<PROPERTY> propertyMetamodel, String alias) {
     Objects.requireNonNull(propertyMetamodel);

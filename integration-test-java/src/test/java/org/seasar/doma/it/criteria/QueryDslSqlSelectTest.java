@@ -701,6 +701,27 @@ public class QueryDslSqlSelectTest {
   }
 
   @Test
+  void offset_withoutLimit() {
+    Employee_ e = new Employee_();
+
+    List<Employee> list = dsl.from(e).orderBy(c -> c.asc(e.employeeId)).offset(1).fetch();
+
+    assertEquals(13, list.size());
+    assertEquals(2, list.get(0).getEmployeeId());
+  }
+
+  @Test
+  void offset_limitZero() {
+    Employee_ e = new Employee_();
+
+    // limit(0) means no limit
+    List<Employee> list = dsl.from(e).orderBy(c -> c.asc(e.employeeId)).limit(0).offset(1).fetch();
+
+    assertEquals(13, list.size());
+    assertEquals(2, list.get(0).getEmployeeId());
+  }
+
+  @Test
   @Run(unless = Dbms.SQLITE)
   void forUpdate() {
     Employee_ e = new Employee_();

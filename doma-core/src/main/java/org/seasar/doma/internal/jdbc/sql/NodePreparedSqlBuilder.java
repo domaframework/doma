@@ -278,7 +278,10 @@ public class NodePreparedSqlBuilder
   public Void visitLiteralVariableNode(final LiteralVariableNode node, Context p) {
     Consumer<Scalar<?, ?>> validator =
         (scalar) -> {
-          Object value = scalar.get();
+          // Check the basic value that addLiteralValue inlines, not scalar.get():
+          // for a domain, scalar.get() returns the domain object, whose toString()
+          // may not contain the value.
+          Object value = scalar.getWrapper().get();
           if (value == null) {
             return;
           }

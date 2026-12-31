@@ -116,9 +116,10 @@ All code must pass Spotless formatting checks. The build automatically applies f
 - Submit contributions via GitHub Pull Requests from your own fork
 - Write Git commit messages, GitHub Pull Request titles, and GitHub Pull Request descriptions in English
 - Write issues and PRs in English for broader accessibility
-- Make sure every PR has a label, because Release Drafter uses labels to categorize release notes and resolve the next version
-  - Name the branch with a prefix that the autolabeler recognizes (`feat/`, `fix/`, `docs/`, `chore/`, `ci/`, `perf/`, `refactor/`, `security/`, `test/`, `dependencies/`; see `.github/release-drafter.yml`)
-  - Otherwise, add a label when creating the PR (e.g. `gh pr create --label fix`)
+- Make sure every PR has a label, because GitHub's generated release notes use labels to categorize the changes (see `.github/release.yml`)
+  - No workflow labels PRs, so add a label when creating the PR (e.g. `gh pr create --label fix`)
+  - Choose the label from the content of the change, not from the branch name: exactly one of `feature`, `fix`, `docs`, `chore`, `ci`, `perf`, `refactor`, `security`, `test`, or `dependencies`
+  - When reviewing or merging a PR that has none of these labels, such as one from an outside contributor, add the label
 - If a PR changes behavior users may notice, such as a new error for input that used to be accepted, a changed exception type, or a changed message, add the `upgrade-note` label and an `## Upgrade Notes` section to its description, so the notes can be collected for the release notes
 - All contributions are licensed under Apache License 2.0
 
@@ -152,7 +153,8 @@ The documentation's Python environment is managed with [uv](https://docs.astral.
 - `docs/pyproject.toml` declares the dependencies, and `docs/uv.lock` pins every package, including transitive ones such as Sphinx itself
 - `docs/.python-version` sets the Python version; uv installs it when it is missing. Renovate does not update it, because `.readthedocs.yaml` must name the same version: change both together
 - `uv run` creates `docs/.venv` and syncs it with the lock file before each command, so there is no virtual environment to activate
-- To add or update a dependency, run `uv add <package>` or `uv lock --upgrade-package <package>` in `docs/`, and commit `uv.lock`. Renovate updates the dependencies in one grouped PR and refreshes `uv.lock` weekly
+- To add or update a dependency, run `uv add <package>` or `uv lock --upgrade-package <package>` in `docs/`, and commit `uv.lock`. Renovate updates the dependencies in one grouped PR and refreshes `uv.lock` weekly. Both ignore releases younger than 7 days (`exclude-newer` in `docs/pyproject.toml`)
+- `exclude-newer` also applies to security fixes: Renovate cannot lock a fix younger than 7 days, and opens no PR at all if the package is only a transitive dependency. To take such a fix at once, add `exclude-newer-package = { <package> = "0 days" }` to `[tool.uv]`, run `uv lock --upgrade-package <package>`, and remove the entry when the release is 7 days old
 
 Run the following commands in the `docs` directory.
 

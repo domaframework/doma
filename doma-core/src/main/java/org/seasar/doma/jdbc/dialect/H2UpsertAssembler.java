@@ -46,6 +46,7 @@ public class H2UpsertAssembler implements UpsertAssembler {
   private final List<InsertRow> insertRows;
 
   private final List<QueryOperandPair> setValues;
+  private final EntityPropertyType<?, ?> tenantIdPropertyType;
 
   private final Naming naming;
 
@@ -63,6 +64,7 @@ public class H2UpsertAssembler implements UpsertAssembler {
     this.insertPropertyTypes = context.insertPropertyTypes;
     this.insertRows = context.insertRows;
     this.setValues = context.setValues;
+    this.tenantIdPropertyType = context.tenantIdPropertyType;
     this.naming = context.naming;
     this.dialect = context.dialect;
     this.returning = context.returning;
@@ -108,7 +110,18 @@ public class H2UpsertAssembler implements UpsertAssembler {
     buf.cutBackSql(2);
     buf.appendSql(")");
     if (duplicateKeyType == DuplicateKeyType.UPDATE) {
-      buf.appendSql(" when matched then update set ");
+      buf.appendSql(" when matched");
+      if (tenantIdPropertyType != null) {
+        buf.appendSql(" and ");
+        buf.appendSql(
+            upsertAssemblerSupport.targetProp(
+                tenantIdPropertyType, UpsertAssemblerSupport.ColumnNameType.NAME_ALIAS));
+        buf.appendSql(" = ");
+        buf.appendSql(
+            upsertAssemblerSupport.excludeProp(
+                tenantIdPropertyType, UpsertAssemblerSupport.ColumnNameType.NAME_ALIAS));
+      }
+      buf.appendSql(" then update set ");
       for (QueryOperandPair pair : setValues) {
         targetColumn(pair.getLeft().getEntityPropertyType());
         buf.appendSql(" = ");

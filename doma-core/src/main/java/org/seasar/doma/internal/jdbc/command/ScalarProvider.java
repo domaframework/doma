@@ -21,6 +21,7 @@ import static org.seasar.doma.internal.util.AssertionUtil.assertNotNull;
 import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
+import java.util.Locale;
 import java.util.function.Supplier;
 import org.seasar.doma.internal.jdbc.scalar.Scalar;
 import org.seasar.doma.jdbc.JdbcMappingVisitor;
@@ -68,7 +69,7 @@ public class ScalarProvider<BASIC, CONTAINER> extends AbstractObjectProvider<CON
     ResultSetMetaData resultSetMeta = resultSet.getMetaData();
     int columnCount = resultSetMeta.getColumnCount();
     if (columnCount == 2) {
-      String columnName = resultSetMeta.getColumnLabel(2).toLowerCase();
+      String columnName = resultSetMeta.getColumnLabel(2).toLowerCase(Locale.ROOT);
       return ROWNUMBER_COLUMN_NAME.equals(columnName) ? 1 : 2;
     }
     return columnCount;

@@ -18,7 +18,9 @@ package org.seasar.doma.internal.jdbc.sql;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
+import example.domain.PhoneNumber;
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.function.Function;
 import org.junit.jupiter.api.Test;
 import org.seasar.doma.internal.expr.ExpressionEvaluator;
@@ -460,6 +462,59 @@ public class NodePreparedSqlBuilderTest {
     evaluator.add("name", new Value(String.class, "hog'e"));
     evaluator.add("salary", new Value(BigDecimal.class, new BigDecimal(10000)));
     String testSql = "select * from aaa where ename = /*^name*/'aaa' and sal = /*salary*/-2000";
+    SqlParser parser = new SqlParser(testSql);
+    SqlNode sqlNode = parser.parse();
+    try {
+      new NodePreparedSqlBuilder(
+              config, SqlKind.SELECT, "dummyPath", evaluator, SqlLogType.FORMATTED)
+          .build(sqlNode, Function.identity());
+      fail();
+    } catch (JdbcException expected) {
+      System.out.println(expected.getMessage());
+      assertEquals(Message.DOMA2224, expected.getMessageResource());
+    }
+  }
+
+  @Test
+  public void testLiteralVariable_domain() {
+    ExpressionEvaluator evaluator = new ExpressionEvaluator();
+    evaluator.add("phone", new Value(PhoneNumber.class, new PhoneNumber("012-345")));
+    String testSql = "select * from aaa where phone = /*^phone*/'000'";
+    SqlParser parser = new SqlParser(testSql);
+    SqlNode sqlNode = parser.parse();
+    PreparedSql sql =
+        new NodePreparedSqlBuilder(
+                config, SqlKind.SELECT, "dummyPath", evaluator, SqlLogType.FORMATTED)
+            .build(sqlNode, Function.identity());
+    assertEquals("select * from aaa where phone = '012-345'", sql.getRawSql());
+    assertEquals(0, sql.getParameters().size());
+  }
+
+  @Test
+  public void testLiteralVariable_domain_containsSingleQuote() {
+    ExpressionEvaluator evaluator = new ExpressionEvaluator();
+    evaluator.add("phone", new Value(PhoneNumber.class, new PhoneNumber("a' or '1'='1")));
+    String testSql = "select * from aaa where phone = /*^phone*/'000'";
+    SqlParser parser = new SqlParser(testSql);
+    SqlNode sqlNode = parser.parse();
+    try {
+      new NodePreparedSqlBuilder(
+              config, SqlKind.SELECT, "dummyPath", evaluator, SqlLogType.FORMATTED)
+          .build(sqlNode, Function.identity());
+      fail();
+    } catch (JdbcException expected) {
+      System.out.println(expected.getMessage());
+      assertEquals(Message.DOMA2224, expected.getMessageResource());
+    }
+  }
+
+  @Test
+  public void testLiteralVariable_domainList_containsSingleQuote() {
+    ExpressionEvaluator evaluator = new ExpressionEvaluator();
+    evaluator.add(
+        "phones",
+        new Value(List.class, List.of(new PhoneNumber("012"), new PhoneNumber("a' or '1'='1"))));
+    String testSql = "select * from aaa where phone in /*^phones*/('000')";
     SqlParser parser = new SqlParser(testSql);
     SqlNode sqlNode = parser.parse();
     try {

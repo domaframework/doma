@@ -69,6 +69,18 @@ import org.seasar.doma.message.Message;
  * values('ALLEN', 2000)
  * </pre>
  *
+ * <h2>Security</h2>
+ *
+ * <p>The table name and the map keys of the first map are embedded in the SQL as they are, without
+ * quotation or escaping, and the SQL is then parsed as an SQL template. Do not pass untrusted
+ * values, such as map keys taken from an HTTP request, as the table name or the map keys. Validate
+ * them against a list of the names that the application allows.
+ *
+ * <p>This builder rejects a table name or a map key that contains a single quotation {@code '}, a
+ * semicolon {@code ;}, two hyphens {@code --} or a slash followed by an asterisk {@code /*}. This
+ * check keeps the names from adding SQL template directives, but it does not reject every database
+ * specific syntax, such as the MySQL comment character {@code #}.
+ *
  * @author bakenezumi
  */
 public class MapBatchInsertBuilder {
@@ -87,9 +99,12 @@ public class MapBatchInsertBuilder {
    * Creates a new instance.
    *
    * @param config the configuration
-   * @param tableName the table name
+   * @param tableName the table name. It is embedded in the SQL as it is, so it must not be an
+   *     untrusted value.
    * @return a builder
    * @throws DomaNullPointerException if {@code config} or {@code tableName} is {@code null}
+   * @throws DomaIllegalArgumentException if {@code tableName} contains {@code '}, {@code ;}, {@code
+   *     --} or {@code /*}
    */
   public static MapBatchInsertBuilder newInstance(Config config, String tableName) {
     if (config == null) {
@@ -98,17 +113,21 @@ public class MapBatchInsertBuilder {
     if (tableName == null) {
       throw new DomaNullPointerException("tableName");
     }
+    IdentifierValidator.validateTableName(tableName);
     return new MapBatchInsertBuilder(config, tableName);
   }
 
   /**
    * Executes SQL INSERT statements.
    *
-   * @param parameter the parameter
+   * @param parameter the maps whose keys are the column names and whose values are the column
+   *     values. All maps must have the same keys. The keys are embedded in the SQL as they are, so
+   *     they must not be untrusted values.
    * @return the array whose each element contains affected rows count. The array length is equal to
    *     the {@code parameter} size.
    * @throws DomaNullPointerException if {@code parameter} is {@code null}
-   * @throws DomaIllegalArgumentException if {@code parameter} is empty
+   * @throws DomaIllegalArgumentException if a key of the first map is {@code null} or contains
+   *     {@code '}, {@code ;}, {@code --} or {@code /*}
    * @throws UniqueConstraintException if an unique constraint violation occurs
    * @throws JdbcException if a JDBC related error occurs
    */
@@ -124,6 +143,8 @@ public class MapBatchInsertBuilder {
       executor.callerMethodName("execute");
     }
     final Set<String> keySet = new LinkedHashSet<>(parameter.iterator().next().keySet());
+    // The other maps must have the same keys, so validating the keys of the first map is enough.
+    IdentifierValidator.validateColumnNames("parameter", keySet);
     final int keySetSize = keySet.size();
     return executor.execute(
         parameter,

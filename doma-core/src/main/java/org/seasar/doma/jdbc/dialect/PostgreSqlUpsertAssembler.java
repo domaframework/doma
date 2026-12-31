@@ -47,6 +47,7 @@ public class PostgreSqlUpsertAssembler implements UpsertAssembler {
   private final Naming naming;
   private final Dialect dialect;
   private final ReturningProperties returning;
+  private final EntityPropertyType<?, ?> tenantIdPropertyType;
   private final QueryOperand.Visitor queryOperandVisitor = new QueryOperandVisitor();
 
   public PostgreSqlUpsertAssembler(UpsertAssemblerContext context) {
@@ -61,6 +62,7 @@ public class PostgreSqlUpsertAssembler implements UpsertAssembler {
     this.naming = context.naming;
     this.dialect = context.dialect;
     this.returning = context.returning;
+    this.tenantIdPropertyType = context.tenantIdPropertyType;
     this.upsertAssemblerSupport = new UpsertAssemblerSupport(naming, dialect);
   }
 
@@ -98,6 +100,16 @@ public class PostgreSqlUpsertAssembler implements UpsertAssembler {
             buf.appendSql(" = ");
             p.getRight().accept(queryOperandVisitor);
           });
+      if (tenantIdPropertyType != null) {
+        buf.appendSql(" where ");
+        buf.appendSql(
+            upsertAssemblerSupport.targetProp(
+                tenantIdPropertyType, UpsertAssemblerSupport.ColumnNameType.NAME_ALIAS));
+        buf.appendSql(" = ");
+        buf.appendSql(
+            upsertAssemblerSupport.excludeProp(
+                tenantIdPropertyType, UpsertAssemblerSupport.ColumnNameType.NAME_ALIAS));
+      }
     }
     if (!returning.isNone()) {
       StandardAssemblerUtil.assembleReturning(buf, entityType, naming, dialect, returning);

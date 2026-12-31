@@ -16,13 +16,19 @@
 package org.seasar.doma.it.dao;
 
 import java.util.List;
+import java.util.Optional;
 import org.seasar.doma.BatchDelete;
+import org.seasar.doma.BatchInsert;
 import org.seasar.doma.BatchUpdate;
 import org.seasar.doma.Dao;
 import org.seasar.doma.Delete;
+import org.seasar.doma.Insert;
+import org.seasar.doma.MultiInsert;
+import org.seasar.doma.Returning;
 import org.seasar.doma.Select;
 import org.seasar.doma.Update;
 import org.seasar.doma.it.entity.Salesman;
+import org.seasar.doma.jdbc.query.DuplicateKeyType;
 
 /**
  * @author nakamura
@@ -47,4 +53,16 @@ public interface SalesmanDao {
 
   @BatchDelete
   int[] delete(List<Salesman> salesman);
+
+  @Insert(duplicateKeyType = DuplicateKeyType.UPDATE)
+  int insertOnDuplicateKeyUpdate(Salesman salesman);
+
+  @BatchInsert(duplicateKeyType = DuplicateKeyType.UPDATE)
+  int[] insertOnDuplicateKeyUpdate(List<Salesman> salesmen);
+
+  @MultiInsert(duplicateKeyType = DuplicateKeyType.UPDATE)
+  int insertMultiRowsOnDuplicateKeyUpdate(List<Salesman> salesmen);
+
+  @Insert(returning = @Returning, duplicateKeyType = DuplicateKeyType.UPDATE)
+  Optional<Salesman> insertOnDuplicateKeyUpdateReturning(Salesman salesman);
 }

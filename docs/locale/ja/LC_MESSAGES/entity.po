@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  doma-docs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-25 22:20+0900\n"
+"POT-Creation-Date: 2026-12-20 07:47+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language: ja_JP\n"
@@ -12,7 +12,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.17.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: ../../entity.md:1
 msgid "Entity classes"
@@ -183,7 +183,9 @@ msgstr "[埋め込み可能クラス](embeddable.md)"
 msgid ""
 "java.util.Optional, whose element is either [Basic classes](basic.md), "
 "[Domain classes](domain.md), or [Embeddable classes](embeddable.md)"
-msgstr "要素を [基本クラス](basic.md)、[ドメインクラス](domain.md)、または [埋め込み可能クラス](embeddable.md) のいずれかとする java.util.Optional"
+msgstr ""
+"要素を [基本クラス](basic.md)、[ドメインクラス](domain.md)、または [埋め込み可能クラス](embeddable.md)"
+" のいずれかとする java.util.Optional"
 
 #: ../../entity.md:145
 msgid "java.util.OptionalInt"
@@ -411,7 +413,17 @@ msgstr ""
 "テナント IDのフィールドは、`@TenantId` アノテーション で表されます。このフィールドに対応するカラム は、UPDATEステートメント"
 " および DELETEステートメント の WHERE 句に含まれます。"
 
-#: ../../entity.md:321
+#: ../../entity.md:315
+msgid ""
+"In an upsert, that is, an INSERT statement with "
+"`DuplicateKeyType.UPDATE`, an existing row is updated only when its "
+"tenant id equals the tenant id of the inserted row. Otherwise the "
+"existing row is not changed, and an INSERT statement with a RETURNING "
+"clause returns no row for it. This condition is added when the tenant id "
+"column is inserted and is not one of the duplicate keys."
+msgstr "upsert、つまり `DuplicateKeyType.UPDATE` を指定した INSERT ステートメントでは、既存の行は、そのテナント ID が挿入する行のテナント ID と等しいときだけ更新されます。等しくない場合、既存の行は変更されず、RETURNING 句付きの INSERT ステートメントはその行を返しません。この条件は、テナント ID のカラムが挿入され、かつ重複キーに含まれないときに追加されます。"
+
+#: ../../entity.md:326
 msgid ""
 "When the field type is [Embeddable classes](embeddable.md), you cannot "
 "apply the `@TenantId` annotation to the field."
@@ -419,27 +431,27 @@ msgstr ""
 "フィールドタイプが [埋め込み可能クラス](embeddable.md) の場合、フィールドに `@TenantId` "
 "アノテーションを適用することはできません。"
 
-#: ../../entity.md:324
+#: ../../entity.md:329
 msgid "Transient"
 msgstr "Transient"
 
-#: ../../entity.md:326
+#: ../../entity.md:331
 msgid ""
 "If an entity has fields that you don't want to persist, you can annotate "
 "them using `@Transient`:"
 msgstr "エンティティに永続化したくないフィールドがある場合は、 `@Transient` アノテーションを付けることができます。"
 
-#: ../../entity.md:333
+#: ../../entity.md:338
 msgid "Association"
 msgstr ""
 
-#: ../../entity.md:335
+#: ../../entity.md:340
 msgid ""
 "Use the `@Association` annotation for fields that represent associations "
 "between entities:"
 msgstr "エンティティ間の関連を表すフィールドには `@Association` アノテーションを使用します。"
 
-#: ../../entity.md:347
+#: ../../entity.md:352
 msgid ""
 "Fields annotated with `@Association` are not persisted in the database. "
 "Instead, this annotation is used to define entity relationships within an"
@@ -448,7 +460,7 @@ msgstr ""
 "`@Association` "
 "で注釈されたフィールドはデータベースへ永続化されません。代わりに、この注釈はアグリゲートでエンティティリレーションシップを定義するために使用されます。"
 
-#: ../../entity.md:350
+#: ../../entity.md:355
 msgid ""
 "This annotation should be used in conjunction with the aggregate "
 "strategy, ensuring that related entities are treated as a single unit of "
@@ -458,11 +470,11 @@ msgstr ""
 "このアノテーションは、アグリゲート戦略と併用し、関連するエンティティが一貫性のある単位として扱われるようにする必要があります。詳細については、[アグリゲート戦略"
 "](aggregate-strategy.md) を参照してください。"
 
-#: ../../entity.md:354
+#: ../../entity.md:359
 msgid "OriginalStates"
 msgstr "OriginalStates"
 
-#: ../../entity.md:356
+#: ../../entity.md:361
 msgid ""
 "If you want to include only changed values in UPDATE statements, you can "
 "define fields annotated with `@OriginalStates`. The fields can hold the "
@@ -471,7 +483,7 @@ msgstr ""
 "変更された値のみを UPDATE ステートメントに含めたい場合は、`@OriginalStates` "
 "の注釈を付けたフィールドを定義できます。フィールドには、データベースから取得した元の値を保持できます。"
 
-#: ../../entity.md:360
+#: ../../entity.md:365
 msgid ""
 "Doma uses these values to determine which fields have changed in the "
 "application and includes only the modified values in UPDATE statements."
@@ -479,27 +491,27 @@ msgstr ""
 "Doma は、アプリケーション内でどのフィールドが変更されたかを判断し、変更された値のみを UPDATE "
 "ステートメントに含めるために、これらの値を使用します。"
 
-#: ../../entity.md:363
+#: ../../entity.md:368
 msgid "The following code snippet shows how to define original states:"
 msgstr "次のコードスニペットは、`OriginalStates` を定義する方法を示しています。"
 
-#: ../../entity.md:370
+#: ../../entity.md:375
 msgid "The field type must be the same as the entity type."
 msgstr "フィールドの型はエンティティのタイプと同じである必要があります。"
 
-#: ../../entity.md:372
+#: ../../entity.md:377
 msgid "Method definition"
 msgstr "メソッドの定義"
 
-#: ../../entity.md:374
+#: ../../entity.md:379
 msgid "There are no limitations in the use of methods."
 msgstr "メソッドの使用に制限はありません。"
 
-#: ../../entity.md:376
+#: ../../entity.md:381
 msgid "Example"
 msgstr "例"
 
-#: ../../entity.md:378
+#: ../../entity.md:383
 msgid "Instantiate the `Employee` entity class and use its instance:"
 msgstr "`Employee` エンティティクラスをインスタンス化し、そのインスタンスを使用します。"
 

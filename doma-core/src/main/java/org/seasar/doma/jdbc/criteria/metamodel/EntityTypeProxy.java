@@ -35,11 +35,35 @@ import org.seasar.doma.jdbc.entity.Property;
 import org.seasar.doma.jdbc.entity.TenantIdPropertyType;
 import org.seasar.doma.jdbc.entity.VersionPropertyType;
 
+/**
+ * An entity type whose qualified table name is replaced with another table name.
+ *
+ * <p>A metamodel that is constructed with a qualified table name, such as {@code new
+ * Department_("DEPARTMENT_ARCHIVE")}, uses this class.
+ *
+ * <p>The qualified table name is embedded in the SQL as it is, without quotation or escaping. Do
+ * not pass untrusted values, such as values taken from an HTTP request. The constructor rejects
+ * some characters and sequences, but this check does not make an arbitrary string safe to use as a
+ * table name.
+ *
+ * @param <ENTITY> the entity type
+ */
 public class EntityTypeProxy<ENTITY> implements EntityType<ENTITY> {
 
   private final EntityType<ENTITY> entityType;
   private final String qualifiedTableName;
 
+  /**
+   * Creates an instance.
+   *
+   * @param entityType the original entity type
+   * @param qualifiedTableName the qualified table name. It is embedded in the SQL as it is, so it
+   *     must not be an untrusted value.
+   * @throws NullPointerException if {@code entityType} or {@code qualifiedTableName} is {@code
+   *     null}
+   * @throws DomaIllegalArgumentException if {@code qualifiedTableName} contains {@code '}, {@code
+   *     ;}, {@code --} or {@code /}
+   */
   public EntityTypeProxy(EntityType<ENTITY> entityType, String qualifiedTableName) {
     this.entityType = Objects.requireNonNull(entityType);
     this.qualifiedTableName = Objects.requireNonNull(qualifiedTableName);

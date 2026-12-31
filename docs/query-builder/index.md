@@ -9,6 +9,13 @@ The package `org.seasar.doma.jdbc.builder` provides SQL builders.
 When it is difficult to build a SQL statement with [Queries](../query/index.md) or [Unified Criteria API](../query-dsl.md),
 consider to use the SQL builders in [Default method](#dao-default-method).
 
+:::{warning}
+The SQL builders parse the strings passed to the `sql` method as an [SQL template](../sql.md).
+Never pass untrusted values, such as values taken from an HTTP request, to the `sql` method.
+Such values can change the SQL statement and add SQL template directives.
+Pass values with the `param` or `params` method instead.
+:::
+
 ## Search
 
 ```java
@@ -67,6 +74,47 @@ void doSomething() {
     builder.execute();
 }
 ```
+
+## Insert from a map
+
+`MapInsertBuilder` builds an INSERT statement from a map whose keys are column names:
+
+```java
+void doSomething() {
+    MapInsertBuilder builder = MapInsertBuilder.newInstance(config, "Emp");
+    Map<String, Object> employee = new LinkedHashMap<>();
+    employee.put("name", "SMITH");
+    employee.put("salary", new BigDecimal(1000));
+    builder.execute(employee);
+}
+```
+
+`MapBatchInsertBuilder` executes INSERT statements in a batch.
+All maps must have the same keys:
+
+```java
+void doSomething(List<Map<String, Object>> employees) {
+    MapBatchInsertBuilder builder = MapBatchInsertBuilder.newInstance(config, "Emp");
+    builder.batchSize(10);
+    builder.execute(employees);
+}
+```
+
+:::{warning}
+These builders embed the table name and the map keys in the SQL as they are, without quotation or escaping.
+Never use untrusted values, such as the keys of a map built from an HTTP request, as the table name or the map keys.
+Check them against a list of the names that your application allows.
+
+These builders reject a table name or a map key that contains any of the following characters or sequences:
+
+- Single quotation mark `'`
+- Semicolon `;`
+- Double hyphen `--`
+- Slash followed by an asterisk `/*`
+
+This check keeps the names from adding SQL template directives,
+but it does not reject syntax specific to each database, such as the MySQL comment character `#`.
+:::
 
 ## Update
 

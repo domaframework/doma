@@ -22,7 +22,7 @@ import org.seasar.doma.jdbc.SqlNode;
 
 public class SqlitePagingTransformer extends StandardPagingTransformer {
 
-  protected static final String MAXIMUM_LIMIT = String.valueOf(Long.MAX_VALUE);
+  public static final String MAXIMUM_LIMIT = String.valueOf(Long.MAX_VALUE);
 
   public SqlitePagingTransformer(long offset, long limit) {
     super(offset, limit);

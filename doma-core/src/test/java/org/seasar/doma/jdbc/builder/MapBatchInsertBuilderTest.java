@@ -15,8 +15,10 @@
  */
 package org.seasar.doma.jdbc.builder;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.ArrayList;
@@ -25,6 +27,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.seasar.doma.DomaIllegalArgumentException;
 import org.seasar.doma.internal.jdbc.mock.MockConfig;
 import org.seasar.doma.jdbc.JdbcException;
 import org.seasar.doma.jdbc.Sql;
@@ -302,5 +307,51 @@ public class MapBatchInsertBuilderTest {
       return;
     }
     fail();
+  }
+
+  @ParameterizedTest
+  @ValueSource(
+      strings = {"Emp'", "Emp; delete from Emp", "Emp -- comment", "Emp /*%if true*//*%end*/"})
+  public void testIllegalTableName(String tableName) {
+    assertThrows(
+        DomaIllegalArgumentException.class,
+        () -> MapBatchInsertBuilder.newInstance(new MockConfig(), tableName));
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"name'", "name; delete from Emp", "name -- comment", "/*^name*/name"})
+  public void testIllegalKey(String key) {
+    MapBatchInsertBuilder builder = MapBatchInsertBuilder.newInstance(new MockConfig(), "Emp");
+    Map<String, Object> row = new LinkedHashMap<>();
+    row.put(key, "SMITH");
+    List<Map<String, Object>> parameter = List.of(row);
+    assertThrows(DomaIllegalArgumentException.class, () -> builder.execute(parameter));
+  }
+
+  @Test
+  public void testIllegalKey_directiveIsNotEvaluated() {
+    String property = MapBatchInsertBuilderTest.class.getName() + ".executed";
+    String key =
+        "/*%if @java.lang.System@setProperty(\"" + property + "\", \"true\") == null*//*%end*/name";
+    MapBatchInsertBuilder builder = MapBatchInsertBuilder.newInstance(new MockConfig(), "Emp");
+    Map<String, Object> row = new LinkedHashMap<>();
+    row.put(key, "SMITH");
+    List<Map<String, Object>> parameter = List.of(row);
+    try {
+      assertAll(
+          () -> assertThrows(DomaIllegalArgumentException.class, () -> builder.execute(parameter)),
+          () -> assertNull(System.getProperty(property)));
+    } finally {
+      System.clearProperty(property);
+    }
+  }
+
+  @Test
+  public void testNullKey() {
+    MapBatchInsertBuilder builder = MapBatchInsertBuilder.newInstance(new MockConfig(), "Emp");
+    Map<String, Object> row = new HashMap<>();
+    row.put(null, "SMITH");
+    List<Map<String, Object>> parameter = List.of(row);
+    assertThrows(DomaIllegalArgumentException.class, () -> builder.execute(parameter));
   }
 }

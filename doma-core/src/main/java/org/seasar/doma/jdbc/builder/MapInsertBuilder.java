@@ -45,6 +45,18 @@ import org.seasar.doma.jdbc.SqlLogType;
  * values('SMITH', 1000)
  * </pre>
  *
+ * <h2>Security</h2>
+ *
+ * <p>The table name and the map keys are embedded in the SQL as they are, without quotation or
+ * escaping, and the SQL is then parsed as an SQL template. Do not pass untrusted values, such as
+ * map keys taken from an HTTP request, as the table name or the map keys. Validate them against a
+ * list of the names that the application allows.
+ *
+ * <p>This builder rejects a table name or a map key that contains a single quotation {@code '}, a
+ * semicolon {@code ;}, two hyphens {@code --} or a slash followed by an asterisk {@code /*}. This
+ * check keeps the names from adding SQL template directives, but it does not reject every database
+ * specific syntax, such as the MySQL comment character {@code #}.
+ *
  * @author bakenezumi
  */
 public class MapInsertBuilder {
@@ -59,6 +71,17 @@ public class MapInsertBuilder {
     this.tableName = tableName;
   }
 
+  /**
+   * Creates a new instance.
+   *
+   * @param config the configuration
+   * @param tableName the table name. It is embedded in the SQL as it is, so it must not be an
+   *     untrusted value.
+   * @return a builder
+   * @throws DomaNullPointerException if {@code config} or {@code tableName} is {@code null}
+   * @throws DomaIllegalArgumentException if {@code tableName} contains {@code '}, {@code ;}, {@code
+   *     --} or {@code /*}
+   */
   public static MapInsertBuilder newInstance(Config config, String tableName) {
     if (config == null) {
       throw new DomaNullPointerException("config");
@@ -66,9 +89,20 @@ public class MapInsertBuilder {
     if (tableName == null) {
       throw new DomaNullPointerException("tableName");
     }
+    IdentifierValidator.validateTableName(tableName);
     return new MapInsertBuilder(config, tableName);
   }
 
+  /**
+   * Executes an SQL INSERT statement.
+   *
+   * @param parameter the map whose keys are the column names and whose values are the column
+   *     values. The keys are embedded in the SQL as they are, so they must not be untrusted values.
+   * @return the affected rows count
+   * @throws DomaNullPointerException if {@code parameter} is {@code null}
+   * @throws DomaIllegalArgumentException if {@code parameter} is empty, or if a key is {@code null}
+   *     or contains {@code '}, {@code ;}, {@code --} or {@code /*}
+   */
   public int execute(Map<String, Object> parameter) {
     if (parameter == null) {
       throw new DomaNullPointerException("parameter");
@@ -76,6 +110,7 @@ public class MapInsertBuilder {
     if (parameter.size() < 1) {
       throw new DomaIllegalArgumentException("parameter", "parameter.size() < 1");
     }
+    IdentifierValidator.validateColumnNames("parameter", parameter.keySet());
     builder
         .sql("insert into ")
         .sql(tableName)
