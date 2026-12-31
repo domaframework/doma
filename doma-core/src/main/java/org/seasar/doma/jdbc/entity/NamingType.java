@@ -15,6 +15,7 @@
  */
 package org.seasar.doma.jdbc.entity;
 
+import java.util.Locale;
 import org.seasar.doma.Column;
 import org.seasar.doma.DomaNullPointerException;
 import org.seasar.doma.Table;
@@ -80,7 +81,7 @@ public enum NamingType {
         throw new DomaNullPointerException("text");
       }
       String s = StringUtil.fromCamelCaseToSnakeCase(text);
-      return s.toUpperCase();
+      return s.toUpperCase(Locale.ROOT);
     }
 
     @Override
@@ -116,7 +117,7 @@ public enum NamingType {
         throw new DomaNullPointerException("text");
       }
       String s = StringUtil.fromCamelCaseToSnakeCase(text);
-      return s.toLowerCase();
+      return s.toLowerCase(Locale.ROOT);
     }
 
     @Override
@@ -150,7 +151,7 @@ public enum NamingType {
       if (text == null) {
         throw new DomaNullPointerException("text");
       }
-      return text.toUpperCase();
+      return text.toUpperCase(Locale.ROOT);
     }
 
     @Override
@@ -158,7 +159,7 @@ public enum NamingType {
       if (text == null) {
         throw new DomaNullPointerException("text");
       }
-      return text.toLowerCase();
+      return text.toLowerCase(Locale.ROOT);
     }
   },
 
@@ -184,7 +185,7 @@ public enum NamingType {
       if (text == null) {
         throw new DomaNullPointerException("text");
       }
-      return text.toLowerCase();
+      return text.toLowerCase(Locale.ROOT);
     }
 
     @Override

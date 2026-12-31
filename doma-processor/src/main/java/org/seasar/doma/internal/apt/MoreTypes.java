@@ -21,6 +21,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import javax.lang.model.element.Element;
 import javax.lang.model.element.TypeElement;
@@ -358,7 +359,7 @@ public class MoreTypes implements Types {
     }
 
     public Void visitPrimitive(PrimitiveType t, StringBuilder p) {
-      p.append(t.getKind().name().toLowerCase());
+      p.append(t.getKind().name().toLowerCase(Locale.ROOT));
       return null;
     }
 

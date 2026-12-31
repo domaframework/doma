@@ -16,6 +16,7 @@
 package org.seasar.doma.internal.util;
 
 import java.nio.CharBuffer;
+import java.util.Locale;
 import java.util.function.Function;
 
 public final class StringUtil {
@@ -49,9 +50,9 @@ public final class StringUtil {
       return "";
     }
     StringBuilder result = new StringBuilder();
-    result.append(array[0].toLowerCase());
+    result.append(array[0].toLowerCase(Locale.ROOT));
     for (int i = 1; i < array.length; i++) {
-      String s = capitalize(array[i].toLowerCase());
+      String s = capitalize(array[i].toLowerCase(Locale.ROOT));
       result.append(s);
     }
     return result.toString();

@@ -15,6 +15,7 @@
  */
 package org.seasar.doma.jdbc;
 
+import java.util.Locale;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.function.BiFunction;
@@ -347,7 +348,7 @@ class SimpleConfigBuilderImpl implements SimpleConfigBuilder {
   static String extractJdbcDriver(String url) {
     var matcher = jdbcUrlPattern.matcher(url);
     if (matcher.matches()) {
-      return matcher.group(2).toLowerCase();
+      return matcher.group(2).toLowerCase(Locale.ROOT);
     }
     return null;
   }

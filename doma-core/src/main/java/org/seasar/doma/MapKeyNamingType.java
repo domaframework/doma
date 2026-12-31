@@ -15,6 +15,7 @@
  */
 package org.seasar.doma;
 
+import java.util.Locale;
 import org.seasar.doma.internal.util.StringUtil;
 
 /**
@@ -68,7 +69,7 @@ public enum MapKeyNamingType {
       if (text == null) {
         throw new DomaNullPointerException("text");
       }
-      return text.toUpperCase();
+      return text.toUpperCase(Locale.ROOT);
     }
   },
 
@@ -84,7 +85,7 @@ public enum MapKeyNamingType {
       if (text == null) {
         throw new DomaNullPointerException("text");
       }
-      return text.toLowerCase();
+      return text.toLowerCase(Locale.ROOT);
     }
   };
 
