@@ -13,3 +13,6 @@ dependencies = [
 
 [tool.uv]
 package = false
+# Do not lock releases younger than 7 days, to reduce the risk of compromised packages.
+# Renovate relies on this for the lock file maintenance.
+exclude-newer = "7 days"
